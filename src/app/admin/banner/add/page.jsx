@@ -1,0 +1,135 @@
+"use client";
+import Field from "@/components/admin/Field";
+import Header from "@/components/admin/Header";
+import Section from "@/components/admin/Section";
+import Sidebar from "@/components/admin/Sidebar";
+import { useToast } from "@/components/toast";
+import { useEffect, useState } from "react";
+import { FaPlus, FaSave, FaTrash } from "react-icons/fa";
+
+
+
+export default function BannerAdd() {
+    const [loading, setLoading] = useState(false);
+    const toast = useToast();
+    const [mobileOpen, setMobileOpen] = useState(false);
+    const [form, setForm] = useState({
+        title: "", bannerTitle: "", bannerSubtitle: "", bannerImg: [""]
+    });
+
+    const set = (key) => (e) => setForm({ ...form, [key]: e.target.value });
+
+    const handleSubmit = async () => {
+        try {
+            setLoading(true);
+            const URL = "/api/banner";
+            const req = await fetch(URL, {
+                method: 'POST',
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(form)
+            });
+            const res = await req.json();
+            if (req.status !== 201) {
+                return toast(res.err || "error", "error");
+            }
+
+            setForm({
+                title: "", bannerTitle: "", bannerSubtitle: "", bannerImg: [""]
+            })
+
+            return toast(res.msg || "Create successfully", "success");
+
+        } catch (err) {
+            return toast("Something went wrong", "error")
+        } finally {
+            setLoading(false)
+        }
+    };
+
+
+
+    return (
+        <div className="h-screen overflow-hidden bg-[#efe9df] flex">
+            <Sidebar />
+
+            {/* Main */}
+            <div className="flex-1 flex flex-col min-w-0">
+                <Header />
+                <main className="flex-1 overflow-y-auto p-4">
+                    <div className="bg-white rounded-lg shadow p-6 sm:p-8 space-y-8">
+                        <Section title="Add Banner">
+                            <Field label="Title *" value={form.title} onChange={set("title")} />
+                            <div className="w-full flex items-center flex-col md:flex-row gap-4">
+                                <Field label="Banner Title *" className="w-full" value={form.bannerTitle} onChange={set("bannerTitle")} />
+                                <Field label="Banner Subtitle *" className="w-full" value={form.bannerSubtitle} onChange={set("bannerSubtitle")} />
+                            </div>
+                            {
+                                form.bannerImg.map((b, i) => {
+                                    return (
+                                        <div className="w-full flex items-center gap-4">
+                                            <Field
+                                                key={i}
+                                                label="Banner Image *"
+                                                value={b}
+                                                onChange={(e) => {
+                                                    let img = [...form.bannerImg];
+                                                    img[i] = e.target.value;
+                                                    setForm(pv => {
+                                                        return (
+                                                            { ...pv, bannerImg: img }
+                                                        )
+                                                    })
+                                                }}
+                                                className="w-full"
+                                            />
+
+                                            <button
+                                                type="button"
+                                                onClick={() => {
+                                                    let img = [...form.bannerImg];
+                                                    img = img.filter((_, index) => index !== i);
+                                                    setForm(pv => {
+                                                        return (
+                                                            { ...pv, bannerImg: img }
+                                                        )
+                                                    })
+                                                }}
+                                                className=" text-slate-400 hover:text-red-500 flex items-center justify-center cursor-pointer mt-5"
+                                            >
+                                                <FaTrash size={14} />
+                                            </button>
+                                        </div>
+                                    )
+                                })
+                            }
+                            <div className="w-full flex justify-end">
+                                <button
+                                    className="mt-3 flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-slate-800 cursor-pointer"
+                                    onClick={() => {
+                                        setForm({
+                                            ...form, bannerImg: [...form.bannerImg, ""]
+                                        })
+                                    }}
+                                >
+                                    <FaPlus size={13} /> Add Banner Image
+                                </button>
+                            </div>
+                        </Section>
+
+                        <div className="flex justify-end pt-2">
+                            <button
+                                onClick={handleSubmit}
+                                className="flex items-center gap-2 bg-slate-800 hover:bg-slate-900 text-white px-6 py-2.5 rounded-lg shadow transition"
+                            >
+                                <FaSave size={14} /> {loading ? "Saveing..." : "Save Changes"}
+                            </button>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </div>
+    );
+}
+
