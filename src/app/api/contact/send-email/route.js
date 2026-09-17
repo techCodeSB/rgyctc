@@ -2,24 +2,24 @@ import nodemailer from "nodemailer";
 import { NextResponse } from "next/server";
 
 export async function POST(req) {
-    try {
-        const { name, email, subject, message } = await req.json();
+  try {
+    const { name, email, subject, message } = await req.json();
 
-        if ([name, email, subject, message].some(f => !f || f === "")) {
-            return NextResponse.json({ success: false, err: "All fields are required" }, { status: 400 });
-        }
+    if ([name, email, subject, message].some(f => !f || f === "")) {
+      return NextResponse.json({ success: false, err: "All fields are required" }, { status: 400 });
+    }
 
-        const transporter = nodemailer.createTransport({
-            host: "smtp.gmail.com",
-            port: 465,
-            secure: true,
-            auth: {
-                user: "souravbishai58558@gmail.com",
-                pass: "sxxq ycyi zidx cvri",
-            },
-        });
+    const transporter = nodemailer.createTransport({
+      host: "smtp.gmail.com",
+      port: 465,
+      secure: true,
+      auth: {
+        user: "souravbishai58558@gmail.com",
+        pass: "sxxq ycyi zidx cvri",
+      },
+    });
 
-        const html = `
+    const html = `
         <div style="font-family: 'Segoe UI', Arial, sans-serif; max-width: 600px; margin: auto; background: #f4f6f8; padding: 30px;">
           <div style="background: #ffffff; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.08);">
             <div style="background: #111827; padding: 20px 30px;">
@@ -50,18 +50,18 @@ export async function POST(req) {
           </div>
         </div>`;
 
-        await transporter.sendMail({
-            from: `"${name}" <${"souravbishai58558@gmail.com"}>`,
-            to: "souravbishai58558@gmail.com",
-            replyTo: email,
-            subject: `New Contact: ${subject}`,
-            html,
-        });
+    await transporter.sendMail({
+      from: `"${name}" <${"souravbishai58558@gmail.com"}>`,
+      to: "souravbishai58558@gmail.com",
+      replyTo: email,
+      subject: `New Contact: ${subject}`,
+      html,
+    });
 
-        return NextResponse.json({ success: true }, { status: 200 });
+    return NextResponse.json({ success: true }, { status: 200 });
 
-    } catch (err) {
-        console.error(err);
-        return NextResponse.json({ success: false, err: "Something went wrong" }, { status: 500 });
-    }
+  } catch (err) {
+    console.error(err);
+    return NextResponse.json({ success: false, err: "Something went wrong" }, { status: 500 });
+  }
 }

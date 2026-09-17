@@ -1,3 +1,4 @@
+import AdminLoginForm from '@/components/admin/AdminLoginForm'
 import React from 'react'
 
 const Login = () => {
@@ -18,41 +19,7 @@ const Login = () => {
                         <p className="text-sm text-slate-500 mt-1">Sign in to access your dashboard</p>
                     </div>
 
-                    <form className="space-y-5">
-                        {/* <!-- Email --> */}
-                        <div>
-                            <label for="email" className="block text-sm font-medium text-slate-700 mb-1.5">Email address</label>
-                            <input
-                                id="email"
-                                type="email"
-                                required
-                                placeholder="Enter Email"
-                                className="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-900 focus:border-transparent transition"
-                            />
-                        </div>
-
-                        {/* <!-- Password --> */}
-                        <div>
-                            <div className="flex items-center justify-between mb-1.5">
-                                <label for="password" className="block text-sm font-medium text-slate-700">Password</label>
-                            </div>
-                            <input
-                                id="password"
-                                type="password"
-                                required
-                                placeholder="Enter Password"
-                                className="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-900 focus:border-transparent transition"
-                            />
-                        </div>
-
-                        {/* <!-- Submit --> */}
-                        <button
-                            type="submit"
-                            className="w-full bg-slate-900 text-white font-medium py-2.5 rounded-lg hover:bg-slate-800 active:bg-slate-950 transition shadow-lg shadow-slate-900/20 cursor-pointer"
-                        >
-                            Sign in
-                        </button>
-                    </form>
+                    <AdminLoginForm/>
                 </div>
             </div>
         </div>
