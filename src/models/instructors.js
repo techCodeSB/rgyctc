@@ -16,6 +16,6 @@ const instructorsSchema = new mongoose.Schema({
    }
 }, { timestamps: true });
 
-const instructorsModel = mongoose.model.instructors || mongoose.model("instructors", instructorsSchema);
+const instructorsModel = mongoose.models.instructors || mongoose.model("instructors", instructorsSchema);
 
 export default instructorsModel;

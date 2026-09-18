@@ -2,28 +2,56 @@ import Footer from '@/components/Footer'
 import Header from '@/components/Header'
 import React from 'react'
 
-const Instructors = () => {
+import instructorModel from '@/models/instructors';
+import dbConnect from '@/lib/connection';
+import bannerModel from '@/models/banner';
+
+
+const getData = async () => {
+    try {
+        await dbConnect()
+        const data = await instructorModel.find({isFeatured: "yes"})
+        const banner = await bannerModel.findOne({ page: "Gallery" });
+
+        return { data, banner };
+    } catch (err) {
+        return null
+    }
+}
+
+
+const Instructors = async () => {
+    const { data, banner } = await getData();
+
+
     return (
         <>
-            <Header/>
+            <Header />
 
             {/* <!-- 2. Page Hero Banner --> */}
-            <section class="bg-slate-900 text-white py-16 relative overflow-hidden">
-                <div class="absolute inset-0 opacity-10 mix-blend-overlay">
-                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=1920" alt="Instructors Banner" class="w-full h-full object-cover" />
-                </div>
-                <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10 text-center space-y-4">
-                    <h1 class="text-4xl md:text-5xl font-bold font-heading">Our Instructors</h1>
-                    <p class="text-slate-300 text-base md:text-lg max-w-2xl mx-auto">
-                        Learn from industry professionals who bring years of real-world development experience into the classroom.
-                    </p>
-                </div>
-            </section>
+            {
+                banner?.bannerTitle && (
+                    <section className="bg-slate-900 text-white py-16 relative overflow-hidden">
+                        <div className="absolute inset-0 opacity-10 mix-blend-overlay">
+                            <img src={banner.bannerImg[0]} alt="instructor Banner"
+                                className="w-full h-full object-cover"
+                            />
+                        </div>
+                        <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10 text-center space-y-4">
+                            <h1 className="text-4xl md:text-5xl font-bold font-heading">{banner?.bannerTitle}</h1>
+                            <p className="text-slate-300 text-base md:text-lg max-w-2xl mx-auto">
+                                {banner?.bannerSubtitle}
+                            </p>
+                        </div>
+                    </section>
+                )
+            }
 
             {/* <!-- 3. Instructors Grid --> */}
             <section class="py-20 bg-brand-lightBg">
                 <div class="max-w-7xl mx-auto px-6 lg:px-8">
                     <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
+
                         {/* <!-- Instructor 1 --> */}
                         <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-100 hover:shadow-md transition-all duration-300 text-center flex flex-col justify-between p-6 space-y-4 group">
                             <div class="relative w-24 h-24 mx-auto overflow-hidden rounded-full border-4 border-slate-50 shadow-sm">
@@ -175,8 +203,6 @@ const Instructors = () => {
                                 <a href="#" class="hover:text-brand-orange transition-colors"><i class="fab fa-linkedin"></i></a>
                             </div>
                         </div>
-
-
                     </div>
                 </div>
             </section>

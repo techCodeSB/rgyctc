@@ -47,27 +47,29 @@ export async function PATCH(req, { params }) {
     try {
         await dbConnect();
 
-        const { id } = params;
+        const { id } = await params;
+        console.log("id is", id)
 
-        const { title, bannerTitle, bannerSubtitle, bannerImg } = await req.json();
+        const { page, bannerTitle, bannerSubtitle, bannerImg } = await req.json();
 
-        if (!title) {
+        if (!page) {
             return res.json({ err: "Banner title is required" }, { status: 400 })
         }
 
         const update = await bannerModel.updateOne({ _id: id }, {
             $set: {
-                title, bannerTitle, bannerSubtitle, bannerImg
+                page, bannerTitle, bannerSubtitle, bannerImg
             }
         })
 
         if (update.modifiedCount === 0) {
-            return res.json({ err: "Instructor not update!" }, { status: 500 })
+            return res.json({ err: "Banner not update!" }, { status: 500 })
         }
 
-        return res.json({ data: insert }, { status: 201 })
+        return res.json({ msg: "Update successfully" }, { status: 200 })
 
     } catch (err) {
+        console.log(err)
         return res.json({ err: "Something went wrong" }, { status: 500 })
     }
 }

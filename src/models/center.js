@@ -18,6 +18,6 @@ const centerSchema = new mongoose.Schema({
     }
 }, { timestamps: true });
 
-const centerModel = mongoose.model.center || mongoose.model("center", centerSchema);
+const centerModel = mongoose.models.center || mongoose.model("center", centerSchema);
 
 export default centerModel;

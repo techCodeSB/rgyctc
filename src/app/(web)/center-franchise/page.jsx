@@ -2,24 +2,51 @@ import Footer from '@/components/Footer'
 import Header from '@/components/Header'
 import React from 'react';
 import CenterFranchiseForm from '@/components/CenterFranchiseForm';
+import bannerModel from '@/models/banner';
+import dbConnect from '@/lib/connection';
+
+
+const getData = async () => {
+    try {
+        await dbConnect()
+        const banner = await bannerModel.findOne({ page: "Center Franchise" });
+
+        return { banner };
+    } catch (err) {
+        return null
+    }
+}
 
 
 const CenterFranchise = async () => {
+    const { banner } = await getData();
+
+
+
     return (
         <>
             <Header />
 
             {/* <!-- 2. Page Hero Banner --> */}
-            <section className="bg-slate-900 text-white py-16 relative overflow-hidden">
-                <div className="absolute inset-0 opacity-10 mix-blend-overlay">
-                    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1920" alt="About Banner"
-                        className="w-full h-full object-cover"
-                    />
-                </div>
-                <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10 text-center space-y-4">
-                    <h3 className="text-2xl md:text-3xl font-bold font-heading">Center Franchise</h3>
-                </div>
-            </section>
+            {
+                banner?.bannerTitle && (
+                    <section className="bg-slate-900 text-white py-16 relative overflow-hidden">
+                        <div className="absolute inset-0 opacity-10 mix-blend-overlay">
+                            <img src={banner.bannerImg[0]} alt="About Banner"
+                                className="w-full h-full object-cover"
+                            />
+                        </div>
+                        <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10 text-center space-y-4">
+                            <h1 className="text-4xl md:text-5xl font-bold font-heading">{banner?.bannerTitle}</h1>
+                            <p className="text-slate-300 text-base md:text-lg max-w-2xl mx-auto">
+                                {banner?.bannerSubtitle}
+                            </p>
+                        </div>
+                    </section>
+                )
+            }
+
+
 
             {/* FORM Section */}
             <section className='my-10 bg-white w-full flex items-center justify-center'>

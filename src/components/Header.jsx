@@ -81,7 +81,9 @@ const Header = async () => {
                         </div>
 
                         {/* <!-- Centers Dropdown --> */}
-                        <div className="relative group">
+                        
+                        <a href="/centers" className="nav-link text-brand-lightBg font-medium hover:text-brand-orange transition-colors">Centers</a>
+                        {/* <div className="relative group">
                             <button className="dropdown-parent nav-link text-brand-lightBg font-medium hover:text-brand-orange transition-colors flex items-center space-x-1 py-2 focus:outline-none">
                                 <span>Centers</span>
                                 <i className="fas fa-chevron-down text-[10px] transition-transform duration-200 group-hover:rotate-180"></i>
@@ -91,7 +93,7 @@ const Header = async () => {
                                 <a href="franchise-enquiry.html" className="submenu-link block px-4 py-2 text-xs text-slate-300 hover:text-brand-orange hover:bg-slate-800/50 transition-colors">Franchise Enquiry</a>
                                 <a href="student-enquiry.html" className="submenu-link block px-4 py-2 text-xs text-slate-300 hover:text-brand-orange hover:bg-slate-800/50 transition-colors">Student Enquiry</a>
                             </div>
-                        </div>
+                        </div> */}
 
                         {/* <!-- Student Zone Dropdown --> */}
                         <div className="relative group">

@@ -3,10 +3,10 @@ import React from 'react'
 import { useState } from "react";
 import { usePathname } from "next/navigation";
 import {
-    FaChevronDown, FaTachometerAlt, FaFileAlt,
-    FaBookmark, FaImage, FaCommentAlt, FaCamera, FaYoutube, FaLink,
-    FaMapMarkerAlt, FaCog, FaGraduationCap, FaChalkboardTeacher, FaInfoCircle 
+    FaChevronDown, FaBookmark, FaImage, FaCommentAlt, FaCamera,
+    FaMapMarkerAlt, FaGraduationCap, FaChalkboardTeacher, FaInfoCircle
 } from "react-icons/fa";
+import { SiBookstack } from "react-icons/si";
 import { TbLayoutDashboardFilled } from "react-icons/tb";
 import { CiBank } from "react-icons/ci";
 import { MdContactPhone } from "react-icons/md";
@@ -19,7 +19,6 @@ const menu = [
     { label: "Manage About", icon: FaInfoCircle, link: '/admin/manage-about' },
     { label: "Manage Contact", icon: MdContactPhone, link: '/admin/manage-contact' },
     { label: "Manage Instructor", icon: FaChalkboardTeacher, link: '/admin/manage-instructor' },
-    // { label: "Page Management", icon: FaFileAlt },
     { label: "Notice Board", icon: FaBookmark, link: '/admin/notice' },
     { label: "Banner Management", icon: FaImage, link: '/admin/banner' },
     { label: "Testimonial", icon: FaCommentAlt, link: '/admin/testimonial' },
@@ -28,7 +27,7 @@ const menu = [
     // { label: "Video Management", icon: FaYoutube },
     // { label: "Online work", icon: FaLink },
     { label: "Center", icon: FaMapMarkerAlt, link: '/admin/center' },
-    { label: "Course Management", icon: FaCog },
+    { label: "Course Management", icon: SiBookstack, link: '/admin/manage-course' },
     { label: "Student Management", icon: FaGraduationCap },
 ];
 

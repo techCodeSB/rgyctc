@@ -1,7 +1,7 @@
 import mongoose from 'mongoose';
 
 const bannerSchema = new mongoose.Schema({
-    title: String,
+    page: String,
     bannerTitle: String,
     bannerSubtitle: String,
     bannerImg:Array

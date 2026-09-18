@@ -10,6 +10,6 @@ const noticeSchema = new mongoose.Schema({
     }
 }, { timestamps: true });
 
-const noticeModel = mongoose.model.notice || mongoose.model("notice", noticeSchema);
+const noticeModel = mongoose.models.notice || mongoose.model("notice", noticeSchema);
 
 export default noticeModel;

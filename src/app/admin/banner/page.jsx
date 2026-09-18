@@ -21,7 +21,7 @@ export default function Banner() {
     const [sortDirection, setSortDirection] = useState("asc");
     const [data, setData] = useState([]);
     const columns = [
-        { name: "Title", selector: (row) => row.title, sortable: true, sortField: "title" },
+        { name: "Page", selector: (row) => row.page, sortable: true, sortField: "page" },
         { name: "Banner Title", selector: (row) => row.bannerTitle, sortable: true, sortField: "bannerTitle" },
         { name: "Banner Subtitle", selector: (row) => row.bannerSubtitle, sortable: true, sortField: "bannerSubtitle" },
         {

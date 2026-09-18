@@ -3,21 +3,25 @@ import Footer from '@/components/Footer'
 import Header from '@/components/Header'
 import dbConnect from '@/lib/connection'
 import contactModel from '@/models/contact'
+import bannerModel from '@/models/banner';
 import React from 'react'
 
 
 const getData = async () => {
     try {
         await dbConnect()
-        const data = await contactModel.findOne({})
-        return data;
+        const data = await contactModel.findOne({});
+        const banner = await bannerModel.findOne({ page: "Contact" });
+
+
+        return { data, banner };
     } catch (err) {
         return null
     }
 }
 
 const Contact = async () => {
-    const data = await getData();
+    const { data, banner } = await getData();
 
 
 
@@ -25,18 +29,23 @@ const Contact = async () => {
         <>
             <Header />
 
-            {/* <!-- 2. Page Hero Banner --> */}
-            <section className="bg-slate-900 text-white py-16 relative overflow-hidden">
-                <div className="absolute inset-0 opacity-10 mix-blend-overlay">
-                    <img src="https://images.unsplash.com/photo-1534536281715-e28d76689b4d?w=1920" alt="Contact Banner" className="w-full h-full object-cover" />
-                </div>
-                <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10 text-center space-y-4">
-                    <h1 className="text-4xl md:text-5xl font-bold font-heading">{data?.bannerTitle}</h1>
-                    <p className="text-slate-300 text-base md:text-lg max-w-2xl mx-auto">
-                        {data?.bannerSubtitle}
-                    </p>
-                </div>
-            </section>
+            {
+                banner?.bannerTitle && (
+                    <section className="bg-slate-900 text-white py-16 relative overflow-hidden">
+                        <div className="absolute inset-0 opacity-10 mix-blend-overlay">
+                            <img src={banner.bannerImg[0]} alt="About Banner"
+                                className="w-full h-full object-cover"
+                            />
+                        </div>
+                        <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10 text-center space-y-4">
+                            <h1 className="text-4xl md:text-5xl font-bold font-heading">{banner?.bannerTitle}</h1>
+                            <p className="text-slate-300 text-base md:text-lg max-w-2xl mx-auto">
+                                {banner?.bannerSubtitle}
+                            </p>
+                        </div>
+                    </section>
+                )
+            }
 
             {/* <!-- 3. Contact Form & Info Grid --> */}
             <section className="py-20 bg-brand-lightBg">
@@ -103,7 +112,7 @@ const Contact = async () => {
                         <div id="form-status"></div>
 
                         {/* <!-- Form --> */}
-                        <ContactForm/>
+                        <ContactForm />
                     </div>
                 </div>
             </section>

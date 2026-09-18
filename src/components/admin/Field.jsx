@@ -1,7 +1,7 @@
 function Field({ label, value, onChange, textarea, type = "text", className = "", key }) {
     return (
         <div className={className}>
-            <label className="block text-sm font-medium text-slate-500 mb-1">{label}</label>
+            <label className="block text-sm font-medium text-slate-700 mb-1">{label}</label>
             {textarea ? (
                 <textarea
                     key={key}

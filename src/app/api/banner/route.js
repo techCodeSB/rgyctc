@@ -9,16 +9,16 @@ export async function POST(req) {
         await dbConnect();
 
         const {
-           title, bannerTitle, bannerSubtitle, bannerImg
+           page, bannerTitle, bannerSubtitle, bannerImg
         } = await req.json();
 
-        if (!title) {
+        if (!page) {
             return res.json({ err: "Banner title is required" }, { status: 400 })
         }
 
         // insert Data
         const insert = await bannerModel.create({
-            title, bannerTitle, bannerSubtitle, bannerImg
+            page, bannerTitle, bannerSubtitle, bannerImg
         });
 
         if (!insert) {

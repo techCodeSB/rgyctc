@@ -14,6 +14,6 @@ const studentSchema = new mongoose.Schema({
     }
 }, { timestamps: true });
 
-const studentModel = mongoose.model.student || mongoose.model("student", studentSchema);
+const studentModel = mongoose.models.student || mongoose.model("student", studentSchema);
 
 export default studentModel;

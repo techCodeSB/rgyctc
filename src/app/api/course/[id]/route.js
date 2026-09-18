@@ -1,0 +1,80 @@
+import { NextResponse as res } from "next/server";
+import dbConnect from "@/lib/connection";
+import courseModel from "@/models/gallery";
+
+
+
+export async function GET(req, { params }) {
+    try {
+        await dbConnect();
+
+        const { id } = await params;
+
+        const data = await courseModel.findById(id);
+
+        if (!data) {
+            return res.json({ err: "Not found" }, { status: 404 });
+        }
+
+        return res.json({ data }, { status: 200 });
+
+    } catch (err) {
+        return res.json({ err: "Something went wrong" }, { status: 500 });
+    }
+}
+
+
+export async function DELETE(req, { params }) {
+    try {
+        await dbConnect();
+
+        const { id } = await params;
+
+        const data = await courseModel.findByIdAndDelete(id);
+
+        if (!data) {
+            return res.json({ err: "Not found" }, { status: 404 });
+        }
+
+        return res.json({ data }, { status: 200 });
+
+    } catch (err) {
+        return res.json({ err: "Something went wrong" }, { status: 500 });
+    }
+}
+
+export async function PATCH(req, { params }) {
+    try {
+        await dbConnect();
+
+        const { id } = await params;
+
+        const { courseName, category, eligiblity, duration, details, status, courseImg } = await req.json();
+
+        if ([courseName, category, eligiblity, duration].some((field) => !field || field === "")) {
+            return res.json({ err: "required fields are empty!" }, { status: 400 })
+        }
+
+        // Check existance;
+        const isExist = await courseModel.findOne({ courseName });
+        if (isExist) {
+            return res.json({ err: "This Course already exists" }, { status: 409 })
+        }
+
+        const update = await courseModel.updateOne({ _id: id }, {
+            $set: {
+                courseName, category, eligiblity, duration, details, status, courseImg
+            }
+        })
+
+        if (update.modifiedCount === 0) {
+            return res.json({ err: "Course not update!" }, { status: 500 })
+        }
+
+        return res.json({ msg: "Update successfully" }, { status: 200 })
+
+    } catch (err) {
+        console.log(err)
+        return res.json({ err: "Something went wrong" }, { status: 500 })
+    }
+}

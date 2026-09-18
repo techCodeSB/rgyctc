@@ -12,6 +12,6 @@ const testimonialSchema = new mongoose.Schema({
     }
 }, { timestamps: true });
 
-const testimonialModel = mongoose.model.testimonial || mongoose.model("testimonial", testimonialSchema);
+const testimonialModel = mongoose.models.testimonial || mongoose.model("testimonial", testimonialSchema);
 
 export default testimonialModel;
