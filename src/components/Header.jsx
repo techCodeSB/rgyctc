@@ -1,20 +1,24 @@
 import dbConnect from '@/lib/connection';
 import siteSettingModel from '@/models/siteSetting';
+import courseCategoryModel from '@/models/courseCategory';
 import React from 'react'
 
 
 const getData = async () => {
     try {
         await dbConnect()
-        const data = await siteSettingModel.findOne({})
-        return data;
+
+        const data = await siteSettingModel.findOne({});
+        const courseCategories = await courseCategoryModel.find({ status: true });
+
+        return { data, courseCategories };
     } catch (err) {
         return null
     }
 }
 
 const Header = async () => {
-    const data = await getData();
+    const { data, courseCategories } = await getData();
 
     return (
         <>
@@ -72,16 +76,24 @@ const Header = async () => {
                                 <i className="fas fa-chevron-down text-[10px] transition-transform duration-200 group-hover:rotate-180"></i>
                             </button>
                             <div className="absolute left-0 mt-0 w-64 bg-slate-900 border border-slate-800 rounded-xl shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform translate-y-2 group-hover:translate-y-0 z-50 py-2">
-                                <a href="computer-courses.html" className="submenu-link block px-4 py-2 text-xs text-slate-300 hover:text-brand-orange hover:bg-slate-800/50 transition-colors">Computer Courses</a>
-                                <a href="short-term-courses.html" className="submenu-link block px-4 py-2 text-xs text-slate-300 hover:text-brand-orange hover:bg-slate-800/50 transition-colors">Short Term Courses</a>
-                                <a href="government-projects.html" className="submenu-link block px-4 py-2 text-xs text-slate-300 hover:text-brand-orange hover:bg-slate-800/50 transition-colors">Government Projects</a>
-                                <a href="vocational-courses.html" className="submenu-link block px-4 py-2 text-xs text-slate-300 hover:text-brand-orange hover:bg-slate-800/50 transition-colors">Vocational Courses</a>
-                                <a href="university-courses.html" className="submenu-link block px-4 py-2 text-xs text-slate-300 hover:text-brand-orange hover:bg-slate-800/50 transition-colors">University & 10/12th Courses</a>
+                                {
+                                    courseCategories?.map((c, _) => {
+                                        return (
+                                            <a
+                                                key={c._id}
+                                                href={`/course/${c._id}`}
+                                                className="submenu-link block px-4 py-2 text-xs text-slate-300 hover:text-brand-orange hover:bg-slate-800/50 transition-colors">
+                                                {c.categoryName}
+                                            </a>
+
+                                        )
+                                    })
+                                }
                             </div>
                         </div>
 
                         {/* <!-- Centers Dropdown --> */}
-                        
+
                         <a href="/centers" className="nav-link text-brand-lightBg font-medium hover:text-brand-orange transition-colors">Centers</a>
                         {/* <div className="relative group">
                             <button className="dropdown-parent nav-link text-brand-lightBg font-medium hover:text-brand-orange transition-colors flex items-center space-x-1 py-2 focus:outline-none">
@@ -122,17 +134,17 @@ const Header = async () => {
                             </div>
                         </div>
                         <a href="/contact" className="nav-link text-brand-lightBg font-medium hover:text-brand-orange transition-colors">Contact</a>
-                    
-                        <a href="/center/login"  className='center__login__btn'>CENTRE LOGIN</a>
+
+                        <a href="/center/login" className='center__login__btn'>CENTRE LOGIN</a>
                     </nav>
-
-
 
                     {/* <!-- Mobile Menu Toggle Button --> */}
                     <button id="mobile-menu-btn" className="md:hidden text-white ml-auto hover:text-brand-orange focus:outline-none transition-colors" aria-label="Toggle mobile menu">
                         <i className="fas fa-bars text-2xl"></i>
                     </button>
                 </div>
+
+
 
                 {/* <!-- Mobile Menu Panel --> */}
                 <div id="mobile-menu" className="hidden md:hidden bg-slate-900 border-t border-slate-800 absolute top-full left-0 w-full shadow-xl animate-fadeIn">
@@ -147,11 +159,13 @@ const Header = async () => {
                                 <i className="fas fa-chevron-down text-xs transition-transform duration-200"></i>
                             </button>
                             <div className="mobile-dropdown-content pl-4 pt-2 pb-1 flex flex-col space-y-2">
-                                <a href="computer-courses.html" className="text-sm text-slate-400 hover:text-brand-orange transition-colors">Computer Courses</a>
-                                <a href="short-term-courses.html" className="text-sm text-slate-400 hover:text-brand-orange transition-colors">Short Term Courses</a>
-                                <a href="government-projects.html" className="text-sm text-slate-400 hover:text-brand-orange transition-colors">Government Projects</a>
-                                <a href="vocational-courses.html" className="text-sm text-slate-400 hover:text-brand-orange transition-colors">Vocational Courses</a>
-                                <a href="university-courses.html" className="text-sm text-slate-400 hover:text-brand-orange transition-colors">University & 10/12th Courses</a>
+                                {
+                                    courseCategories?.map((c, _) => {
+                                        return (
+                                            <a key={c._id} href="university-courses.html" className="text-sm text-slate-400 hover:text-brand-orange transition-colors">{c.categoryName}</a>
+                                        )
+                                    })
+                                }
                             </div>
                         </div>
 

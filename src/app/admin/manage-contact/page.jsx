@@ -15,8 +15,7 @@ export default function ManageContact() {
     const toast = useToast();
     const [mobileOpen, setMobileOpen] = useState(false);
     const [form, setForm] = useState({
-        bannerTitle: "", bannerSubtitle: "", sectionTitle: "", sectionDesc: "",
-        address: "", phone: "", email: "", mapUrl: ""
+        sectionTitle: "", sectionDesc: "", address: "", phone: "", email: "", mapUrl: ""
     });
 
 
@@ -81,14 +80,6 @@ export default function ManageContact() {
                 <Header />
                 <main className="flex-1 overflow-y-auto p-4">
                     <div className="bg-white rounded-lg shadow p-6 sm:p-8 space-y-8">
-
-                        {/* Banner */}
-                        <Section title="Banner Section">
-                            <Field label="Banner Title" value={form.bannerTitle} onChange={set("bannerTitle")} />
-                            <Field label="Banner Subtitle" value={form.bannerSubtitle} onChange={set("bannerSubtitle")} />
-                        </Section>
-
-                        {/* Banner */}
                         <Section title="Contact Details">
                             <Field label="Section Title" value={form.sectionTitle} onChange={set("sectionTitle")} />
                             <Field label="Section Description" value={form.sectionDesc} onChange={set("sectionDesc")} />

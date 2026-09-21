@@ -15,7 +15,7 @@ export default function AboutPage() {
     const toast = useToast();
     const [mobileOpen, setMobileOpen] = useState(false);
     const [form, setForm] = useState({
-        bannerTitle: "", bannerSubtitle: "", aboutTitle: "", aboutDescription: "", aboutImage: "", historyTitle: "",
+        aboutTitle: "", aboutDescription: "", aboutImage: "", historyTitle: "",
         historyDescription: "", historyData: [{ title: "", year: "", description: "" }], missionTitle: "",
         missionDescription: "", visionTitle: "", visionDescription: "", principleTitle: "", principleDescription: "",
         principleData: [{ title: "", description: "" }], mangmentTitle: "", managmentDescription: "",
@@ -95,13 +95,6 @@ export default function AboutPage() {
                 <Header />
                 <main className="flex-1 overflow-y-auto p-4">
                     <div className="bg-white rounded-lg shadow p-6 sm:p-8 space-y-8">
-
-                        {/* Banner */}
-                        <Section title="Banner Section">
-                            <Field label="Banner Title" value={form.bannerTitle} onChange={set("bannerTitle")} />
-                            <Field label="Banner Subtitle" value={form.bannerSubtitle} onChange={set("bannerSubtitle")} />
-                        </Section>
-
                         {/* About */}
                         <Section title="About Section">
                             <Field label="About Title" value={form.aboutTitle} onChange={set("aboutTitle")} />

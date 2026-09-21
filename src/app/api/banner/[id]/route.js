@@ -48,17 +48,25 @@ export async function PATCH(req, { params }) {
         await dbConnect();
 
         const { id } = await params;
-        console.log("id is", id)
 
-        const { page, bannerTitle, bannerSubtitle, bannerImg } = await req.json();
+        const { page, bannerTitle, bannerSubtitle, bannerImg, courseCategory } = await req.json();
 
         if (!page) {
             return res.json({ err: "Banner title is required" }, { status: 400 })
         }
 
+        // Check existance;
+        if (!courseCategory || courseCategory === "") {
+            const isExist = await bannerModel.findOne({ page: page, _id: { $ne: id } });
+            if (isExist) {
+                return res.json({ err: "Banner is exist for this page" }, { status: 409 })
+            }
+        }
+
+
         const update = await bannerModel.updateOne({ _id: id }, {
             $set: {
-                page, bannerTitle, bannerSubtitle, bannerImg
+                page, bannerTitle, bannerSubtitle, bannerImg, courseCategory
             }
         })
 

@@ -37,11 +37,13 @@ const BankDetails = async () => {
             {
                 banner?.bannerTitle && (
                     <section className="bg-slate-900 text-white py-16 relative overflow-hidden">
-                        <div className="absolute inset-0 opacity-10 mix-blend-overlay">
-                            <img src={banner.bannerImg[0]} alt="About Banner"
-                                className="w-full h-full object-cover"
-                            />
-                        </div>
+                        {banner.bannerImg[0] && (
+                            <div className="absolute inset-0 opacity-10 mix-blend-overlay">
+                                <img src={banner.bannerImg[0]} alt="About Banner"
+                                    className="w-full h-full object-cover"
+                                />
+                            </div>
+                        )}
                         <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10 text-center space-y-4">
                             <h1 className="text-4xl md:text-5xl font-bold font-heading">{banner?.bannerTitle}</h1>
                             <p className="text-slate-300 text-base md:text-lg max-w-2xl mx-auto">
@@ -79,7 +81,7 @@ const BankDetails = async () => {
                                         <span className="text-slate-400 font-semibold uppercase tracking-wider text-[10px]">Account Number</span>
                                         <div className="flex items-center space-x-2">
                                             <span className="font-bold text-slate-700 font-mono tracking-wide" id="acc-num">{data?.accNumber}</span>
-                                            <button onClick="copyToClipboard('acc-num', this)" className="text-brand-orange hover:text-brand-orangeHover focus:outline-none" title="Copy Number">
+                                            <button className="text-brand-orange hover:text-brand-orangeHover focus:outline-none" title="Copy Number">
                                                 <i className="far fa-copy text-xs"></i>
                                             </button>
                                         </div>
@@ -88,7 +90,7 @@ const BankDetails = async () => {
                                         <span className="text-slate-400 font-semibold uppercase tracking-wider text-[10px]">IFSC Code</span>
                                         <div className="flex items-center space-x-2">
                                             <span className="font-bold text-slate-700 font-mono tracking-wide" id="ifsc-code">{data?.ifscCode}</span>
-                                            <button onClick="copyToClipboard('ifsc-code', this)" className="text-brand-orange hover:text-brand-orangeHover focus:outline-none" title="Copy Code">
+                                            <button className="text-brand-orange hover:text-brand-orangeHover focus:outline-none" title="Copy Code">
                                                 <i className="far fa-copy text-xs"></i>
                                             </button>
                                         </div>

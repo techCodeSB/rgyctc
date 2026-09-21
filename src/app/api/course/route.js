@@ -53,7 +53,7 @@ export async function GET(req) {
         const skip = (page - 1) * limit;
 
         const [data, total] = await Promise.all([
-            courseModel.find().skip(skip).limit(limit).sort({ _id: -1 }),
+            courseModel.find().populate("category").skip(skip).limit(limit).sort({ _id: -1 }),
             courseModel.countDocuments()
         ]);
 

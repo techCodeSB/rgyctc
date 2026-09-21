@@ -9,16 +9,25 @@ export async function POST(req) {
         await dbConnect();
 
         const {
-           page, bannerTitle, bannerSubtitle, bannerImg
+            page, bannerTitle, bannerSubtitle, bannerImg, courseCategory
         } = await req.json();
 
         if (!page) {
             return res.json({ err: "Banner title is required" }, { status: 400 })
         }
 
+        // Check existance;
+        if (!courseCategory || courseCategory === "") {
+            const isExist = await bannerModel.findOne({ page });
+            if (isExist) {
+                return res.json({ err: "Banner is exist for this page" }, { status: 409 })
+            }
+        }
+
+
         // insert Data
         const insert = await bannerModel.create({
-            page, bannerTitle, bannerSubtitle, bannerImg
+            page, bannerTitle, bannerSubtitle, bannerImg, courseCategory
         });
 
         if (!insert) {

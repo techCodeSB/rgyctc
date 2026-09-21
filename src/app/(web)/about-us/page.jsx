@@ -5,7 +5,6 @@ import aboutModel from '@/models/about';
 import bannerModel from '@/models/banner';
 import dbConnect from '@/lib/connection';
 
-
 const getData = async () => {
     try {
         await dbConnect();

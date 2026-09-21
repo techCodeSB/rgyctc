@@ -8,7 +8,7 @@ export async function POST(req) {
         await dbConnect();
 
         const {
-            bannerTitle, bannerSubtitle, bankName, accNumber, ifscCode, bankBranch, upiId, holderName
+            bankName, accNumber, ifscCode, bankBranch, upiId, holderName
         } = await req.json();
 
 
@@ -18,7 +18,7 @@ export async function POST(req) {
 
         const about = await bankModel.updateOne({}, {
             $set: {
-                bannerTitle, bannerSubtitle, bankName, accNumber, ifscCode, bankBranch, upiId, holderName
+                bankName, accNumber, ifscCode, bankBranch, upiId, holderName
             }
         }, { upsert: true })
 

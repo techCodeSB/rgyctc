@@ -1,6 +1,6 @@
 import { NextResponse as res } from "next/server";
 import dbConnect from "@/lib/connection";
-import courseModel from "@/models/gallery";
+import courseModel from "@/models/course";
 
 
 
@@ -29,6 +29,7 @@ export async function DELETE(req, { params }) {
         await dbConnect();
 
         const { id } = await params;
+        console.log(id)
 
         const data = await courseModel.findByIdAndDelete(id);
 

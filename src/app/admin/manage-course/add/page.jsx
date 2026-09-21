@@ -17,9 +17,32 @@ export default function CourseAdd() {
         courseName: "", category: "", eligiblity: "", duration: "",
         details: "", status: true, courseImg: ''
     });
+    const [courseCategories, setCourseCategories] = useState([]);
+    const [categoryLoading, setCategoryLoading] = useState(false);
 
 
 
+    // Get Course Categories;
+    useEffect(() => {
+        (async () => {
+            try {
+                setCategoryLoading(true)
+                const URL = `/api/course-category`;
+                const req = await fetch(URL);
+                const res = await req.json();
+                if (req.status !== 200) {
+                    return toast(res.err || "error", "error");
+                }
+
+                setCourseCategories(res.data);
+
+            } catch (err) {
+                return toast("Something went wrong", "error")
+            } finally {
+                setCategoryLoading(false)
+            }
+        })()
+    }, [])
 
 
     const set = (key) => (e) => setForm({ ...form, [key]: e.target.value });
@@ -87,9 +110,14 @@ export default function CourseAdd() {
                                     }}
                                     value={form.category}
                                     className="w-full focus:border-violet-700 rounded border border-slate-200 px-3 py-2 text-sm text-slate-700 outline-none">
-                                    <option value={""}>Select</option>
-                                    <option value={"gallery"}>Gallery</option>
-                                    <option value={"certificate"}>Certificate</option>
+                                    <option value={""}>{categoryLoading? "Loading...":"Select"} </option>
+                                    {
+                                        courseCategories.map((c, _) => {
+                                            return (
+                                                <option key={c._id} value={c._id}>{c.categoryName}</option>
+                                            )
+                                        })
+                                    }
                                 </select>
                             </div>
                             <div className="w-full flex flex-col md:flex-row gap-4 mt-1">

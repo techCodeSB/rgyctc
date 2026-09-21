@@ -1,8 +1,6 @@
 const mongoose = require("mongoose");
 
 const contactSchema = new mongoose.Schema({
-    bannerTitle: String,
-    bannerSubtitle: String,
     sectionTitle: String,
     sectionDesc: String,
     address: String,

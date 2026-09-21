@@ -1,8 +1,6 @@
 import mongoose from 'mongoose';
 
 const aboutSchema = new mongoose.Schema({
-    bannerTitle: String,
-    bannerSubtitle: String,
     aboutTitle: String,
     aboutDescription: String,
     aboutImage: String,

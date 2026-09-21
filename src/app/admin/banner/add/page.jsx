@@ -14,12 +14,38 @@ export default function BannerAdd() {
     const toast = useToast();
     const [mobileOpen, setMobileOpen] = useState(false);
     const [form, setForm] = useState({
-        page: "", bannerTitle: "", bannerSubtitle: "", bannerImg: [""]
+        page: "", bannerTitle: "", bannerSubtitle: "", bannerImg: [""], courseCategory: ""
     });
-    const pages = ["Home", "About", "Contact", "Gallery", "Course", 
+    const pages = ["Home", "About", "Contact", "Gallery", "Course",
         "Center", "Student", "Bank Account", "New Center", "Center Franchise",
         "Faculty", "Course"
-    ]
+    ];
+    const [courseCategories, setCourseCategories] = useState([]);
+    const [categoryLoading, setCategoryLoading] = useState(false);
+
+
+
+
+    useEffect(() => {
+        (async () => {
+            try {
+                setCategoryLoading(true)
+                const URL = `/api/course-category`;
+                const req = await fetch(URL);
+                const res = await req.json();
+                if (req.status !== 200) {
+                    return toast(res.err || "error", "error");
+                }
+
+                setCourseCategories(res.data);
+
+            } catch (err) {
+                return toast("Something went wrong", "error")
+            } finally {
+                setCategoryLoading(false)
+            }
+        })()
+    }, [])
 
     const set = (key) => (e) => setForm({ ...form, [key]: e.target.value });
 
@@ -64,23 +90,46 @@ export default function BannerAdd() {
                 <main className="flex-1 overflow-y-auto p-4">
                     <div className="bg-white rounded-lg shadow p-6 sm:p-8 space-y-8">
                         <Section title="Add Banner">
-                            <select 
-                                onChange={set("page")}
-                                value={form.page}
-                                className="w-full focus:border-violet-700 rounded border border-slate-200 px-3 py-2 text-sm text-slate-700 outline-none resize-none"
-                            >
-                                <option value={""} >Select Page</option>
-                                {
-                                    pages.map((p, _)=>{
-                                        return <option value={p} key={p}>{p}</option>
-                                    })
-                                }
-                            </select>
-
                             <div className="w-full flex items-center flex-col md:flex-row gap-4">
-                                <Field label="Banner Title *" className="w-full" value={form.bannerTitle} onChange={set("bannerTitle")} />
-                                <Field label="Banner Subtitle *" className="w-full" value={form.bannerSubtitle} onChange={set("bannerSubtitle")} />
+                                <select
+                                    onChange={set("page")}
+                                    value={form.page}
+                                    className="w-full focus:border-violet-700 rounded border border-slate-200 px-3 py-2 text-sm text-slate-700 outline-none resize-none"
+                                >
+                                    <option value={""} >Select Page</option>
+                                    {
+                                        pages.map((p, _) => {
+                                            return <option value={p} key={p}>{p}</option>
+                                        })
+                                    }
+                                </select>
+                                {
+                                    form.page === "Course" && (
+                                        <select
+                                            onChange={set("courseCategory")}
+                                            value={form.courseCategory}
+                                            className="w-full focus:border-violet-700 rounded border border-slate-200 px-3 py-2 text-sm text-slate-700 outline-none resize-none"
+                                        >
+                                            <option value={""} >{categoryLoading ? "Loading..." : "Select Category"}</option>
+                                            {
+                                                courseCategories.map((c, _) => {
+                                                    return <option value={c._id} key={c._id}>{c.categoryName}</option>
+                                                })
+                                            }
+                                        </select>
+                                    )
+                                }
                             </div>
+
+
+                            {
+                                form.page !== "Home" && (
+                                    <div className="w-full flex items-center flex-col md:flex-row gap-4">
+                                        <Field label="Banner Title *" className="w-full" value={form.bannerTitle} onChange={set("bannerTitle")} />
+                                        <Field label="Banner Subtitle *" className="w-full" value={form.bannerSubtitle} onChange={set("bannerSubtitle")} />
+                                    </div>
+                                )
+                            }
                             {
                                 form.bannerImg.map((b, i) => {
                                     return (

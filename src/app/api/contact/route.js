@@ -8,8 +8,7 @@ export async function POST(req) {
         await dbConnect();
 
         const {
-            bannerTitle, bannerSubtitle, sectionTitle, sectionDesc,
-            address, phone, email, mapUrl
+            sectionTitle, sectionDesc, address, phone, email, mapUrl
         } = await req.json();
 
 
@@ -19,7 +18,7 @@ export async function POST(req) {
 
         const about = await contactModel.updateOne({}, {
             $set: {
-                bannerTitle, bannerSubtitle, sectionTitle, sectionDesc,
+                sectionTitle, sectionDesc,
                 address, phone, email, mapUrl
             }
         }, { upsert: true })

@@ -8,14 +8,14 @@ export async function POST(req) {
         await dbConnect();
 
         const {
-            bannerTitle, bannerSubtitle, aboutTitle, aboutDescription, aboutImage, historyTitle,
+            aboutTitle, aboutDescription, aboutImage, historyTitle,
             historyDescription, historyData, missionTitle, missionDescription, visionTitle, visionDescription,
             principleTitle, principleDescription, principleData, mangmentTitle, managmentDescription
         } = await req.json();
 
         const about = await aboutModel.updateOne({}, {
             $set: {
-                bannerTitle, bannerSubtitle, aboutTitle, aboutDescription, aboutImage, historyTitle,
+                aboutTitle, aboutDescription, aboutImage, historyTitle,
                 historyDescription, historyData, missionTitle, missionDescription, visionTitle, visionDescription,
                 principleTitle, principleDescription, principleData, mangmentTitle, managmentDescription
             }

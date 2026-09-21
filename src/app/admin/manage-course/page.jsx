@@ -21,13 +21,16 @@ export default function ManageCourse() {
     const [sortDirection, setSortDirection] = useState("asc");
     const [data, setData] = useState([]);
     const columns = [
+        { name: "Course Name", selector: (row) => row.courseName, sortable: true, sortField: "courseName" },
         {
-            name: "Image",
+            name: "Course Image",
             cell: (row) => (
-                <img src={row.img} className="h-10 w-10 border border-gray-300 rounded-full my-1" />
+                <img src={row.courseImg} className="h-10 w-10 border border-gray-300 rounded-full my-1" />
             ),
         },
-        { name: "Type", selector: (row) => row.type, sortable: true, sortField: "type" },
+        { name: "Category", selector: (row) => row.category.categoryName, sortable: true, sortField: "courseCategory" },
+        { name: "Duration", selector: (row) => row.duration, sortable: true, sortField: "duration" },
+        { name: "Eligiblity", selector: (row) => row.eligiblity },
         { name: "Status", selector: (row) => row.status === true ? "Active" : "Inactive", sortable: true, sortField: "status" },
         {
             name: "Actions",
@@ -91,6 +94,7 @@ export default function ManageCourse() {
                 }
 
                 setData(res.data)
+                console.log(res.data)
                 setTotalData(res.total);
                 setPage(res.page);
                 setLimit(res.limit);
