@@ -27,7 +27,7 @@ export async function POST(req) {
 
         // insert Data
         const insert = await bannerModel.create({
-            page, bannerTitle, bannerSubtitle, bannerImg, courseCategory
+            page, bannerTitle, bannerSubtitle, bannerImg, courseCategory: courseCategory || null
         });
 
         if (!insert) {
@@ -37,7 +37,7 @@ export async function POST(req) {
         return res.json({ data: insert }, { status: 201 })
 
     } catch (err) {
-        return res.json({ err: "Something went wrong" }, { status: 500 })
+        return res.json({ err: "Something went wrong" + err }, { status: 500 })
     }
 }
 

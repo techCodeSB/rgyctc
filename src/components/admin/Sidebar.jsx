@@ -11,6 +11,8 @@ import { TbLayoutDashboardFilled } from "react-icons/tb";
 import { CiBank } from "react-icons/ci";
 import { MdContactPhone } from "react-icons/md";
 import { TiHome } from "react-icons/ti";
+import { IoIosNotifications } from "react-icons/io";
+
 import Link from 'next/link';
 
 const menu = [
@@ -27,6 +29,7 @@ const menu = [
     // { label: "Video Management", icon: FaYoutube },
     // { label: "Online work", icon: FaLink },
     { label: "Center", icon: FaMapMarkerAlt, link: '/admin/center' },
+    { label: "Center Request", icon: IoIosNotifications, link: '/admin/center-request' },
     { label: "Course Management", icon: SiBookstack, link: '/admin/manage-course' },
     { label: "Student Management", icon: FaGraduationCap },
 ];
@@ -67,12 +70,18 @@ const Sidebar = () => {
                             <p className="text-xs text-white/80 whitespace-nowrap">Administrator</p>
                         </div>
                     )}
+                    {/* <h1 className='text-sm'>Rajeev Gandhi Youth Computer</h1>
+                    <h5 className='text-sm'>Training Centre</h5> */}
                 </div>
 
                 <nav className="flex-1 overflow-y-auto overflow-x-hidden pb-2 sidebar-scroll">
                     <ul className="text-white text-[13px]">
                         {menu.map(({ label, icon: Icon, link }) => {
-                            const isActive = link && (link === "/admin" ? pathname === link : pathname.startsWith(link));
+                            const isActive =
+                                link &&
+                                (link === "/admin"
+                                    ? pathname === link
+                                    : pathname === link || pathname.startsWith(`${link}/`));
                             return (
                                 <li key={label}>
                                     <Link

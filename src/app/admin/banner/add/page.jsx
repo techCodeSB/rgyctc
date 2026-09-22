@@ -66,7 +66,7 @@ export default function BannerAdd() {
             }
 
             setForm({
-                title: "", bannerTitle: "", bannerSubtitle: "", bannerImg: [""]
+                page: "", bannerTitle: "", bannerSubtitle: "", bannerImg: [""]
             })
 
             return toast(res.msg || "Create successfully", "success");
@@ -88,7 +88,7 @@ export default function BannerAdd() {
             <div className="flex-1 flex flex-col min-w-0">
                 <Header />
                 <main className="flex-1 overflow-y-auto p-4">
-                    <div className="bg-white rounded-lg shadow p-6 sm:p-8 space-y-8">
+                    <div className="bg-white rounded-lg shadow p-5! sm:p-8 space-y-8">
                         <Section title="Add Banner">
                             <div className="w-full flex items-center flex-col md:flex-row gap-4">
                                 <select

@@ -1,12 +1,11 @@
 "use client";
 import Field from "@/components/admin/Field";
-import Footer from "@/components/admin/Footer";
 import Header from "@/components/admin/Header";
 import Section from "@/components/admin/Section";
 import Sidebar from "@/components/admin/Sidebar";
 import { useToast } from "@/components/toast";
 import { useEffect, useState } from "react";
-import { FaPlus, FaSave } from "react-icons/fa";
+import { FaSave } from "react-icons/fa";
 
 
 
@@ -100,7 +99,6 @@ export default function ManageBank() {
                         </div>
                     </div>
                 </main>
-                {/* <Footer /> */}
             </div>
         </div>
     );

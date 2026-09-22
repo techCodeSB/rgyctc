@@ -22,14 +22,14 @@ export default function Center() {
     const [data, setData] = useState([]);
     const columns = [
         { name: "Center Id", selector: (row) => row.centerId, sortable: true, sortField: "centerId" },
-        { name: "Password", selector: (row) => row.password, sortable: false, sortField: "password" },
-        { name: "Center Name", selector: (row) => row.centerName, sortable: false, sortField: "centerName" },
-        { name: "Director Name", selector: (row) => row.directorName, sortable: false, sortField: "directorName" },
-        { name: "Phone", selector: (row) => row.phone, sortable: false, sortField: "phone" },
-        { name: "Email", selector: (row) => row.email, sortable: false, sortField: "email" },
-        { name: "State", selector: (row) => row.state, sortable: false, sortField: "state" },
-        { name: "City", selector: (row) => row.city, sortable: false, sortField: "city" },
-        { name: "Status", selector: (row) => row.status, sortable: true, sortField: "status" },
+        { name: "Password", selector: (row) => row.password, sortField: "password" },
+        { name: "Center Name", selector: (row) => row.centerName, sortField: "centerName" },
+        { name: "Director Name", selector: (row) => row.directorName, sortField: "directorName" },
+        { name: "Phone", selector: (row) => row.phone, sortField: "phone" },
+        { name: "Email", selector: (row) => row.email, sortField: "email" },
+        { name: "State", selector: (row) => row.state, sortField: "state" },
+        { name: "City", selector: (row) => row.city,  sortField: "city" },
+        { name: "Status", selector: (row) => row.status === true ? "Active" : "Inactive", sortField: "status" },
         {
             name: "Actions",
             cell: (row) => (

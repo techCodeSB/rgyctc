@@ -9,10 +9,12 @@ const centerRequestSchema = new mongoose.Schema({
     homeCity: String,
     homeZipCode: String,
     homeState: String,
+
     instituteAdd: String,
     instituteCity: String,
     instituteZipCode: String,
     instituteState: String,
+    
     instituteHedPhoto: String,
     voterImg: String,
     panImg: String,

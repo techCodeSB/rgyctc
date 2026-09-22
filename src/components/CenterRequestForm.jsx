@@ -53,7 +53,7 @@ export default function CenterRequestForm() {
                     <option value="">Select</option>
                     {
                         indianStatesAndUTs.map((s, i) => {
-                            return <option value={s}>{s}</option>
+                            return <option value={s} key={i}>{s}</option>
                         })
                     }
                 </select>
@@ -74,11 +74,11 @@ export default function CenterRequestForm() {
             </div>
             <div className='flex flex-col mt-5 text-sm'>
                 <label>Select State*</label>
-                <select name="home_state" required className={inputClass}>
+                <select name="institute_state" required className={inputClass}>
                     <option value="">Select</option>
                     {
                         indianStatesAndUTs.map((s, i) => {
-                            return <option value={s}>{s}</option>
+                            return <option value={s} key={s}>{s}</option>
                         })
                     }
                 </select>

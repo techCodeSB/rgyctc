@@ -50,7 +50,9 @@ export async function PATCH(req, { params }) {
 
         const { id } = await params;
 
-        const { courseName, category, eligiblity, duration, details, status, courseImg } = await req.json();
+        const { courseName, category, eligiblity, duration, details, status, courseImg ,
+            isFeatured
+        } = await req.json();
 
         if ([courseName, category, eligiblity, duration].some((field) => !field || field === "")) {
             return res.json({ err: "required fields are empty!" }, { status: 400 })
@@ -64,7 +66,8 @@ export async function PATCH(req, { params }) {
 
         const update = await courseModel.updateOne({ _id: id }, {
             $set: {
-                courseName, category, eligiblity, duration, details, status, courseImg
+                courseName, category, eligiblity, duration, details, status, courseImg,
+                isFeatured
             }
         })
 

@@ -66,7 +66,7 @@ export async function PATCH(req, { params }) {
 
         const update = await bannerModel.updateOne({ _id: id }, {
             $set: {
-                page, bannerTitle, bannerSubtitle, bannerImg, courseCategory
+                page, bannerTitle, bannerSubtitle, bannerImg, courseCategory: courseCategory || null
             }
         })
 

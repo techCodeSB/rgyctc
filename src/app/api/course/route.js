@@ -9,10 +9,10 @@ export async function POST(req) {
         await dbConnect();
 
         const {
-            courseName, category, eligiblity, duration, details, status, courseImg
+            courseName, category, eligiblity, duration, 
+            details, status, courseImg, isFeatured
         } = await req.json();
 
-        console.log(courseName, category, eligiblity, duration, details, status, courseImg)
 
         if ([courseName, category, eligiblity, duration].some((field) => !field || field === "")) {
             return res.json({ err: "required fields are empty!" }, { status: 400 })
@@ -26,7 +26,8 @@ export async function POST(req) {
 
         // insert Data
         const insert = await courseModel.create({
-            courseName, category, eligiblity, duration, details, status, courseImg
+            courseName, category, eligiblity, duration, 
+            details, status, courseImg, isFeatured
         });
 
         if (!insert) {

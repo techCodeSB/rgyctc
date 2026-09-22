@@ -22,8 +22,8 @@ export default function Banner() {
     const [data, setData] = useState([]);
     const columns = [
         { name: "Page", selector: (row) => row.page, sortable: true, sortField: "page" },
-        { name: "Banner Title", selector: (row) => row.bannerTitle, sortable: true, sortField: "bannerTitle" },
-        { name: "Banner Subtitle", selector: (row) => row.bannerSubtitle, sortable: true, sortField: "bannerSubtitle" },
+        { name: "Banner Title", selector: (row) => row.bannerTitle, sortField: "bannerTitle" },
+        { name: "Banner Subtitle", selector: (row) => row.bannerSubtitle, sortField: "bannerSubtitle" },
         {
             name: "Actions",
             cell: (row) => (
@@ -55,9 +55,7 @@ export default function Banner() {
         try {
             setLoading(true);
             const URL = `/api/banner/${id}`;
-            const req = await fetch(URL, {
-                method: 'DELETE'
-            });
+            const req = await fetch(URL, { method: 'DELETE' });
             const res = await req.json();
             if (req.status !== 200) {
                 return toast(res.err || "error", "error");
@@ -117,7 +115,7 @@ export default function Banner() {
                             limit={limit}
                             loading={loading}
                             onPageChange={setPage}
-                            onLimitChange={(newLimit) => { setLimit(newLimit); setPage(1)}}
+                            onLimitChange={(newLimit) => { setLimit(newLimit); setPage(1) }}
                             onSort={(column, direction) => {
                                 setSortField(column.sortField ?? column.selector);
                                 setSortDirection(direction);

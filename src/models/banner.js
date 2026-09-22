@@ -7,7 +7,8 @@ const bannerSchema = new mongoose.Schema({
     bannerImg: Array,
     courseCategory: {
         type: mongoose.Schema.Types.ObjectId,
-        ref: 'course_categories'
+        ref: 'course_categories',
+        default: null
     },
 }, { timestamps: true });
 

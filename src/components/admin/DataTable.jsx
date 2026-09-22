@@ -3,6 +3,7 @@ import { useRouter } from "next/navigation";
 import DataTable from "react-data-table-component";
 import { FiDownload } from "react-icons/fi";
 import { MdAddTask } from "react-icons/md";
+
 import * as XLSX from "xlsx";
 
 export default function MyDataTable({
@@ -31,7 +32,7 @@ export default function MyDataTable({
     return (
         <div className="w-full">
             <div className="w-full flex justify-between items-center mb-3 border-b pb-4">
-                <h1 className="text-gray-700 text-lg uppercase">{title}</h1>
+                <h1 className="text-gray-700 text-lg uppercase w-full">{title}</h1>
                 <div className="w-full flex items-center justify-end gap-3">
                     <button
                         onClick={exportExcel}
@@ -67,6 +68,7 @@ export default function MyDataTable({
                 noDataComponent={<div className="py-6 text-center">No data found</div>}
                 highlightOnHover
                 dense
+                
             />
         </div>
     );

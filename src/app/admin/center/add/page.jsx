@@ -6,6 +6,7 @@ import Sidebar from "@/components/admin/Sidebar";
 import { useToast } from "@/components/toast";
 import { useEffect, useState } from "react";
 import { FaSave } from "react-icons/fa";
+import { indianStatesAndUTs } from '@/utils/state';
 
 
 
@@ -99,11 +100,21 @@ export default function CenterAdd() {
                                     onChange={set("pinCode")}
                                     className="w-full"
                                 />
-                                <Field label="State *"
-                                    value={form.state}
-                                    onChange={set("state")}
-                                    className="w-full"
-                                />
+                                <div className="w-full">
+                                    <label className="block text-sm font-medium text-slate-700 mb-1">State*</label>
+                                    <select
+                                        className="w-full focus:border-violet-700 rounded border border-slate-200 px-3 py-2 text-sm text-slate-700 outline-none resize-none"
+                                        value={form.state}
+                                        onChange={set("state")}
+                                    >
+                                        <option value="">Select</option>
+                                        {
+                                            indianStatesAndUTs.map((s, i) => {
+                                                return <option value={s} key={i}>{s}</option>
+                                            })
+                                        }
+                                    </select>
+                                </div>
                             </div>
                             <Field label="Institute Address *"
                                 textarea={true}
