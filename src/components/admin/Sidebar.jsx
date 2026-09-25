@@ -3,7 +3,7 @@ import React from 'react'
 import { useState } from "react";
 import { usePathname } from "next/navigation";
 import {
-    FaChevronDown, FaBookmark, FaImage, FaCommentAlt, FaCamera,
+    FaBookmark, FaImage, FaCommentAlt, FaCamera,
     FaMapMarkerAlt, FaGraduationCap, FaChalkboardTeacher, FaInfoCircle
 } from "react-icons/fa";
 import { SiBookstack } from "react-icons/si";
@@ -26,8 +26,6 @@ const menu = [
     { label: "Testimonial", icon: FaCommentAlt, link: '/admin/testimonial' },
     { label: "Gallery Management", icon: FaCamera, link: '/admin/gallery' },
     { label: "Manage Bank Details", icon: CiBank, link: '/admin/manage-bank' },
-    // { label: "Video Management", icon: FaYoutube },
-    // { label: "Online work", icon: FaLink },
     { label: "Center", icon: FaMapMarkerAlt, link: '/admin/center' },
     { label: "Center Request", icon: IoIosNotifications, link: '/admin/center-request' },
     { label: "Course Management", icon: SiBookstack, link: '/admin/manage-course' },
@@ -42,7 +40,6 @@ const Sidebar = () => {
 
 
 
-
     return (
         <>
             {mobileOpen && (
@@ -53,7 +50,7 @@ const Sidebar = () => {
             )}
 
             <aside
-                className={`fixed lg:static z-40 h-full bg-[#003E32] flex flex-col transition-all duration-300
+                className={`fixed lg:static z-40 h-full bg-[#1e2a48] flex flex-col transition-all duration-300
                 ${mobileOpen ? "translate-x-0" : "-translate-x-full"} lg:translate-x-0
                 ${collapsed ? "lg:w-20" : "w-64"}`}
             >
@@ -61,17 +58,16 @@ const Sidebar = () => {
                     <img src="https://i.pravatar.cc/64?img=12" className="w-11 h-11 rounded-full ring-2 ring-white shrink-0" alt="avatar" />
                     {!collapsed && (
                         <div className="overflow-hidden">
-                            <button
+                            {/* <button
                                 onClick={() => setProfileOpen((v) => !v)}
                                 className="flex items-center gap-1 text-white font-semibold text-sm whitespace-nowrap"
                             >
-                                Gorachand Maity <FaChevronDown size={12} />
+                                Gorachand Maity
                             </button>
-                            <p className="text-xs text-white/80 whitespace-nowrap">Administrator</p>
+                            <p className="text-xs text-white/80 whitespace-nowrap">Administrator</p> */}
+                            <h1 className='text-3xl text-center font-bold'>RGYCTC</h1>
                         </div>
                     )}
-                    {/* <h1 className='text-sm'>Rajeev Gandhi Youth Computer</h1>
-                    <h5 className='text-sm'>Training Centre</h5> */}
                 </div>
 
                 <nav className="flex-1 overflow-y-auto overflow-x-hidden pb-2 sidebar-scroll">

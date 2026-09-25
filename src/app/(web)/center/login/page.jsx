@@ -36,7 +36,7 @@ const CenterLogin = async () => {
 
             {/* Login FORM Section */}
             <section className='my-10 bg-white w-full flex items-center justify-center'>
-                <div className='bg-gray-50 shadow-lg rounded p-5 text-gray-800 my-30 w-100'>
+                <div className='bg-gray-50 border border-gray-200 shadow-lg rounded p-5 text-gray-800 my-30 w-100'>
                     <h1 className='underline text-center text-xl font-bold'>Login</h1>
                     <form action="" className='mt-10'>
                         <div className='flex flex-col text-sm'>

@@ -63,6 +63,7 @@ export async function GET(req) {
         const limit = parseInt(searchParams.get("limit")) || 10;
         const skip = (page - 1) * limit;
 
+
         const [data, total] = await Promise.all([
             centerModel.find().skip(skip).limit(limit).sort({ _id: -1 }),
             centerModel.countDocuments()
