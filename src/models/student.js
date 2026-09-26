@@ -2,24 +2,27 @@ import mongoose from 'mongoose'
 
 
 const studentSchema = new mongoose.Schema({
-    registrationId: String,
+    registrationId: {
+        type: String,
+        unique: true
+    },
     centerId: {
         type: mongoose.Schema.Types.ObjectId,
         ref: "center"
     },
     courseCategoryId: {
         type: mongoose.Schema.Types.ObjectId,
-        ref: "course_category"
+        ref: "course_categories"
     },
     courseId: {
         type: mongoose.Schema.Types.ObjectId,
         ref: "course"
     },
     studentName: String,
-    dateOfBirth:Date,
+    dateOfBirth: Date,
     gender: {
-        typ: String,
-        enum:['male', 'female']
+        type: String,
+        enum: ['male', 'female', 'other']
     },
     fatherOrGurdianName: String,
     motherName: String,
@@ -27,8 +30,9 @@ const studentSchema = new mongoose.Schema({
     session: String,
     address: String,
     phone: String,
+    adharNumber: String,
     profileImg: String,
-    addmissionDate: String,
+    addmissionDate: Date,
     status: {
         type: Boolean,
         default: true

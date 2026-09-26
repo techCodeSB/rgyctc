@@ -53,8 +53,16 @@ export async function GET(req) {
         const limit = parseInt(searchParams.get("limit")) || 10;
         const skip = (page - 1) * limit;
 
+        const courseCategoryId = searchParams.get("category");
+
+
+        // Filter
+        const filter = {};
+        if(courseCategoryId) filter.category = courseCategoryId
+
+        
         const [data, total] = await Promise.all([
-            courseModel.find().populate("category").skip(skip).limit(limit).sort({ _id: -1 }),
+            courseModel.find(filter).populate("category").skip(skip).limit(limit).sort({ _id: -1 }),
             courseModel.countDocuments()
         ]);
 

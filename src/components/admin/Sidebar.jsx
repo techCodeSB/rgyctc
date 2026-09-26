@@ -29,7 +29,7 @@ const menu = [
     { label: "Center", icon: FaMapMarkerAlt, link: '/admin/center' },
     { label: "Center Request", icon: IoIosNotifications, link: '/admin/center-request' },
     { label: "Course Management", icon: SiBookstack, link: '/admin/manage-course' },
-    { label: "Student Management", icon: FaGraduationCap },
+    { label: "Student Management", icon: FaGraduationCap, link: '/admin/manage-student' },
 ];
 
 const Sidebar = () => {
@@ -50,9 +50,9 @@ const Sidebar = () => {
             )}
 
             <aside
-                className={`fixed lg:static z-40 h-full bg-[#1e2a48] flex flex-col transition-all duration-300
+                className={`fixed lg:static z-40 h-full bg-[#002677] flex flex-col transition-all duration-300
                 ${mobileOpen ? "translate-x-0" : "-translate-x-full"} lg:translate-x-0
-                ${collapsed ? "lg:w-20" : "w-64"}`}
+                ${collapsed ? "lg:w-20" : "w-55"}`}
             >
                 <div className="flex items-center gap-3 px-4 py-2.5 border-white/20 shrink-0 shadow">
                     <img src="https://i.pravatar.cc/64?img=12" className="w-11 h-11 rounded-full ring-2 ring-white shrink-0" alt="avatar" />

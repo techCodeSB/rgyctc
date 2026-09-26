@@ -50,7 +50,7 @@ export async function PATCH(req, { params }) {
 
         const { id } = await params;
 
-        const { courseName, category, eligiblity, duration, details, status, courseImg ,
+        const { courseName, category, eligiblity, duration, details, status, courseImg,
             isFeatured
         } = await req.json();
 
@@ -59,7 +59,7 @@ export async function PATCH(req, { params }) {
         }
 
         // Check existance;
-        const isExist = await courseModel.findOne({ courseName });
+        const isExist = await courseModel.findOne({ courseName, _id: { $ne: id } });
         if (isExist) {
             return res.json({ err: "This Course already exists" }, { status: 409 })
         }

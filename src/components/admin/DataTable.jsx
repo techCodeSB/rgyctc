@@ -3,6 +3,8 @@ import { useRouter } from "next/navigation";
 import DataTable from "react-data-table-component";
 import { FiDownload } from "react-icons/fi";
 import { MdAddTask } from "react-icons/md";
+import { CgAdd } from "react-icons/cg";
+
 
 import * as XLSX from "xlsx";
 
@@ -45,7 +47,7 @@ export default function MyDataTable({
                             onClick={() => router.push(add)}
                             className="cursor-pointer flex items-center gap-1 px-3 py-1.5 text-sm bg-blue-600 text-white rounded hover:bg-blue-700"
                         >
-                            <MdAddTask size={14} /> Add New
+                            <CgAdd size={14} /> Add New
                         </button>
                     )}
                 </div>

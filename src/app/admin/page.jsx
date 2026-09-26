@@ -40,7 +40,7 @@ export default function Dashboard() {
                         ))}
                     </div>
                 </main>
-                <Footer/>
+                {/* <Footer/> */}
             </div>
         </div>
     );
