@@ -29,7 +29,14 @@ export default function Center() {
         { name: "Email", selector: (row) => row.email, sortField: "email" },
         { name: "State", selector: (row) => row.state, sortField: "state" },
         { name: "City", selector: (row) => row.city,  sortField: "city" },
-        { name: "Status", selector: (row) => row.status === true ? "Active" : "Inactive", sortField: "status" },
+        {
+            name: "Status", cell: (row) => (
+                <div className={`badge ${row.status ? "blue-badge" : "red-badge"}`}>
+                    {row.status === true ? "Active" : "Inactive"}
+                </div>
+            ),
+            sortable: true, sortField: "status"
+        },
         {
             name: "Actions",
             cell: (row) => (

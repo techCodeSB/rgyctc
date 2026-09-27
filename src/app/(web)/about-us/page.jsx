@@ -4,6 +4,8 @@ import React from 'react';
 import aboutModel from '@/models/about';
 import bannerModel from '@/models/banner';
 import dbConnect from '@/lib/connection';
+import FeatureTeachersGrid from '@/components/FeatureTeachersGrid';
+import HeroBanner from '@/components/HeroBanner';
 
 const getData = async () => {
     try {
@@ -19,7 +21,6 @@ const getData = async () => {
 }
 
 
-
 const AboutUs = async () => {
     const { aboutData, banner } = await getData();
 
@@ -27,25 +28,15 @@ const AboutUs = async () => {
         <>
             <Header />
 
-            {/* <!-- 2. Page Hero Banner --> */}
-            {
+             {
                 banner?.bannerTitle && (
-                    <section className="bg-slate-900 text-white py-16 relative overflow-hidden">
-                        <div className="absolute inset-0 opacity-10 mix-blend-overlay">
-                            <img src={banner.bannerImg[0]} alt="About Banner"
-                                className="w-full h-full object-cover"
-                            />
-                        </div>
-                        <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10 text-center space-y-4">
-                            <h1 className="text-4xl md:text-5xl font-bold font-heading">{banner?.bannerTitle}</h1>
-                            <p className="text-slate-300 text-base md:text-lg max-w-2xl mx-auto">
-                                {banner?.bannerSubtitle}
-                            </p>
-                        </div>
-                    </section>
+                    <HeroBanner
+                        bannerImg={banner.bannerImg[0]}
+                        bannerTitle={banner?.bannerTitle}
+                        bannerSubtitle={banner?.bannerSubtitle}
+                    />
                 )
             }
-
 
             {/* <!-- 3. Our Story Section --> */}
             <section className="py-20 bg-white">
@@ -193,159 +184,7 @@ const AboutUs = async () => {
                     </div>
 
                     {/* <!-- Staff Grid --> */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
-                        {/* <!-- Staff 1 --> */}
-                        <div className="bg-[#f8fafc] rounded-2xl overflow-hidden border border-slate-100 hover:shadow-md transition-all duration-300 text-center flex flex-col justify-between p-6 space-y-4 group">
-                            <div className="relative w-24 h-24 mx-auto overflow-hidden rounded-full border-4 border-slate-50 shadow-sm">
-                                <img src="https://rgyctc.org/assets/images/teachers/thumb/1550233229128803.jpg" alt="Gorachand Maity" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
-                            </div>
-                            <div className="space-y-1">
-                                <h3 className="text-base font-bold font-heading text-brand-dark group-hover:text-brand-orange transition-colors">Gorachand Maity</h3>
-                                <span className="text-[10px] font-bold uppercase tracking-wider text-brand-teal block">Director</span>
-                            </div>
-                            <p className="text-slate-500 text-xs leading-relaxed font-sans">
-                                Providing the long-term vision, leadership, and resources to build computer literacy in our youth.
-                            </p>
-                            <div className="flex items-center justify-center space-x-3 text-slate-400 pt-2 border-t border-slate-200/60">
-                                <a href="#" className="hover:text-brand-orange transition-colors"><i className="fab fa-facebook"></i></a>
-                                <a href="#" className="hover:text-brand-orange transition-colors"><i className="fab fa-twitter"></i></a>
-                                <a href="#" className="hover:text-brand-orange transition-colors"><i className="fab fa-linkedin"></i></a>
-                            </div>
-                        </div>
-
-                        {/* <!-- Staff 2 --> */}
-                        <div className="bg-[#f8fafc] rounded-2xl overflow-hidden border border-slate-100 hover:shadow-md transition-all duration-300 text-center flex flex-col justify-between p-6 space-y-4 group">
-                            <div className="relative w-24 h-24 mx-auto overflow-hidden rounded-full border-4 border-slate-50 shadow-sm">
-                                <img src="https://rgyctc.org/assets/images/teachers/thumb/1550232847326365.jpg" alt="Sisir Maity" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
-                            </div>
-                            <div className="space-y-1">
-                                <h3 className="text-base font-bold font-heading text-brand-dark group-hover:text-brand-orange transition-colors">Sisir Maity</h3>
-                                <span className="text-[10px] font-bold uppercase tracking-wider text-brand-teal block">Accountant & Admin</span>
-                            </div>
-                            <p className="text-slate-500 text-xs leading-relaxed font-sans">
-                                Managing database verifications, center admissions logs, financial logs, and registrations.
-                            </p>
-                            <div className="flex items-center justify-center space-x-3 text-slate-400 pt-2 border-t border-slate-200/60">
-                                <a href="#" className="hover:text-brand-orange transition-colors"><i className="fab fa-facebook"></i></a>
-                                <a href="#" className="hover:text-brand-orange transition-colors"><i className="fab fa-twitter"></i></a>
-                                <a href="#" className="hover:text-brand-orange transition-colors"><i className="fab fa-linkedin"></i></a>
-                            </div>
-                        </div>
-
-                        {/* <!-- Staff 3 --> */}
-                        <div className="bg-[#f8fafc] rounded-2xl overflow-hidden border border-slate-100 hover:shadow-md transition-all duration-300 text-center flex flex-col justify-between p-6 space-y-4 group">
-                            <div className="relative w-24 h-24 mx-auto overflow-hidden rounded-full border-4 border-slate-50 shadow-sm">
-                                <img src="https://rgyctc.org/assets/images/teachers/thumb/1550233073238538.jpg" alt="Ananda Das" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
-                            </div>
-                            <div className="space-y-1">
-                                <h3 className="text-base font-bold font-heading text-brand-dark group-hover:text-brand-orange transition-colors">Ananda Das</h3>
-                                <span className="text-[10px] font-bold uppercase tracking-wider text-brand-teal block">Teacher</span>
-                            </div>
-                            <p className="text-slate-500 text-xs leading-relaxed font-sans">
-                                Teaching operational databases, HTML basics, visual design suites, and practical lab projects.
-                            </p>
-                            <div className="flex items-center justify-center space-x-3 text-slate-400 pt-2 border-t border-slate-200/60">
-                                <a href="#" className="hover:text-brand-orange transition-colors"><i className="fab fa-facebook"></i></a>
-                                <a href="#" className="hover:text-brand-orange transition-colors"><i className="fab fa-twitter"></i></a>
-                                <a href="#" className="hover:text-brand-orange transition-colors"><i className="fab fa-linkedin"></i></a>
-                            </div>
-                        </div>
-
-                        {/* <!-- Staff 4 --> */}
-                        <div className="bg-[#f8fafc] rounded-2xl overflow-hidden border border-slate-100 hover:shadow-md transition-all duration-300 text-center flex flex-col justify-between p-6 space-y-4 group">
-                            <div className="relative w-24 h-24 mx-auto overflow-hidden rounded-full border-4 border-slate-50 shadow-sm">
-                                <img src="https://rgyctc.org/assets/images/teachers/thumb/1552733634293634.jpeg" alt="Kamalendu Bera" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
-                            </div>
-                            <div className="space-y-1">
-                                <h3 className="text-base font-bold font-heading text-brand-dark group-hover:text-brand-orange transition-colors">Kamalendu Bera</h3>
-                                <span className="text-[10px] font-bold uppercase tracking-wider text-brand-teal block">Tally & Accounting Teacher</span>
-                            </div>
-                            <p className="text-slate-500 text-xs leading-relaxed font-sans">
-                                Managing financial accounting training, bookkeeping, and visual tax filing workflows.
-                            </p>
-                            <div className="flex items-center justify-center space-x-3 text-slate-400 pt-2 border-t border-slate-200/60">
-                                <a href="#" className="hover:text-brand-orange transition-colors"><i className="fab fa-facebook"></i></a>
-                                <a href="#" className="hover:text-brand-orange transition-colors"><i className="fab fa-twitter"></i></a>
-                                <a href="#" className="hover:text-brand-orange transition-colors"><i className="fab fa-linkedin"></i></a>
-                            </div>
-                        </div>
-
-                        {/* <!-- Staff 5 --> */}
-                        <div className="bg-[#f8fafc] rounded-2xl overflow-hidden border border-slate-100 hover:shadow-md transition-all duration-300 text-center flex flex-col justify-between p-6 space-y-4 group">
-                            <div className="relative w-24 h-24 mx-auto overflow-hidden rounded-full border-4 border-slate-50 shadow-sm">
-                                <img src="https://rgyctc.org/assets/images/teachers/thumb/1552734078166016.jpg" alt="Asim Acharjya" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
-                            </div>
-                            <div className="space-y-1">
-                                <h3 className="text-base font-bold font-heading text-brand-dark group-hover:text-brand-orange transition-colors">Asim Acharjya</h3>
-                                <span className="text-[10px] font-bold uppercase tracking-wider text-brand-teal block">Associate Teacher</span>
-                            </div>
-                            <p className="text-slate-500 text-xs leading-relaxed font-sans">
-                                Assisting in software applications, typing speeds, and student lab training schedules.
-                            </p>
-                            <div className="flex items-center justify-center space-x-3 text-slate-400 pt-2 border-t border-slate-200/60">
-                                <a href="#" className="hover:text-brand-orange transition-colors"><i className="fab fa-facebook"></i></a>
-                                <a href="#" className="hover:text-brand-orange transition-colors"><i className="fab fa-twitter"></i></a>
-                                <a href="#" className="hover:text-brand-orange transition-colors"><i className="fab fa-linkedin"></i></a>
-                            </div>
-                        </div>
-
-                        {/* <!-- Staff 6 --> */}
-                        <div className="bg-[#f8fafc] rounded-2xl overflow-hidden border border-slate-100 hover:shadow-md transition-all duration-300 text-center flex flex-col justify-between p-6 space-y-4 group">
-                            <div className="relative w-24 h-24 mx-auto overflow-hidden rounded-full border-4 border-slate-50 shadow-sm">
-                                <img src="https://rgyctc.org/assets/images/teachers/thumb/1557403482227927.jpg" alt="Rabindra Singha" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
-                            </div>
-                            <div className="space-y-1">
-                                <h3 className="text-base font-bold font-heading text-brand-dark group-hover:text-brand-orange transition-colors">Rabindra Singha</h3>
-                                <span className="text-[10px] font-bold uppercase tracking-wider text-brand-teal block">Associate Teacher</span>
-                            </div>
-                            <p className="text-slate-500 text-xs leading-relaxed font-sans">
-                                Guiding students in digital media, graphic designing, and multimedia modules.
-                            </p>
-                            <div className="flex items-center justify-center space-x-3 text-slate-400 pt-2 border-t border-slate-200/60">
-                                <a href="#" className="hover:text-brand-orange transition-colors"><i className="fab fa-facebook"></i></a>
-                                <a href="#" className="hover:text-brand-orange transition-colors"><i className="fab fa-twitter"></i></a>
-                                <a href="#" className="hover:text-brand-orange transition-colors"><i className="fab fa-linkedin"></i></a>
-                            </div>
-                        </div>
-
-                        {/* <!-- Staff 7 --> */}
-                        <div className="bg-[#f8fafc] rounded-2xl overflow-hidden border border-slate-100 hover:shadow-md transition-all duration-300 text-center flex flex-col justify-between p-6 space-y-4 group">
-                            <div className="relative w-24 h-24 mx-auto overflow-hidden rounded-full border-4 border-slate-50 shadow-sm">
-                                <img src="https://rgyctc.org/assets/images/teachers/thumb/1618913487192248.jpg" alt="Rivu Das" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
-                            </div>
-                            <div className="space-y-1">
-                                <h3 className="text-base font-bold font-heading text-brand-dark group-hover:text-brand-orange transition-colors">Rivu Das</h3>
-                                <span className="text-[10px] font-bold uppercase tracking-wider text-brand-teal block">Support Staff</span>
-                            </div>
-                            <p className="text-slate-500 text-xs leading-relaxed font-sans">
-                                Managing hardware logs, desk queries, and database entry records.
-                            </p>
-                            <div className="flex items-center justify-center space-x-3 text-slate-400 pt-2 border-t border-slate-200/60">
-                                <a href="#" className="hover:text-brand-orange transition-colors"><i className="fab fa-facebook"></i></a>
-                                <a href="#" className="hover:text-brand-orange transition-colors"><i className="fab fa-twitter"></i></a>
-                                <a href="#" className="hover:text-brand-orange transition-colors"><i className="fab fa-linkedin"></i></a>
-                            </div>
-                        </div>
-
-                        {/* <!-- Staff 8 --> */}
-                        <div className="bg-[#f8fafc] rounded-2xl overflow-hidden border border-slate-100 hover:shadow-md transition-all duration-300 text-center flex flex-col justify-between p-6 space-y-4 group">
-                            <div className="relative w-24 h-24 mx-auto overflow-hidden rounded-full border-4 border-white shadow-sm">
-                                <img src="https://rgyctc.org/assets/images/teachers/thumb/1621835186923754.jpeg" alt="Aditi Patra" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
-                            </div>
-                            <div className="space-y-1">
-                                <h3 className="text-base font-bold font-heading text-brand-dark group-hover:text-brand-orange transition-colors">Aditi Patra</h3>
-                                <span className="text-[10px] font-bold uppercase tracking-wider text-brand-teal block">Office Coordinator</span>
-                            </div>
-                            <p className="text-slate-500 text-xs leading-relaxed font-sans">
-                                Supporting student documentation, library operations, and batch scheduling updates.
-                            </p>
-                            <div className="flex items-center justify-center space-x-3 text-slate-400 pt-2 border-t border-slate-200/60">
-                                <a href="#" className="hover:text-brand-orange transition-colors"><i className="fab fa-facebook"></i></a>
-                                <a href="#" className="hover:text-brand-orange transition-colors"><i className="fab fa-twitter"></i></a>
-                                <a href="#" className="hover:text-brand-orange transition-colors"><i className="fab fa-linkedin"></i></a>
-                            </div>
-                        </div>
-                    </div>
+                    <FeatureTeachersGrid />
                 </div>
             </section>
 

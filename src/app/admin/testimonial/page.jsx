@@ -24,7 +24,14 @@ export default function Testimonial() {
         { name: "Name", selector: (row) => row.name, sortable: true, sortField: "name" },
         { name: "Designation", selector: (row) => row.designation, sortable: true, sortField: "designation" },
         { name: "Stars", selector: (row) => row.stars, sortable: true, sortField: "stars" },
-        { name: "Status", selector: (row) => row.status, sortable: true, sortField: "status" },
+        {
+            name: "Status", cell: (row) => (
+                <div className={`badge ${row.status ? "blue-badge" : "red-badge"}`}>
+                    {row.status === true ? "Active" : "Inactive"}
+                </div>
+            ),
+            sortable: true, sortField: "status"
+        },
         {
             name: "Actions",
             cell: (row) => (

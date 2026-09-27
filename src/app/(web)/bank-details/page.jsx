@@ -5,6 +5,7 @@ import bankModel from '@/models/bank';
 import bannerModel from '@/models/banner';
 import dbConnect from '@/lib/connection';
 import QRCode from "qrcode";
+import HeroBanner from '@/components/HeroBanner';
 
 
 const getData = async () => {
@@ -32,25 +33,14 @@ const BankDetails = async () => {
     return (
         <>
             <Header />
-
-            {/* <!-- 2. Page Hero Banner --> */}
+            
             {
                 banner?.bannerTitle && (
-                    <section className="bg-slate-900 text-white py-16 relative overflow-hidden">
-                        {banner.bannerImg[0] && (
-                            <div className="absolute inset-0 opacity-10 mix-blend-overlay">
-                                <img src={banner.bannerImg[0]} alt="About Banner"
-                                    className="w-full h-full object-cover"
-                                />
-                            </div>
-                        )}
-                        <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10 text-center space-y-4">
-                            <h1 className="text-4xl md:text-5xl font-bold font-heading">{banner?.bannerTitle}</h1>
-                            <p className="text-slate-300 text-base md:text-lg max-w-2xl mx-auto">
-                                {banner?.bannerSubtitle}
-                            </p>
-                        </div>
-                    </section>
+                    <HeroBanner
+                        bannerImg={banner.bannerImg[0]}
+                        bannerTitle={banner?.bannerTitle}
+                        bannerSubtitle={banner?.bannerSubtitle}
+                    />
                 )
             }
 

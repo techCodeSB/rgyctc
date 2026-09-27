@@ -33,7 +33,7 @@ const AdminLoginForm = () => {
             }
 
             <div>
-                <label for="email" className="block text-sm font-medium text-slate-700 mb-1.5">Email address</label>
+                <label htmlFor="email" className="block text-sm font-medium text-slate-700 mb-1.5">Email address</label>
                 <input
                     name='email'
                     id="email"
@@ -45,7 +45,7 @@ const AdminLoginForm = () => {
 
             <div>
                 <div className="flex items-center justify-between mb-1.5">
-                    <label for="password" className="block text-sm font-medium text-slate-700">Password</label>
+                    <label htmlFor="password" className="block text-sm font-medium text-slate-700">Password</label>
                 </div>
                 <input
                     name="password"
@@ -62,7 +62,7 @@ const AdminLoginForm = () => {
                 disabled={loading}
                 className="w-full bg-slate-900 text-white font-medium py-2.5 rounded-lg hover:bg-slate-800 active:bg-slate-950 transition shadow-lg shadow-slate-900/20 cursor-pointer"
             >
-                Sign in
+                {loading ? "Checking..." : "Sign in"}
             </button>
         </form>
     )

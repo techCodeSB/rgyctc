@@ -114,11 +114,9 @@ const Header = async () => {
                                 <i className="fas fa-chevron-down text-[10px] transition-transform duration-200 group-hover:rotate-180"></i>
                             </button>
                             <div className="absolute left-0 mt-0 w-56 bg-slate-900 border border-slate-800 rounded-xl shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform translate-y-2 group-hover:translate-y-0 z-50 py-2">
-                                <a href="student-verification.html" className="submenu-link block px-4 py-2 text-xs text-slate-300 hover:text-brand-orange hover:bg-slate-800/50 transition-colors">Student Verification</a>
+                                <a href="/student-verification" className="submenu-link block px-4 py-2 text-xs text-slate-300 hover:text-brand-orange hover:bg-slate-800/50 transition-colors">Student Verification</a>
                                 <a href="certificate-verification.html" className="submenu-link block px-4 py-2 text-xs text-slate-300 hover:text-brand-orange hover:bg-slate-800/50 transition-colors">Certificate Verification</a>
                                 <a href="marksheet-verification.html" className="submenu-link block px-4 py-2 text-xs text-slate-300 hover:text-brand-orange hover:bg-slate-800/50 transition-colors">Marksheet Verification</a>
-                                <a href="library.html" className="submenu-link block px-4 py-2 text-xs text-slate-300 hover:text-brand-orange hover:bg-slate-800/50 transition-colors">Library</a>
-                                <a href="online-examinations.html" className="submenu-link block px-4 py-2 text-xs text-slate-300 hover:text-brand-orange hover:bg-slate-800/50 transition-colors">Online Examinations</a>
                             </div>
                         </div>
                         <a href="/gallery" className="nav-link text-brand-lightBg font-medium hover:text-brand-orange transition-colors">Gallery</a>

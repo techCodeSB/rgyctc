@@ -31,7 +31,15 @@ export default function ManageCourse() {
         { name: "Category", selector: (row) => row.category.categoryName, sortable: true, sortField: "courseCategory" },
         { name: "Duration", selector: (row) => row.duration, sortable: true, sortField: "duration" },
         { name: "Eligiblity", selector: (row) => row.eligiblity },
-        { name: "Status", selector: (row) => row.status === true ? "Active" : "Inactive", sortable: true, sortField: "status" },
+        {
+            name: "Status", cell: (row) => (
+                <div className={`badge ${row.status ? "blue-badge" : "red-badge"}`}>
+                    {row.status === true ? "Active" : "Inactive"}
+                </div>
+            ),
+            sortable: true, sortField: "status",
+            width:'90px'
+        },
         {
             name: "Actions",
             cell: (row) => (

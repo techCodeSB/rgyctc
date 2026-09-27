@@ -27,13 +27,14 @@ export default function Instructor() {
         { name: "Name", selector: (row) => row.name, sortable: true, sortField: "name" },
         { name: "Designation", selector: (row) => row.designation, sortable: true, sortField: "designation" },
         { name: "Description", selector: (row) => row.description, sortable: true, sortField: "description" },
-        { name: "Featured", selector: (row) => row.isFeatured, sortable: true, sortField: "isFeatured" },
         {
-            name: "Created At",
-            selector: (row) => row.createdAt,
-            sortable: true,
-            sortField: "createdAt",
-            format: (row) => new Date(row.createdAt).toLocaleDateString(),
+            name: "Featured", selector: (row) => (
+                <div className={`badge ${row.isFeatured === "yes"? "blue-badge":"red-badge"}`}>
+                    {row.isFeatured}
+                </div>
+            ),
+            sortable: true, sortField: "isFeatured",
+            width:'120px'
         },
         {
             name: "Actions",
@@ -129,7 +130,7 @@ export default function Instructor() {
                             limit={limit}
                             loading={loading}
                             onPageChange={setPage}
-                            onLimitChange={(newLimit) => { setLimit(newLimit); setPage(1)}}
+                            onLimitChange={(newLimit) => { setLimit(newLimit); setPage(1) }}
                             onSort={(column, direction) => {
                                 setSortField(column.sortField ?? column.selector);
                                 setSortDirection(direction);

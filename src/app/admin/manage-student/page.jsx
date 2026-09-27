@@ -36,9 +36,13 @@ export default function ManageStudent() {
         { name: "Course", selector: (row) => row.courseId.courseName },
         { name: "Phone", selector: (row) => row.phone, width: "120px" },
         {
-            name: "Status",
-            selector: (row) => row.status === true ? "Active" : "Inactive",
-            sortable: true, sortField: "status", width: "100px"
+            name: "Status", cell: (row) => (
+                <div className={`badge ${row.status ? "blue-badge" : "red-badge"}`}>
+                    {row.status === true ? "Active" : "Inactive"}
+                </div>
+            ),
+            sortable: true, sortField: "status",
+            width: "90px"
         },
         {
             name: "Actions",
@@ -134,7 +138,7 @@ export default function ManageStudent() {
             setLoading(false)
         }
     }
-    
+
     useEffect(() => {
         getData(filerFields);
     }, [page, limit])

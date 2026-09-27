@@ -14,10 +14,10 @@ import MyGallery from '../../../components/gallery'
 const getData = async () => {
     try {
         await dbConnect()
-        const data = await galleryModel.find({ type: "gallery", status: true })
+        const images = await galleryModel.find({ type: "gallery", status: true });
         const banner = await bannerModel.findOne({ page: "Gallery" });
 
-        return { data, banner };
+        return { images, banner };
     } catch (err) {
         return null
     }

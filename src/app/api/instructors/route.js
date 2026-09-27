@@ -10,7 +10,7 @@ export async function POST(req) {
 
         const {
             name, designation, description, fb, twitter,
-            linked_in, image, isFeatured, customDesignation
+            linkedIn, image, isFeatured, customDesignation
         } = await req.json();
 
         if ([name, designation, description, image].some((field) => !field || field === "")) {
@@ -19,7 +19,7 @@ export async function POST(req) {
 
         // insert Data
         const insert = await instructorsModel.create({
-            name, designation, description, fb, twitter, linked_in, image, isFeatured, customDesignation
+            name, designation, description, fb, twitter, linkedIn, image, isFeatured, customDesignation
         });
 
         if (!insert) {

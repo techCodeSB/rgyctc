@@ -4,6 +4,7 @@ import React from 'react';
 import CenterRequestForm from '@/components/CenterRequestForm';
 import bannerModel from '@/models/banner';
 import dbConnect from '@/lib/connection';
+import HeroBanner from '@/components/HeroBanner';
 
 
 const getData = async () => {
@@ -25,24 +26,13 @@ const CenterRequest = async () => {
         <>
             <Header />
 
-            {/* <!-- 2. Page Hero Banner --> */}
-            {
-                banner?.bannerTitle && (
-                    <section className="bg-slate-900 text-white py-16 relative overflow-hidden">
-                        <div className="absolute inset-0 opacity-10 mix-blend-overlay">
-                            <img src={banner.bannerImg[0]} alt="About Banner"
-                                className="w-full h-full object-cover"
-                            />
-                        </div>
-                        <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10 text-center space-y-4">
-                            <h1 className="text-4xl md:text-5xl font-bold font-heading">{banner?.bannerTitle}</h1>
-                            <p className="text-slate-300 text-base md:text-lg max-w-2xl mx-auto">
-                                {banner?.bannerSubtitle}
-                            </p>
-                        </div>
-                    </section>
-                )
-            }
+            {banner?.bannerTitle && (
+                <HeroBanner
+                    bannerImg={banner.bannerImg[0]}
+                    bannerTitle={banner?.bannerTitle}
+                    bannerSubtitle={banner?.bannerSubtitle}
+                />
+            )}
 
             {/* FORM Section */}
             <section className='my-10 bg-white w-full flex items-center justify-center'>

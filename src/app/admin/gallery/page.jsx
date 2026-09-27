@@ -28,7 +28,14 @@ export default function Gallery() {
             ),
         },
         { name: "Type", selector: (row) => row.type, sortable: true, sortField: "type" },
-        { name: "Status", selector: (row) => row.status === true ? "Active" : "Inactive", sortable: true, sortField: "status" },
+        {
+            name: "Status", cell: (row) => (
+                <div className={`badge ${row.status ? "blue-badge" : "red-badge"}`}>
+                    {row.status === true ? "Active" : "Inactive"}
+                </div>
+            ),
+            sortable: true, sortField: "status"
+        },
         {
             name: "Actions",
             cell: (row) => (

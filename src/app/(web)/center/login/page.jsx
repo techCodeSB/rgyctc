@@ -1,23 +1,11 @@
 import Footer from '@/components/Footer'
 import Header from '@/components/Header'
 import React from 'react';
-import aboutModel from '@/models/about';
 import dbConnect from '@/lib/connection';
 
 
-const getData = async () => {
-    try {
-        await dbConnect()
-        const data = await aboutModel.findOne({})
-        return data;
-    } catch (err) {
-        return null
-    }
-}
 
 const CenterLogin = async () => {
-    const aboutData = await getData();
-
     return (
         <>
             <Header />
@@ -61,8 +49,7 @@ const CenterLogin = async () => {
                     </form>
                 </div>
             </section>
-
-
+            
             <Footer />
         </>
     )

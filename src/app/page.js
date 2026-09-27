@@ -4,6 +4,7 @@ import Slider from '@/components/Slider'
 import React from 'react';
 import homeModel from '@/models/home';
 import dbConnect from '@/lib/connection';
+import FeatureTeachersGrid from '@/components/FeatureTeachersGrid';
 
 
 const getData = async () => {
@@ -287,33 +288,13 @@ const Home = async () => {
 							</p>
 						</div>
 						<div>
-							<a href="instructors.html" className="bg-brand-teal hover:bg-brand-tealHover text-white font-semibold font-heading uppercase text-xs tracking-wider px-6 py-3.5 rounded-full transition-all inline-block shadow-md">
+							<a href="/instructors" className="bg-brand-teal hover:bg-brand-tealHover text-white font-semibold font-heading uppercase text-xs tracking-wider px-6 py-3.5 rounded-full transition-all inline-block shadow-md">
 								View All Faculty
 							</a>
 						</div>
 					</div>
 
-					{/* <!-- Staff Grid (Top 4 Staff) --> */}
-					<div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
-						{/* <!-- Staff 1 --> */}
-						<div className="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-100 hover:shadow-md transition-all duration-300 text-center flex flex-col justify-between p-6 space-y-4 group">
-							<div className="relative w-24 h-24 mx-auto overflow-hidden rounded-full border-4 border-slate-50 shadow-sm">
-								<img src="https://rgyctc.org/assets/images/teachers/thumb/1550233229128803.jpg" alt="Gorachand Maity" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
-							</div>
-							<div className="space-y-1">
-								<h3 className="text-base font-bold font-heading text-brand-dark group-hover:text-brand-orange transition-colors">Gorachand Maity</h3>
-								<span className="text-[10px] font-bold uppercase tracking-wider text-brand-teal block">Director</span>
-							</div>
-							<p className="text-slate-500 text-xs leading-relaxed font-sans">
-								Providing the long-term vision, leadership, and resources to build computer literacy in our youth.
-							</p>
-							<div className="flex items-center justify-center space-x-3 text-slate-400 pt-2 border-t border-slate-100">
-								<a href="#" className="hover:text-brand-orange transition-colors"><i className="fab fa-facebook"></i></a>
-								<a href="#" className="hover:text-brand-orange transition-colors"><i className="fab fa-twitter"></i></a>
-								<a href="#" className="hover:text-brand-orange transition-colors"><i className="fab fa-linkedin"></i></a>
-							</div>
-						</div>
-					</div>
+					<FeatureTeachersGrid/>
 				</div>
 			</section>
 

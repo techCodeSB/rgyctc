@@ -27,12 +27,23 @@
   --animate-marquee2: marquee2 25s linear infinite;
 
   @keyframes marquee {
-    0% { transform: translateX(0%); }
-    100% { transform: translateX(-100%); }
+    0% {
+      transform: translateX(0%);
+    }
+
+    100% {
+      transform: translateX(-100%);
+    }
   }
+
   @keyframes marquee2 {
-    0% { transform: translateX(100%); }
-    100% { transform: translateX(0%); }
+    0% {
+      transform: translateX(100%);
+    }
+
+    100% {
+      transform: translateX(0%);
+    }
   }
 }
 
@@ -48,8 +59,14 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
-.sidebar-scroll::-webkit-scrollbar { width: 6px; }
-.sidebar-scroll::-webkit-scrollbar-thumb { background: rgba(255,255,255,.35); border-radius: 4px; }
+.sidebar-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sidebar-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, .35);
+  border-radius: 4px;
+}
 
 /* aside{
   background-image: url(/side_bg.jpeg);
@@ -57,7 +74,7 @@ body {
   background-repeat: no-repeat;
 } */
 
-.center__login__btn{
+.center__login__btn {
   background-color: #A24F03;
   color: white;
   border-radius: 3px;
@@ -68,7 +85,34 @@ body {
   align-items: center;
   justify-content: center;
 
-  &:hover{
+  &:hover {
     background-color: rgb(112, 112, 247);
   }
+}
+
+
+.student_verify_table tbody tr{
+  border-bottom: 1px solid rgb(236, 236, 236);
+}
+
+.student_verify_table tbody tr td{
+  padding: 7px 5px;
+}
+.student_verify_table tbody tr td:first-child {
+  color: rgb(2, 83, 83)
+}
+
+.student_verify_table tbody tr td:last-child {
+  text-transform: uppercase;
+}
+
+
+.badge{
+  @apply capitalize rounded px-2 py-1 text-xs
+}
+.blue-badge{
+  @apply bg-blue-100 text-blue-600 border border-blue-300
+}
+.red-badge{
+  @apply bg-red-100 text-red-600 border border-red-300
 }

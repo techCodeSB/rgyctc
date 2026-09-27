@@ -21,9 +21,23 @@ export default function Instructor() {
     const [sortDirection, setSortDirection] = useState("asc");
     const [data, setData] = useState([]);
     const columns = [
-        { name: "Title", selector: (row) => row.title, sortable: true, sortField: "title" },
-        { name: "Description", selector: (row) => row.description, sortable: true, sortField: "description" },
-        { name: "Status", selector: (row) => row.isActive, sortable: true, sortField: "isActive" },
+        {
+            name: "Title", selector: (row) => row.title, sortable: true, sortField: "title",
+            width: "500px"
+        },
+        {
+            name: "Description", selector: (row) => row.description, sortable: true, sortField: "description",
+            width: "500px"
+        },
+        {
+            name: "Status", cell: (row) => (
+                <div className={`badge ${row.isActive ? "blue-badge" : "red-badge"}`}>
+                    {row.isActive === true ? "Active" : "Inactive"}
+                </div>
+            ),
+            sortable: true, sortField: "isActive",
+            width: '100px'
+        },
         {
             name: "Actions",
             cell: (row) => (
@@ -43,7 +57,7 @@ export default function Instructor() {
                 </div>
             ),
             ignoreRowClick: true,
-            button: true,
+            button: true
         },
     ];
 
@@ -117,7 +131,7 @@ export default function Instructor() {
                             limit={limit}
                             loading={loading}
                             onPageChange={setPage}
-                            onLimitChange={(newLimit) => { setLimit(newLimit); setPage(1)}}
+                            onLimitChange={(newLimit) => { setLimit(newLimit); setPage(1) }}
                             onSort={(column, direction) => {
                                 setSortField(column.sortField ?? column.selector);
                                 setSortDirection(direction);
