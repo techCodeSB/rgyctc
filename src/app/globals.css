@@ -91,13 +91,14 @@ body {
 }
 
 
-.student_verify_table tbody tr{
+.student_verify_table tbody tr {
   border-bottom: 1px solid rgb(236, 236, 236);
 }
 
-.student_verify_table tbody tr td{
+.student_verify_table tbody tr td {
   padding: 7px 5px;
 }
+
 .student_verify_table tbody tr td:first-child {
   color: rgb(2, 83, 83)
 }
@@ -107,12 +108,26 @@ body {
 }
 
 
-.badge{
+.badge {
   @apply capitalize rounded px-2 py-1 text-xs
 }
-.blue-badge{
+
+.blue-badge {
   @apply bg-blue-100 text-blue-600 border border-blue-300
 }
-.red-badge{
+
+.red-badge {
   @apply bg-red-100 text-red-600 border border-red-300
+}
+
+.warning {
+  @apply w-full rounded p-2.5 mb-2 text-white text-sm;
+}
+
+.warning-teal {
+  @apply border-teal-300 border bg-teal-300
+}
+
+.warning-orange {
+  @apply border-orange-300 border bg-orange-300 text-black;
 }

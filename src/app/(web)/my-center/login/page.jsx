@@ -1,7 +1,7 @@
+import CenterLoginForm from '@/components/CenterLoginForm';
 import Footer from '@/components/Footer'
 import Header from '@/components/Header'
 import React from 'react';
-import dbConnect from '@/lib/connection';
 
 
 
@@ -26,30 +26,10 @@ const CenterLogin = async () => {
             <section className='my-10 bg-white w-full flex items-center justify-center'>
                 <div className='bg-gray-50 border border-gray-200 shadow-lg rounded p-5 text-gray-800 my-30 w-100'>
                     <h1 className='underline text-center text-xl font-bold'>Login</h1>
-                    <form action="" className='mt-10'>
-                        <div className='flex flex-col text-sm'>
-                            <label htmlFor="centerId">Centre ID</label>
-                            <input type="text" name="centerId" id="centerId"
-                                required
-                                className='outline-none border rounded py-2 px-3 border-gray-300 focus:border-gray-600 mt-1'
-                            />
-                        </div>
-                        <div className='flex flex-col mt-5 text-sm'>
-                            <label htmlFor="password">Password</label>
-                            <input type="password" name="password" id="password"
-                                required
-                                className='outline-none border rounded py-2 px-3 border-gray-300 focus:border-gray-600 mt-1'
-                            />
-                        </div>
-                        <button 
-                        type='submit'
-                        className='w-full bg-blue-500 hover:bg-blue-600 text-white rounded py-2 mt-6 mb-3 cursor-pointer'>
-                            Login
-                        </button>
-                    </form>
+                    <CenterLoginForm />
                 </div>
             </section>
-            
+
             <Footer />
         </>
     )

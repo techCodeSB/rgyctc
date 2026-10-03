@@ -1,0 +1,42 @@
+import Header from "@/components/MyCenterHeader";
+import Sidebar from "@/components/Sidebar";
+import { headers } from "next/headers";
+import dbConnect from '@/lib/connection';
+import centerModel from "@/models/center";
+import EditCenterProfileForm from "@/components/EditCenterProfileForm";
+
+const getData = async () => {
+    try {
+        await dbConnect()
+        const headersList = await headers();
+        const centerId = headersList.get("x-center-id");
+
+        const data = await centerModel.findOne({_id: centerId});
+
+        return { data };
+    } catch (err) {
+        return null
+    }
+}
+
+
+
+export default async function EditProfile() {
+    const {data} = await getData();
+
+
+    return (
+        <div className="h-screen overflow-hidden bg-[#efe9df] flex">
+            <Sidebar />
+
+            <div className="flex-1 flex flex-col min-w-0">
+                <Header />
+                <main className="flex-1 overflow-y-auto p-4">
+                    <div className="bg-white rounded-lg shadow p-6 sm:p-8 space-y-8">
+                        <EditCenterProfileForm data={data}/>
+                    </div>
+                </main>
+            </div>
+        </div>
+    );
+}
