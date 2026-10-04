@@ -133,7 +133,7 @@ const Header = async () => {
                         </div>
                         <a href="/contact" className="nav-link text-brand-lightBg font-medium hover:text-brand-orange transition-colors">Contact</a>
 
-                        <a href="/center/login" className='center__login__btn'>CENTRE LOGIN</a>
+                        <a href="/my-center/login" className='center__login__btn'>CENTRE LOGIN</a>
                     </nav>
 
                     {/* <!-- Mobile Menu Toggle Button --> */}

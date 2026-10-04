@@ -20,7 +20,7 @@ function Field({ label, value, defaultValue, onChange, textarea, type = "text", 
                     value={value}
                     defaultValue={defaultValue}
                     onChange={onChange}
-                    className="w-full focus:border-violet-700 rounded border border-slate-300 px-3 py-1.5 text-sm text-slate-700 outline-none"
+                    className="w-full focus:border-violet-700 rounded border border-slate-300 px-3 py-2 text-sm text-slate-700 outline-none"
                 />
             )}
         </div>

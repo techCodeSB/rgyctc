@@ -13,12 +13,12 @@ const EditCenterProfileForm = ({ data }) => {
 
 
 	useEffect(() => {
-		if (state?.status) {
+		if (state?.status !== null) {
 			setShowMessage(true);
 
 			const timer = setTimeout(() => {
 				setShowMessage(false);
-			}, 2000);
+			}, 3000);
 
 			return () => clearTimeout(timer);
 		}

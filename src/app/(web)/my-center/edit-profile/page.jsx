@@ -11,7 +11,7 @@ const getData = async () => {
         const headersList = await headers();
         const centerId = headersList.get("x-center-id");
 
-        const data = await centerModel.findOne({_id: centerId});
+        const data = await centerModel.findOne({ _id: centerId }).lean();
 
         return { data };
     } catch (err) {
@@ -22,7 +22,7 @@ const getData = async () => {
 
 
 export default async function EditProfile() {
-    const {data} = await getData();
+    const { data } = await getData();
 
 
     return (
@@ -33,7 +33,7 @@ export default async function EditProfile() {
                 <Header />
                 <main className="flex-1 overflow-y-auto p-4">
                     <div className="bg-white rounded-lg shadow p-6 sm:p-8 space-y-8">
-                        <EditCenterProfileForm data={data}/>
+                        <EditCenterProfileForm data={JSON.parse(JSON.stringify(data))} />
                     </div>
                 </main>
             </div>
