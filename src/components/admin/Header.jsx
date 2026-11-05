@@ -5,6 +5,8 @@ import {
 } from "react-icons/fa";
 import { IoSettingsSharp } from 'react-icons/io5';
 import { logout } from "@/app/actions/logout.action.js";
+import { RiArrowDropDownFill } from "react-icons/ri";
+
 
 
 const Header = () => {
@@ -24,17 +26,24 @@ const Header = () => {
 
 
     return (
-        <header className="h-16 bg-[#0F172B] flex items-center justify-between px-4 shrink-0">
+        <header className="h-16 bg-white border-b border-gray-300! shadow flex items-center justify-between px-4 shrink-0">
             <button onClick={toggleSidebar} className="text-white p-2 rounded hover:bg-white/10">
                 <FaBars size={20} />
             </button>
 
             <div className="relative">
-                <button onClick={() => setProfileOpen((v) => !v)}>
-                    <img src="https://i.pravatar.cc/64?img=12" className="cursor-pointer w-9 h-9 rounded-full ring-2 ring-white" alt="avatar" />
+                <button onClick={() => setProfileOpen((v) => !v)}
+                    className='flex items-center justify-start gap-2 cursor-pointer'
+                >
+                    <img src="https://i.pravatar.cc/64?img=12" className="w-9 h-9 rounded-full ring-2 ring-white" alt="avatar" />
+                    <div>
+                        <p className='text-black font-medium text-sm'>Gorachand Maity</p>
+                        <p className='text-[10px] text-gray-400 text-start'>Administrator</p>
+                    </div>
+                    <RiArrowDropDownFill className='text-black'/>
                 </button>
                 {profileOpen && (
-                    <div className="absolute right-0 mt-2 w-44 bg-white rounded-lg shadow-lg overflow-hidden z-50">
+                    <div className="absolute right-0 mt-3.5 w-44 bg-white rounded shadow-lg overflow-hidden z-50">
                         <a href='/admin/profile' className="flex items-center gap-2 w-full px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-100">
                             <FaUser size={14} /> View Profile
                         </a>

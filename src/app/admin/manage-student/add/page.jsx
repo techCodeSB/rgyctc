@@ -69,7 +69,6 @@ export default function StudentAdd() {
     const handleSubmit = async () => {
         try {
             setLoading(true);
-            console.log(form);
             const req = await fetch("/api/student", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },

@@ -12,6 +12,10 @@ const centerSchema = new mongoose.Schema({
     state: String,
     centerId: String,
     password: String,
+    balance: {
+        type: Number,
+        default: 0
+    },
     status: {
         type: Boolean,
         default: true

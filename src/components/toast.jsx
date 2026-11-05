@@ -49,7 +49,7 @@ function Toast({ message, type, duration, onClose }) {
 
     return (
         <div
-            className={`relative bg-white rounded-xl shadow-lg overflow-hidden flex items-start gap-3 p-4 pr-8 transition-all duration-300 ${
+            className={`relative border border-gray-300 bg-white rounded-xl shadow-lg overflow-hidden flex items-start gap-3 p-4 pr-8 transition-all duration-300 ${
                 show ? "translate-x-0 opacity-100" : "translate-x-8 opacity-0"
             }`}
         >

@@ -2,6 +2,7 @@ import dbConnect from '@/lib/connection';
 import siteSettingModel from '@/models/siteSetting';
 import courseCategoryModel from '@/models/courseCategory';
 import React from 'react'
+import Link from 'next/link';
 
 
 const getData = async () => {
@@ -66,8 +67,8 @@ const Header = async () => {
                 <div className="max-w-7xl mx-auto px-6 lg:px-8 py-4 flex items-center justify-between md:justify-center">
                     {/* <!-- Desktop Menu --> */}
                     <nav className="hidden md:flex items-center space-x-6 lg:space-x-8">
-                        <a href="/" className="nav-link text-brand-lightBg font-medium hover:text-brand-orange transition-colors">Home</a>
-                        <a href="/about-us" className="nav-link text-brand-lightBg font-medium hover:text-brand-orange transition-colors">About Us</a>
+                        <Link href="/" className="nav-link text-brand-lightBg font-medium hover:text-brand-orange transition-colors">Home</Link>
+                        <Link href="/about-us" className="nav-link text-brand-lightBg font-medium hover:text-brand-orange transition-colors">About Us</Link>
 
                         {/* <!-- Courses Dropdown --> */}
                         <div className="relative group">
@@ -79,12 +80,12 @@ const Header = async () => {
                                 {
                                     courseCategories?.map((c, _) => {
                                         return (
-                                            <a
+                                            <Link
                                                 key={c._id}
                                                 href={`/course/${c._id}`}
                                                 className="submenu-link block px-4 py-2 text-xs text-slate-300 hover:text-brand-orange hover:bg-slate-800/50 transition-colors">
                                                 {c.categoryName}
-                                            </a>
+                                            </Link>
 
                                         )
                                     })
@@ -94,7 +95,7 @@ const Header = async () => {
 
                         {/* <!-- Centers Dropdown --> */}
 
-                        <a href="/centers" className="nav-link text-brand-lightBg font-medium hover:text-brand-orange transition-colors">Centers</a>
+                        <Link href="/centers" className="nav-link text-brand-lightBg font-medium hover:text-brand-orange transition-colors">Centers</Link>
                         {/* <div className="relative group">
                             <button className="dropdown-parent nav-link text-brand-lightBg font-medium hover:text-brand-orange transition-colors flex items-center space-x-1 py-2 focus:outline-none">
                                 <span>Centers</span>
@@ -114,26 +115,26 @@ const Header = async () => {
                                 <i className="fas fa-chevron-down text-[10px] transition-transform duration-200 group-hover:rotate-180"></i>
                             </button>
                             <div className="absolute left-0 mt-0 w-56 bg-slate-900 border border-slate-800 rounded-xl shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform translate-y-2 group-hover:translate-y-0 z-50 py-2">
-                                <a href="/student-verification" className="submenu-link block px-4 py-2 text-xs text-slate-300 hover:text-brand-orange hover:bg-slate-800/50 transition-colors">Student Verification</a>
-                                <a href="certificate-verification.html" className="submenu-link block px-4 py-2 text-xs text-slate-300 hover:text-brand-orange hover:bg-slate-800/50 transition-colors">Certificate Verification</a>
-                                <a href="marksheet-verification.html" className="submenu-link block px-4 py-2 text-xs text-slate-300 hover:text-brand-orange hover:bg-slate-800/50 transition-colors">Marksheet Verification</a>
+                                <Link href="/student-verification" className="submenu-link block px-4 py-2 text-xs text-slate-300 hover:text-brand-orange hover:bg-slate-800/50 transition-colors">Student Verification</Link>
+                                <Link href="certificate-verification.html" className="submenu-link block px-4 py-2 text-xs text-slate-300 hover:text-brand-orange hover:bg-slate-800/50 transition-colors">Certificate Verification</Link>
+                                <Link href="marksheet-verification.html" className="submenu-link block px-4 py-2 text-xs text-slate-300 hover:text-brand-orange hover:bg-slate-800/50 transition-colors">Marksheet Verification</Link>
                             </div>
                         </div>
-                        <a href="/gallery" className="nav-link text-brand-lightBg font-medium hover:text-brand-orange transition-colors">Gallery</a>
-                        <a href="/bank-details" className="nav-link text-brand-lightBg font-medium hover:text-brand-orange transition-colors">Bank Account</a>
+                        <Link href="/gallery" className="nav-link text-brand-lightBg font-medium hover:text-brand-orange transition-colors">Gallery</Link>
+                        <Link href="/bank-details" className="nav-link text-brand-lightBg font-medium hover:text-brand-orange transition-colors">Bank Account</Link>
                         <div className="relative group">
                             <button className="dropdown-parent nav-link text-brand-lightBg font-medium hover:text-brand-orange transition-colors flex items-center space-x-1 py-2 focus:outline-none">
                                 <span>Licence</span>
                                 <i className="fas fa-chevron-down text-[10px] transition-transform duration-200 group-hover:rotate-180"></i>
                             </button>
                             <div className="absolute left-0 mt-0 w-56 bg-slate-900 border border-slate-800 rounded-xl shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform translate-y-2 group-hover:translate-y-0 z-50 py-2">
-                                <a href="/center-request" className="submenu-link block px-4 py-2 text-xs text-slate-300 hover:text-brand-orange hover:bg-slate-800/50 transition-colors">New Center</a>
-                                <a href="/center-franchise" className="submenu-link block px-4 py-2 text-xs text-slate-300 hover:text-brand-orange hover:bg-slate-800/50 transition-colors">Franchise Enquiry</a>
+                                <Link href="/center-request" className="submenu-link block px-4 py-2 text-xs text-slate-300 hover:text-brand-orange hover:bg-slate-800/50 transition-colors">New Center</Link>
+                                <Link href="/center-franchise" className="submenu-link block px-4 py-2 text-xs text-slate-300 hover:text-brand-orange hover:bg-slate-800/50 transition-colors">Franchise Enquiry</Link>
                             </div>
                         </div>
-                        <a href="/contact" className="nav-link text-brand-lightBg font-medium hover:text-brand-orange transition-colors">Contact</a>
+                        <Link href="/contact" className="nav-link text-brand-lightBg font-medium hover:text-brand-orange transition-colors">Contact</Link>
 
-                        <a href="/my-center/login" className='center__login__btn'>CENTRE LOGIN</a>
+                        <Link href="/my-center/login" className='center__login__btn'>CENTRE LOGIN</Link>
                     </nav>
 
                     {/* <!-- Mobile Menu Toggle Button --> */}
@@ -147,8 +148,8 @@ const Header = async () => {
                 {/* <!-- Mobile Menu Panel --> */}
                 <div id="mobile-menu" className="hidden md:hidden bg-slate-900 border-t border-slate-800 absolute top-full left-0 w-full shadow-xl animate-fadeIn">
                     <nav className="px-6 py-4 flex flex-col space-y-4 max-h-[80vh] overflow-y-auto">
-                        <a href="index.html" className="nav-link text-brand-lightBg font-medium hover:text-brand-orange py-1 border-b border-slate-800 transition-colors">Home</a>
-                        <a href="about.html" className="nav-link text-brand-lightBg font-medium hover:text-brand-orange py-1 border-b border-slate-800 transition-colors">About Us</a>
+                        <Link href="index.html" className="nav-link text-brand-lightBg font-medium hover:text-brand-orange py-1 border-b border-slate-800 transition-colors">Home</Link>
+                        <Link href="about.html" className="nav-link text-brand-lightBg font-medium hover:text-brand-orange py-1 border-b border-slate-800 transition-colors">About Us</Link>
 
                         {/* <!-- Courses Mobile Accordion --> */}
                         <div className="border-b border-slate-800 py-1">
@@ -160,7 +161,7 @@ const Header = async () => {
                                 {
                                     courseCategories?.map((c, _) => {
                                         return (
-                                            <a key={c._id} href="university-courses.html" className="text-sm text-slate-400 hover:text-brand-orange transition-colors">{c.categoryName}</a>
+                                            <Link key={c._id} href="university-courses.html" className="text-sm text-slate-400 hover:text-brand-orange transition-colors">{c.categoryName}</Link>
                                         )
                                     })
                                 }
@@ -174,9 +175,9 @@ const Header = async () => {
                                 <i className="fas fa-chevron-down text-xs transition-transform duration-200"></i>
                             </button>
                             <div className="mobile-dropdown-content pl-4 pt-2 pb-1 flex flex-col space-y-2">
-                                <a href="new-center.html" className="text-sm text-slate-400 hover:text-brand-orange transition-colors">New Center</a>
-                                <a href="franchise-enquiry.html" className="text-sm text-slate-400 hover:text-brand-orange transition-colors">Franchise Enquiry</a>
-                                <a href="student-enquiry.html" className="text-sm text-slate-400 hover:text-brand-orange transition-colors">Student Enquiry</a>
+                                <Link href="new-center.html" className="text-sm text-slate-400 hover:text-brand-orange transition-colors">New Center</Link>
+                                <Link href="franchise-enquiry.html" className="text-sm text-slate-400 hover:text-brand-orange transition-colors">Franchise Enquiry</Link>
+                                <Link href="student-enquiry.html" className="text-sm text-slate-400 hover:text-brand-orange transition-colors">Student Enquiry</Link>
                             </div>
                         </div>
 
@@ -187,23 +188,23 @@ const Header = async () => {
                                 <i className="fas fa-chevron-down text-xs transition-transform duration-200"></i>
                             </button>
                             <div className="mobile-dropdown-content pl-4 pt-2 pb-1 flex flex-col space-y-2">
-                                <a href="student-verification.html" className="text-sm text-slate-400 hover:text-brand-orange transition-colors">Student Verification</a>
-                                <a href="certificate-verification.html" className="text-sm text-slate-400 hover:text-brand-orange transition-colors">Certificate Verification</a>
-                                <a href="marksheet-verification.html" className="text-sm text-slate-400 hover:text-brand-orange transition-colors">Marksheet Verification</a>
-                                <a href="library.html" className="text-sm text-slate-400 hover:text-brand-orange transition-colors">Library</a>
-                                <a href="online-examinations.html" className="text-sm text-slate-400 hover:text-brand-orange transition-colors">Online Examinations</a>
+                                <Link href="student-verification.html" className="text-sm text-slate-400 hover:text-brand-orange transition-colors">Student Verification</Link>
+                                <Link href="certificate-verification.html" className="text-sm text-slate-400 hover:text-brand-orange transition-colors">Certificate Verification</Link>
+                                <Link href="marksheet-verification.html" className="text-sm text-slate-400 hover:text-brand-orange transition-colors">Marksheet Verification</Link>
+                                <Link href="library.html" className="text-sm text-slate-400 hover:text-brand-orange transition-colors">Library</Link>
+                                <Link href="online-examinations.html" className="text-sm text-slate-400 hover:text-brand-orange transition-colors">Online Examinations</Link>
                             </div>
                         </div>
 
-                        <a href="licence.html" className="nav-link text-brand-lightBg font-medium hover:text-brand-orange py-1 border-b border-slate-800 transition-colors">Licence</a>
-                        <a href="placement.html" className="nav-link text-brand-lightBg font-medium hover:text-brand-orange py-1 border-b border-slate-800 transition-colors">Placement</a>
-                        <a href="gallery.html" className="nav-link text-brand-lightBg font-medium hover:text-brand-orange py-1 border-b border-slate-800 transition-colors">Gallery</a>
-                        <a href="contact.html" className="nav-link text-brand-lightBg font-medium hover:text-brand-orange py-1 border-b border-slate-800 transition-colors">Contact</a>
-                        <a href="bank-account.html" className="nav-link text-brand-lightBg font-medium hover:text-brand-orange py-1 border-b border-slate-800 transition-colors">Bank Account</a>
+                        <Link href="licence.html" className="nav-link text-brand-lightBg font-medium hover:text-brand-orange py-1 border-b border-slate-800 transition-colors">Licence</Link>
+                        <Link href="placement.html" className="nav-link text-brand-lightBg font-medium hover:text-brand-orange py-1 border-b border-slate-800 transition-colors">Placement</Link>
+                        <Link href="gallery.html" className="nav-link text-brand-lightBg font-medium hover:text-brand-orange py-1 border-b border-slate-800 transition-colors">Gallery</Link>
+                        <Link href="contact.html" className="nav-link text-brand-lightBg font-medium hover:text-brand-orange py-1 border-b border-slate-800 transition-colors">Contact</Link>
+                        <Link href="bank-account.html" className="nav-link text-brand-lightBg font-medium hover:text-brand-orange py-1 border-b border-slate-800 transition-colors">Bank Account</Link>
 
-                        <a href="all-courses.html" className="bg-brand-orange hover:bg-brand-orangeHover text-white text-center font-semibold font-heading uppercase text-xs tracking-wider py-3 rounded-full transition-all mt-4">
+                        <Link href="all-courses.html" className="bg-brand-orange hover:bg-brand-orangeHover text-white text-center font-semibold font-heading uppercase text-xs tracking-wider py-3 rounded-full transition-all mt-4">
                             Start Learning
-                        </a>
+                        </Link>
                     </nav>
                 </div>
             </header>

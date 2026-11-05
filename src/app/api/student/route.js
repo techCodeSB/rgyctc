@@ -4,8 +4,6 @@ import { NextResponse as res } from "next/server";
 import dbConnect from "@/lib/connection";
 import studentModel from "@/models/student";
 import centerModel from "@/models/center";
-import courseCategoryModel from "@/models/courseCategory";
-import courseModel from "@/models/course";
 
 
 
@@ -50,7 +48,7 @@ export async function POST(req) {
         const dbImagePath = `/student_photo/${fileName}`;
 
 
-        // Generate Registration Number; RGYCYC-101
+        // Generate Registration Number; RGYCTC-101
         let registrationId;
         const centerData = await centerModel.findOne({ _id: centerId });
         const centerRegId = centerData.centerId.split("-")[0] + centerData.centerId.split("-")[1]; //result: RGYCTC101
