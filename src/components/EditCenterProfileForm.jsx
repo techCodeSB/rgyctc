@@ -35,7 +35,7 @@ const EditCenterProfileForm = ({ data }) => {
 					</div>
 				)
 			}
-			<Section title="Add Center">
+			<Section title="Edit Center">
 				<div className="w-full flex items-center flex-col md:flex-row gap-4">
 					<Field
 						label="Center Name *"

@@ -10,6 +10,7 @@ import Link from 'next/link';
 const menu = [
     { label: "Dashboard", icon: TbLayoutDashboardFilled, link: '/my-center' },
     { label: "New Admission", icon: FaInfoCircle, link: '/my-center/new-admission' },
+    { label: "Manage Payments", icon: FaInfoCircle, link: '/my-center/manage-payments' },
     { label: "Edit Profile", icon: TiHome, link: '/my-center/edit-profile' },
     { label: "Change Password", icon: TiHome, link: '/my-center/change-password' },
 ];
