@@ -4,14 +4,17 @@ import { useState } from "react";
 import { usePathname } from "next/navigation";
 import {
     FaBookmark, FaImage, FaCommentAlt, FaCamera,
-    FaMapMarkerAlt, FaGraduationCap, FaChalkboardTeacher, FaInfoCircle
+    FaMapMarkerAlt, FaGraduationCap, FaChalkboardTeacher, FaInfoCircle, FaRupeeSign
 } from "react-icons/fa";
 import { SiBookstack } from "react-icons/si";
 import { TbLayoutDashboardFilled } from "react-icons/tb";
 import { CiBank } from "react-icons/ci";
 import { MdContactPhone } from "react-icons/md";
 import { TiHome } from "react-icons/ti";
+import { FaClipboardList } from "react-icons/fa";
 import { IoIosNotifications } from "react-icons/io";
+import { IoIosImages } from "react-icons/io";
+
 
 import Link from 'next/link';
 
@@ -21,13 +24,14 @@ const menu = [
     { label: "Manage About", icon: FaInfoCircle, link: '/admin/manage-about' },
     { label: "Manage Contact", icon: MdContactPhone, link: '/admin/manage-contact' },
     { label: "Manage Instructor", icon: FaChalkboardTeacher, link: '/admin/manage-instructor' },
-    { label: "Notice Board", icon: FaBookmark, link: '/admin/notice' },
+    { label: "Notice Board", icon: FaClipboardList, link: '/admin/notice' },
     { label: "Banner Management", icon: FaImage, link: '/admin/banner' },
     { label: "Testimonial", icon: FaCommentAlt, link: '/admin/testimonial' },
-    { label: "Gallery Management", icon: FaCamera, link: '/admin/gallery' },
+    { label: "Gallery Management", icon: IoIosImages, link: '/admin/gallery' },
     { label: "Manage Bank Details", icon: CiBank, link: '/admin/manage-bank' },
     { label: "Center", icon: FaMapMarkerAlt, link: '/admin/center' },
     { label: "Center Request", icon: IoIosNotifications, link: '/admin/center-request' },
+    { label: "Center Payments", icon: FaRupeeSign, link: '/admin/center-payments' },
     { label: "Course Management", icon: SiBookstack, link: '/admin/manage-course' },
     { label: "Student Management", icon: FaGraduationCap, link: '/admin/manage-student' },
 ];
@@ -58,13 +62,6 @@ const Sidebar = () => {
                     <img src="https://i.pravatar.cc/64?img=12" className="w-11 h-11 rounded-full ring-2 ring-white shrink-0" alt="avatar" />
                     {!collapsed && (
                         <div className="overflow-hidden">
-                            {/* <button
-                                onClick={() => setProfileOpen((v) => !v)}
-                                className="flex items-center gap-1 text-white font-semibold text-sm whitespace-nowrap"
-                            >
-                                Gorachand Maity
-                            </button>
-                            <p className="text-xs text-white/80 whitespace-nowrap">Administrator</p> */}
                             <h1 className='text-3xl text-center font-bold'>RGYCTC</h1>
                         </div>
                     )}
@@ -79,7 +76,7 @@ const Sidebar = () => {
                                     ? pathname === link
                                     : pathname === link || pathname.startsWith(`${link}/`));
                             return (
-                                <li key={label}>
+                                <li key={label} className='border-b border-blue-900'>
                                     <Link
                                         href={link ?? ""}
                                         className={`flex items-center gap-3 whitespace-nowrap transition-colors hover:bg-white/15

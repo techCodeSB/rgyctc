@@ -1,18 +1,21 @@
 "use client";
 import React from 'react'
 import { usePathname } from "next/navigation";
-import { FaInfoCircle} from "react-icons/fa";
+import { FaRupeeSign, FaLock,} from "react-icons/fa";
 import { TbLayoutDashboardFilled } from "react-icons/tb";
-import { TiHome } from "react-icons/ti";
+import { PiStudent } from "react-icons/pi";
+import { FaUserLarge } from "react-icons/fa6";
+
+
 
 import Link from 'next/link';
 
 const menu = [
     { label: "Dashboard", icon: TbLayoutDashboardFilled, link: '/my-center' },
-    { label: "New Admission", icon: FaInfoCircle, link: '/my-center/new-admission' },
-    { label: "Manage Payments", icon: FaInfoCircle, link: '/my-center/manage-payments' },
-    { label: "Edit Profile", icon: TiHome, link: '/my-center/edit-profile' },
-    { label: "Change Password", icon: TiHome, link: '/my-center/change-password' },
+    { label: "New Admission", icon: PiStudent, link: '/my-center/new-admission' },
+    { label: "Payments", icon: FaRupeeSign, link: '/my-center/payments' },
+    { label: "Edit Profile", icon: FaUserLarge, link: '/my-center/edit-profile' },
+    { label: "Change Password", icon: FaLock, link: '/my-center/change-password' },
 ];
 
 const Sidebar = () => {
@@ -25,7 +28,7 @@ const Sidebar = () => {
                 className={`fixed lg:static z-40 h-full bg-[#172644] flex flex-col transition-all duration-300
                 lg:translate-x-0 w-55`}
             >
-                <div className="flex items-center gap-3 px-4 py-1.5 border-white/20 shrink-0 shadow">
+                <div className="flex items-center gap-3 px-4 py-[5px] border-white/20 shrink-0 shadow">
                     <img src="/logo.webp" className="w-13.5 h-13.5 rounded-full shrink-0" alt="avatar" />
                     <h1 className='text-2xl font-bold'>RGYCTC</h1>
                 </div>
@@ -35,11 +38,11 @@ const Sidebar = () => {
                         {menu.map(({ label, icon: Icon, link }) => {
                             const isActive =
                                 link &&
-                                (link === "/admin"
+                                (link === "/my-center"
                                     ? pathname === link
                                     : pathname === link || pathname.startsWith(`${link}/`));
                             return (
-                                <li key={label}>
+                                <li key={label} className='border-b border-blue-900'>
                                     <Link
                                         href={link ?? ""}
                                         className={`flex items-center gap-3 whitespace-nowrap transition-colors hover:bg-white/15

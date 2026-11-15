@@ -47,7 +47,7 @@ const EditCenterProfileForm = () => {
 
 			const timer = setTimeout(() => {
 				setShowMessage(false);
-			}, 3000);
+			}, 10000);
 
 			return () => clearTimeout(timer);
 		}

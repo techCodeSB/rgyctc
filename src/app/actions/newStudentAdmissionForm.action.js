@@ -6,6 +6,7 @@ import { headers } from "next/headers";
 import dbConnect from "@/lib/connection";
 import centerModel from "@/models/center";
 import studentModel from "@/models/student";
+import profileModel from "@/models/profile";
 
 const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/webp"];
 const MAX_SIZE = 2 * 1024 * 1024; // 2MB
@@ -77,10 +78,20 @@ export async function addStudentAction(prev, formData) {
             return { status: false, msg: "This Student already exists" };
         }
 
+        // Get Amount;
+        let amount = await profileModel.findOne({}, { certificateMarksheetAmount: 1 });
+        amount = amount.certificateMarksheetAmount;
+
+
         // Center check
         const centerData = await centerModel.findById(centerId);
         if (!centerData) {
             return { status: false, msg: "Center not found" };
+        }
+
+        // Check balance;
+        if (Number(centerData.balance) < Number(amount)) {
+            return { status: false, msg: "Insufficient balance" };
         }
 
         // Save image to public/student_photo
@@ -134,9 +145,16 @@ export async function addStudentAction(prev, formData) {
                 session, address, phone, profileImg: dbImagePath, addmissionDate,
                 adharNumber,
             });
+
+            // Update center balance;
+            await centerModel.updateOne({ _id: centerId }, {
+                $inc: {
+                    balance: -Number(amount)
+                }
+            })
         } catch (dbErr) {
             console.error("Student create error:", dbErr);
-            fs.unlink(filePath, () => {}); // rollback image on db failure
+            fs.unlink(filePath, () => { }); // rollback image on db failure
             return { status: false, msg: "Data not created!" };
         }
 
@@ -147,7 +165,7 @@ export async function addStudentAction(prev, formData) {
         };
     } catch (error) {
         console.error("Add Student Error:", error);
-        if (filePath) fs.unlink(filePath, () => {});
+        if (filePath) fs.unlink(filePath, () => { });
         return { status: false, msg: "Something went wrong!" };
     }
 }

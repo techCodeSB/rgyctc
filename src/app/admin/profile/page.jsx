@@ -15,7 +15,8 @@ export default function Profile() {
     const toast = useToast();
     const [mobileOpen, setMobileOpen] = useState(false);
     const [form, setForm] = useState({
-        name: "", email: "", phone: "", address: "", fbUrl: "", instaUrl: "", xUrl: "", profileImg: ""
+        name: "", email: "", phone: "", address: "", fbUrl: "", instaUrl: "", xUrl: "", profileImg: "",
+        certificateMarksheetAmount: ""
     });
     const [password, setPassword] = useState({ currentPassword: '', newPassword: "", confirmPassword: '' });
 
@@ -141,6 +142,16 @@ export default function Profile() {
                                 />
                             </div>
                             <Field textarea={true} label="Address" value={form.address} onChange={set("address")} />
+                        </Section>
+
+                        <Section title={"Payment Setting"}>
+                            <Field 
+                                label="Marksheet & Certificate Amount"
+                                type="number"
+                                value={form.certificateMarksheetAmount}
+                                onChange={set("certificateMarksheetAmount")}
+                                className="w-full"
+                            />
                         </Section>
 
 

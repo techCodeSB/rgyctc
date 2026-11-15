@@ -1,7 +1,11 @@
 import mongoose from 'mongoose'
 
 
-const instructorsSchema = new mongoose.Schema({
+const paymentSchema = new mongoose.Schema({
+    centerId: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "center"
+    },
     bankName: String,
     transferType: String,
     amount: Number,
@@ -9,11 +13,11 @@ const instructorsSchema = new mongoose.Schema({
     receiptImg: String,
     requestStatus: {
         type: String,
-        enum: ['apporve', 'pending', 'reject'],
+        enum: ['approve', 'pending', 'reject'],
         default: 'pending'
     }
 }, { timestamps: true });
 
-const instructorsModel = mongoose.models.instructors || mongoose.model("instructors", instructorsSchema);
+const paymentModel = mongoose.models.payments || mongoose.model("payments", paymentSchema);
 
-export default instructorsModel;
+export default paymentModel;

@@ -10,7 +10,8 @@ const profileSchema = new mongoose.Schema({
     fbUrl: String,
     instaUrl: String,
     xUrl: String,
-    profileImg: String
+    profileImg: String,
+    certificateMarksheetAmount: Number
 }, {timestamps: true})
 
 const profileModel = mongoose.models.profile || mongoose.model("profile", profileSchema);

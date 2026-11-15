@@ -8,7 +8,8 @@ export async function POST(req) {
         await dbConnect();
 
         const {
-            name, email, phone, address, profileImg, fbUrl, xUrl, instaUrl
+            name, email, phone, address, profileImg, fbUrl, xUrl, instaUrl, 
+            certificateMarksheetAmount
         } = await req.json();
 
         if (!name || !email || !phone) {
@@ -18,7 +19,8 @@ export async function POST(req) {
 
         const admin = await profileModel.updateOne({}, {
             $set: {
-                name, email, phone, address, profileImg, fbUrl, xUrl, instaUrl
+                name, email, phone, address, profileImg, fbUrl, xUrl, instaUrl,
+                certificateMarksheetAmount: Number(certificateMarksheetAmount || 0)
             }
         }, { upsert: true })
 
