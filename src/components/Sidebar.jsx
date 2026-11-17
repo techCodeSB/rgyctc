@@ -12,7 +12,7 @@ import Link from 'next/link';
 
 const menu = [
     { label: "Dashboard", icon: TbLayoutDashboardFilled, link: '/my-center' },
-    { label: "New Admission", icon: PiStudent, link: '/my-center/new-admission' },
+    { label: "Manage Students", icon: PiStudent, link: '/my-center/manage-students' },
     { label: "Payments", icon: FaRupeeSign, link: '/my-center/payments' },
     { label: "Edit Profile", icon: FaUserLarge, link: '/my-center/edit-profile' },
     { label: "Change Password", icon: FaLock, link: '/my-center/change-password' },
@@ -28,7 +28,7 @@ const Sidebar = () => {
                 className={`fixed lg:static z-40 h-full bg-[#172644] flex flex-col transition-all duration-300
                 lg:translate-x-0 w-55`}
             >
-                <div className="flex items-center gap-3 px-4 py-[5px] border-white/20 shrink-0 shadow">
+                <div className="flex items-center gap-3 px-4 py-1.25 border-white/20 shrink-0 shadow">
                     <img src="/logo.webp" className="w-13.5 h-13.5 rounded-full shrink-0" alt="avatar" />
                     <h1 className='text-2xl font-bold'>RGYCTC</h1>
                 </div>

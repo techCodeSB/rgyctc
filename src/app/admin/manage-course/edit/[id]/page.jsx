@@ -17,7 +17,6 @@ export default function CourseEdit() {
     const { id } = useParams();
     const [loading, setLoading] = useState(false);
     const toast = useToast();
-    const [mobileOpen, setMobileOpen] = useState(false);
     const [form, setForm] = useState({
         courseName: "", category: "", eligiblity: "", duration: "",
         details: "", status: true, courseImg: ''
@@ -112,6 +111,27 @@ export default function CourseEdit() {
                     <div className="bg-white rounded-lg shadow p-6 sm:p-8 space-y-8">
                         <Section title="Add Course">
                             <div className="w-full flex flex-col md:flex-row gap-4">
+                                <div className="w-full">
+                                    <label className="block text-sm font-medium text-slate-700 mb-1">Course Category *</label>
+                                    <select
+                                        onChange={(e) => {
+                                            setForm({
+                                                ...form,
+                                                category: e.target.value
+                                            })
+                                        }}
+                                        value={form.category}
+                                        className="w-full focus:border-violet-700 rounded border border-slate-200 px-3 py-2 text-sm text-slate-700 outline-none">
+                                        <option value={""}>{categoryLoading ? "Loading..." : "Select"} </option>
+                                        {
+                                            courseCategories.map((c, _) => {
+                                                return (
+                                                    <option key={c._id} value={c._id}>{c.categoryName}</option>
+                                                )
+                                            })
+                                        }
+                                    </select>
+                                </div>
                                 <Field label="Course Name *"
                                     value={form.courseName} onChange={set("courseName")}
                                     className="w-full"
@@ -121,28 +141,23 @@ export default function CourseEdit() {
                                     className="w-full"
                                 />
                             </div>
-                            <div className="w-full mt-1">
-                                <label className="block text-sm font-medium text-slate-700 mb-1">Course Category *</label>
-                                <select
-                                    onChange={(e) => {
-                                        setForm({
-                                            ...form,
-                                            category: e.target.value
-                                        })
-                                    }}
-                                    value={form.category}
-                                    className="w-full focus:border-violet-700 rounded border border-slate-200 px-3 py-2 text-sm text-slate-700 outline-none">
-                                    <option value={""}>{categoryLoading ? "Loading..." : "Select"} </option>
-                                    {
-                                        courseCategories.map((c, _) => {
-                                            return (
-                                                <option key={c._id} value={c._id}>{c.categoryName}</option>
-                                            )
-                                        })
-                                    }
-                                </select>
-                            </div>
+
                             <div className="w-full flex flex-col md:flex-row gap-4 mt-1">
+                                <div className="w-full">
+                                    <label className="block text-sm font-medium text-slate-500 mb-1">Status *</label>
+                                    <select
+                                        onChange={(e) => {
+                                            setForm({
+                                                ...form,
+                                                status: e.target.value
+                                            })
+                                        }}
+                                        value={form.status}
+                                        className="w-full focus:border-violet-700 rounded border border-slate-200 px-3 py-2 text-sm text-slate-700 outline-none">
+                                        <option value={true}>Active</option>
+                                        <option value={false}>In active</option>
+                                    </select>
+                                </div>
                                 <Field label="Duration *"
                                     value={form.duration} onChange={set("duration")}
                                     className="w-full"
@@ -177,22 +192,6 @@ export default function CourseEdit() {
                                         }}
                                     />
                                 </div>
-                            </div>
-
-                            <div className="w-full">
-                                <label className="block text-sm font-medium text-slate-500 mb-1">Status *</label>
-                                <select
-                                    onChange={(e) => {
-                                        setForm({
-                                            ...form,
-                                            status: e.target.value
-                                        })
-                                    }}
-                                    value={form.status}
-                                    className="w-full focus:border-violet-700 rounded border border-slate-200 px-3 py-2 text-sm text-slate-700 outline-none">
-                                    <option value={true}>Active</option>
-                                    <option value={false}>In active</option>
-                                </select>
                             </div>
                         </Section>
 

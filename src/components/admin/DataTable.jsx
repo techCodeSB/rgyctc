@@ -13,6 +13,7 @@ export default function MyDataTable({
     data,
     fileName = "export",
     add,
+    addButtonText = "Add New",
     totalRows,
     page,
     limit,
@@ -47,7 +48,7 @@ export default function MyDataTable({
                             onClick={() => router.push(add)}
                             className="cursor-pointer flex items-center gap-1 px-3 py-1.5 text-sm bg-blue-600 text-white rounded hover:bg-blue-700"
                         >
-                            <CgAdd size={14} /> Add New
+                            <CgAdd size={14} /> {addButtonText}
                         </button>
                     )}
                 </div>

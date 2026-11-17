@@ -7,7 +7,6 @@ const StudentVerification = () => {
     return (
         <>
             <Header />
-
             <HeroBanner bannerTitle={"Student Verification"}/>
 
             {/* Form */}

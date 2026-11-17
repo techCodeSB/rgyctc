@@ -90,6 +90,27 @@ export default function CourseAdd() {
                     <div className="bg-white rounded-lg shadow p-6 sm:p-8 space-y-8">
                         <Section title="Add Course">
                             <div className="w-full flex flex-col md:flex-row gap-4">
+                                <div className="w-full ">
+                                    <label className="block text-sm font-medium text-slate-700 mb-1">Course Category *</label>
+                                    <select
+                                        onChange={(e) => {
+                                            setForm({
+                                                ...form,
+                                                category: e.target.value
+                                            })
+                                        }}
+                                        value={form.category}
+                                        className="w-full focus:border-violet-700 rounded border border-slate-200 px-3 py-2 text-sm text-slate-700 outline-none">
+                                        <option value={""}>{categoryLoading ? "Loading..." : "Select"} </option>
+                                        {
+                                            courseCategories.map((c, _) => {
+                                                return (
+                                                    <option key={c._id} value={c._id}>{c.categoryName}</option>
+                                                )
+                                            })
+                                        }
+                                    </select>
+                                </div>
                                 <Field label="Course Name *"
                                     value={form.courseName} onChange={set("courseName")}
                                     className="w-full"
@@ -99,27 +120,7 @@ export default function CourseAdd() {
                                     className="w-full"
                                 />
                             </div>
-                            <div className="w-full mt-1">
-                                <label className="block text-sm font-medium text-slate-700 mb-1">Course Category *</label>
-                                <select
-                                    onChange={(e) => {
-                                        setForm({
-                                            ...form,
-                                            category: e.target.value
-                                        })
-                                    }}
-                                    value={form.category}
-                                    className="w-full focus:border-violet-700 rounded border border-slate-200 px-3 py-2 text-sm text-slate-700 outline-none">
-                                    <option value={""}>{categoryLoading? "Loading...":"Select"} </option>
-                                    {
-                                        courseCategories.map((c, _) => {
-                                            return (
-                                                <option key={c._id} value={c._id}>{c.categoryName}</option>
-                                            )
-                                        })
-                                    }
-                                </select>
-                            </div>
+
                             <div className="w-full flex flex-col md:flex-row gap-4 mt-1">
                                 <Field label="Duration *"
                                     value={form.duration} onChange={set("duration")}
@@ -129,6 +130,21 @@ export default function CourseAdd() {
                                     value={form.eligiblity} onChange={set("eligiblity")}
                                     className="w-full"
                                 />
+                                <div className="w-full">
+                                    <label className="block text-sm font-medium text-slate-500 mb-1">Status *</label>
+                                    <select
+                                        onChange={(e) => {
+                                            setForm({
+                                                ...form,
+                                                status: e.target.value
+                                            })
+                                        }}
+                                        value={form.status}
+                                        className="w-full focus:border-violet-700 rounded border border-slate-200 px-3 py-2 text-sm text-slate-700 outline-none">
+                                        <option value={true}>Active</option>
+                                        <option value={false}>In active</option>
+                                    </select>
+                                </div>
                             </div>
                             <div className="w-full flex flex-col mt-2!">
                                 <label className="block text-sm font-medium text-slate-700 mb-1">Course Details *</label>
@@ -155,22 +171,6 @@ export default function CourseAdd() {
                                         }}
                                     />
                                 </div>
-                            </div>
-
-                            <div className="w-full">
-                                <label className="block text-sm font-medium text-slate-500 mb-1">Status *</label>
-                                <select
-                                    onChange={(e) => {
-                                        setForm({
-                                            ...form,
-                                            status: e.target.value
-                                        })
-                                    }}
-                                    value={form.status}
-                                    className="w-full focus:border-violet-700 rounded border border-slate-200 px-3 py-2 text-sm text-slate-700 outline-none">
-                                    <option value={true}>Active</option>
-                                    <option value={false}>In active</option>
-                                </select>
                             </div>
                         </Section>
 

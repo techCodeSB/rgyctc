@@ -81,6 +81,7 @@ export default function CenterPaymentTable({ centerId }) {
             }}
             title={"Payments"}
             add={"/my-center/payment-request"}
+            addButtonText="Payment Request"
         />
     );
 }
