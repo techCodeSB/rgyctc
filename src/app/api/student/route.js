@@ -4,6 +4,8 @@ import { NextResponse as res } from "next/server";
 import dbConnect from "@/lib/connection";
 import studentModel from "@/models/student";
 import centerModel from "@/models/center";
+import courseModel from "@/models/course";
+import courseCategoryModel from '@/models/courseCategory';
 
 
 
@@ -145,7 +147,6 @@ export async function GET(req) {
                 { adharNumber: { $regex: keyword, $options: "i" } },
             ];
         }
-
 
 
         const [data, total] = await Promise.all([

@@ -5,6 +5,8 @@ import { FaRupeeSign, FaLock,} from "react-icons/fa";
 import { TbLayoutDashboardFilled } from "react-icons/tb";
 import { PiStudent } from "react-icons/pi";
 import { FaUserLarge } from "react-icons/fa6";
+import { PiExamBold } from "react-icons/pi";
+
 
 
 
@@ -13,6 +15,7 @@ import Link from 'next/link';
 const menu = [
     { label: "Dashboard", icon: TbLayoutDashboardFilled, link: '/my-center' },
     { label: "Manage Students", icon: PiStudent, link: '/my-center/manage-students' },
+    { label: "Exam Marks", icon: PiExamBold, link: '/my-center/exam-marks' },
     { label: "Payments", icon: FaRupeeSign, link: '/my-center/payments' },
     { label: "Edit Profile", icon: FaUserLarge, link: '/my-center/edit-profile' },
     { label: "Change Password", icon: FaLock, link: '/my-center/change-password' },

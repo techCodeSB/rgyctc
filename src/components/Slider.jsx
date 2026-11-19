@@ -4,7 +4,7 @@ const Slider = () => {
     return (
         <>
             {/* <!-- 2. Hero Slider Section --> */}
-            <section className="relative w-full h-80 md:h-80 bg-slate-900 overflow-hidden select-none">
+            <section className="relative w-full h-80 md:h-screen bg-slate-900 overflow-hidden select-none">
                 {/* <!-- Slides Wrapper --> */}
                 <div id="hero-carousel" className="w-full h-full relative">
                     {/* <!-- Slide 1 --> */}

@@ -96,17 +96,6 @@ const Header = async () => {
                         {/* <!-- Centers Dropdown --> */}
 
                         <Link href="/centers" className="nav-link text-brand-lightBg font-medium hover:text-brand-orange transition-colors">Centers</Link>
-                        {/* <div className="relative group">
-                            <button className="dropdown-parent nav-link text-brand-lightBg font-medium hover:text-brand-orange transition-colors flex items-center space-x-1 py-2 focus:outline-none">
-                                <span>Centers</span>
-                                <i className="fas fa-chevron-down text-[10px] transition-transform duration-200 group-hover:rotate-180"></i>
-                            </button>
-                            <div className="absolute left-0 mt-0 w-56 bg-slate-900 border border-slate-800 rounded-xl shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform translate-y-2 group-hover:translate-y-0 z-50 py-2">
-                                <a href="new-center.html" className="submenu-link block px-4 py-2 text-xs text-slate-300 hover:text-brand-orange hover:bg-slate-800/50 transition-colors">New Center</a>
-                                <a href="franchise-enquiry.html" className="submenu-link block px-4 py-2 text-xs text-slate-300 hover:text-brand-orange hover:bg-slate-800/50 transition-colors">Franchise Enquiry</a>
-                                <a href="student-enquiry.html" className="submenu-link block px-4 py-2 text-xs text-slate-300 hover:text-brand-orange hover:bg-slate-800/50 transition-colors">Student Enquiry</a>
-                            </div>
-                        </div> */}
 
                         {/* <!-- Student Zone Dropdown --> */}
                         <div className="relative group">
@@ -116,8 +105,8 @@ const Header = async () => {
                             </button>
                             <div className="absolute left-0 mt-0 w-56 bg-slate-900 border border-slate-800 rounded-xl shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform translate-y-2 group-hover:translate-y-0 z-50 py-2">
                                 <Link href="/student-verification" className="submenu-link block px-4 py-2 text-xs text-slate-300 hover:text-brand-orange hover:bg-slate-800/50 transition-colors">Student Verification</Link>
-                                <Link href="certificate-verification.html" className="submenu-link block px-4 py-2 text-xs text-slate-300 hover:text-brand-orange hover:bg-slate-800/50 transition-colors">Certificate Verification</Link>
-                                <Link href="marksheet-verification.html" className="submenu-link block px-4 py-2 text-xs text-slate-300 hover:text-brand-orange hover:bg-slate-800/50 transition-colors">Marksheet Verification</Link>
+                                <Link href="/certificate-verification" className="submenu-link block px-4 py-2 text-xs text-slate-300 hover:text-brand-orange hover:bg-slate-800/50 transition-colors">Certificate Verification</Link>
+                                <Link href="/marksheet-verification" className="submenu-link block px-4 py-2 text-xs text-slate-300 hover:text-brand-orange hover:bg-slate-800/50 transition-colors">Marksheet Verification</Link>
                             </div>
                         </div>
                         <Link href="/gallery" className="nav-link text-brand-lightBg font-medium hover:text-brand-orange transition-colors">Gallery</Link>
