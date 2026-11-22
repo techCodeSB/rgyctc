@@ -16,6 +16,7 @@ const menu = [
     { label: "Dashboard", icon: TbLayoutDashboardFilled, link: '/my-center' },
     { label: "Manage Students", icon: PiStudent, link: '/my-center/manage-students' },
     { label: "Exam Marks", icon: PiExamBold, link: '/my-center/exam-marks' },
+    { label: "Search Marks", icon: PiExamBold, link: '/my-center/search-marks' },
     { label: "Payments", icon: FaRupeeSign, link: '/my-center/payments' },
     { label: "Edit Profile", icon: FaUserLarge, link: '/my-center/edit-profile' },
     { label: "Change Password", icon: FaLock, link: '/my-center/change-password' },

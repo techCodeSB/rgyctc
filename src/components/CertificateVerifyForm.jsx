@@ -16,7 +16,7 @@ export default function CertifiateVerificationForm() {
         <>
             {
                 !state?.student && (
-                    <div className="bg-gray-50 border border-gray-200 shadow-lg rounded p-5 text-gray-800 my-20 w-100">
+                    <div className="bg-gray-50 border hidden border-gray-200 shadow-lg rounded p-5 text-gray-800 my-20 w-100">
                         <h1 className="underline text-center text-xl font-bold">
                             Certificate Verification
                         </h1>
@@ -53,68 +53,92 @@ export default function CertifiateVerificationForm() {
                 )
             }
 
-            {/* STUDENT DATA */}
-            {state.student && (
-                <div className="text-black my-10 border border-gray-200 rounded-lg p-5 bg-white w-[90%] md:w-[50%] shadow">
-                    <p className='text-blue-400 text-xs underline cursor-pointer' onClick={()=>{
-                        window.location.reload();
-                    }}>
-                        Back
+            <div
+                className="relative mx-auto w-full"
+                style={{ maxWidth: "1123px", aspectRatio: "297 / 210" }}
+            >
+                <img
+                    src="./certificate.jpeg"
+                    alt="Certificate"
+                    className="w-full h-full object-cover"
+                />
+
+                <img
+                    src="./uploads/1790093206419-mvr8nye691k.jpeg"
+                    alt=""
+                    className="absolute object-cover"
+                    style={{
+                        top: "9%",
+                        right: "16%",
+                        width: "11%",
+                        height: "16%"
+                    }}
+                />
+
+                {/* Student reg no. */}
+                <p
+                    className="absolute text-right font-bold text-blue-950"
+                    style={{
+                        top: "29.5%",
+                        right: "8%",
+                        fontSize: '18px'
+                    }}
+                >RGYCTC103-101</p>
+
+
+                {/* Details */}
+                <p
+                    className="absolute  text-blue-950 text-justify"
+                    style={{
+                        top: "39.5%",
+                        left: "10%",
+                        fontSize: '17px',
+                        width: "82%",
+                        textIndent: "50.7px",
+                    }}
+                >
+                    This is certify that GORACHAND MAITY, S/O NISHIKANTA MAITY, has been Successfully Completed 12th Months Course <span className='uppercase font-bold'>ADCA (ADVANCE DIPLOMA IN COMPUTER APPLICATION)</span> during the period of 01-AUG-2025 to 31-jul-2026 conduct by RAJEEV GANDHI YOUTH COMPUTER TRAINING CENTER and obtained the grade "A+" in recognigation of his/her success this Certificate.
+
+                    <p
+                        className="mt-6"
+                        style={{
+                            fontSize: "17px",
+                            textIndent: "50.7px",
+                        }}
+                    >
+                        Authorized Study Center: <span className='uppercase font-bold'>RAJEEV GANDHI YOUTH COMPUTER TRAINING CENTER (RGYCTC-130)</span>, Resides at - Tarekeswar, Hoogly,WB,INDIA
                     </p>
-                    <div className='w-full'>
-                        <div className="w-full flex items-center justify-between">
-                            <h1 className='font-bold text-lg'>Student Info</h1>
-                            <img src={state.student.profileImg} alt=""
-                                className="h-20 w-20 rounded"
-                            />
-                        </div>
-                        <table className='text-sm w-full mt-3 student_verify_table'>
-                            <tbody>
-                                <tr>
-                                    <td>Full Name</td>
-                                    <td>{state.student.studentName}</td>
-                                </tr>
-                                <tr>
-                                    <td>Gender</td>
-                                    <td className='capitalize'>{state.student.gender}</td>
-                                </tr>
-                                <tr>
-                                    <td>Date of Birth</td>
-                                    <td>{state.student.dateOfBirth.split("T")[0]}</td>
-                                </tr>
-                                <tr>
-                                    <td>Father/Gurdian Name</td>
-                                    <td>{state.student.fatherOrGurdianName}</td>
-                                </tr>
-                                <tr>
-                                    <td>Mother Name</td>
-                                    <td>{state.student.motherName || "--"}</td>
-                                </tr>
-                                <tr>
-                                    <td>Center Name</td>
-                                    <td>{state.student.centerId.centerName}</td>
-                                </tr>
-                                <tr>
-                                    <td>Registration Id</td>
-                                    <td>{state.student.registrationId}</td>
-                                </tr>
-                                <tr>
-                                    <td>Course Name</td>
-                                    <td>{state.student.courseId.courseName}</td>
-                                </tr>
-                                <tr>
-                                    <td>Phone</td>
-                                    <td>{state.student.phone}</td>
-                                </tr>
-                                <tr>
-                                    <td>Address</td>
-                                    <td>{state.student.address}</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            )}
+                </p>
+
+                {/* Certificate No */}
+                <p
+                    className="absolute font-bold text-blue-950 text-justify"
+                    style={{
+                        bottom: "18%",
+                        left: "14.5%",
+                        width: "82%",
+                        fontSize: "17px",
+                        textIndent: "50.7px",
+                    }}
+                >
+                    123466789
+                </p>
+
+                {/* Date of issue */}
+                <p
+                    className="absolute font-bold text-blue-950 text-justify"
+                    style={{
+                        bottom: "22%",
+                        left: "14.5%",
+                        width: "82%",
+                        fontSize: "17px",
+                        textIndent: "50.7px",
+                    }}
+                >
+                    15/08/2026
+                </p>
+
+            </div>
         </>
     )
 }

@@ -11,11 +11,9 @@ const getData = async () => {
         await dbConnect()
         const headersList = await headers();
         const centerId = headersList.get("x-center-id");
-
-        const data = await centerModel.findOne({ _id: centerId }).lean();
         const students = await studentModel.find({ centerId, status: true }).lean();
 
-        return { data, students };
+        return { students };
     } catch (err) {
         return null
     }
@@ -24,7 +22,7 @@ const getData = async () => {
 
 
 export default async function ExamMarks() {
-    const { data, students } = await getData();
+    const { students } = await getData();
 
 
     return (
@@ -36,7 +34,6 @@ export default async function ExamMarks() {
                 <main className="flex-1 overflow-y-auto p-4">
                     <div className="bg-white rounded-lg shadow p-6 sm:p-8 space-y-8">
                         <ExamMarksForm
-                            data={JSON.parse(JSON.stringify(data))}
                             student={JSON.parse(JSON.stringify(students))}
                         />
                     </div>

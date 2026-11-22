@@ -7,7 +7,7 @@ import { examFormAction } from '@/app/actions/examMarksForm.action';
 import { MdErrorOutline } from 'react-icons/md';
 import Select from 'react-select'
 
-const EditCenterProfileForm = ({ data, student }) => {
+const EditCenterProfileForm = ({ student }) => {
 	const [state, formAction, loading] = useActionState(examFormAction, { status: null, msg: "" });
 	const [showMessage, setShowMessage] = useState(false);
 
