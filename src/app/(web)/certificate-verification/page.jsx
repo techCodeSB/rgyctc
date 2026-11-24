@@ -10,7 +10,7 @@ const CertificateVerification = () => {
             <HeroBanner bannerTitle={"Certificate Verification"}/>
 
             {/* Form */}
-            <section className="my-10 bg-white w-full flex items-center justify-center">
+            <section className="my-10 bg-white w-full flex flex-col items-center justify-center">
                 <CertificationVerificationForm />
             </section>
 

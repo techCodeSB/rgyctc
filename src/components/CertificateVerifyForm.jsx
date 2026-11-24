@@ -1,7 +1,8 @@
 'use client'
 
-import { useActionState } from 'react'
-import { getStudentInfo } from '@/app/actions/studentVerification.action'
+import { useActionState, useRef, useState } from 'react'
+import { toJpeg } from 'html-to-image'
+import { getStudentInfo } from '@/app/actions/studentVerification.action';
 
 const initialState = {
     success: false,
@@ -11,6 +12,42 @@ const initialState = {
 
 export default function CertifiateVerificationForm() {
     const [state, formAction, pending] = useActionState(getStudentInfo, initialState)
+    const certificateRef = useRef(null)
+    const [downloading, setDownloading] = useState(false)
+
+    const handleDownload = async () => {
+    if (!certificateRef.current) return
+
+    try {
+        setDownloading(true)
+
+        // fonts aur images poori tarah load hone do
+        await document.fonts.ready
+
+        const dataUrl = await toJpeg(certificateRef.current, {
+            quality: 1,
+            pixelRatio: 3,
+            cacheBust: true,
+            backgroundColor: '#ffffff',
+            width: 1123,
+            height: 794,
+            style: {
+                margin: '0',
+                transform: 'none',
+            },
+        })
+
+        const link = document.createElement('a')
+        link.download = 'certificate.jpg'
+        link.href = dataUrl
+        link.click()
+    } catch (err) {
+        console.error('Certificate download failed:', err)
+        alert('Download failed. Please try again.')
+    } finally {
+        setDownloading(false)
+    }
+}
 
     return (
         <>
@@ -53,8 +90,10 @@ export default function CertifiateVerificationForm() {
                 )
             }
 
+            {/* Certificate (ref yahan lagaya hai) */}
             <div
-                className="relative mx-auto w-full"
+                ref={certificateRef}
+                className={`relative mx-auto w-full`}
                 style={{ maxWidth: "1123px", aspectRatio: "297 / 210" }}
             >
                 <img
@@ -85,9 +124,8 @@ export default function CertifiateVerificationForm() {
                     }}
                 >RGYCTC103-101</p>
 
-
                 {/* Details */}
-                <p
+                <div
                     className="absolute  text-blue-950 text-justify"
                     style={{
                         top: "39.5%",
@@ -108,7 +146,7 @@ export default function CertifiateVerificationForm() {
                     >
                         Authorized Study Center: <span className='uppercase font-bold'>RAJEEV GANDHI YOUTH COMPUTER TRAINING CENTER (RGYCTC-130)</span>, Resides at - Tarekeswar, Hoogly,WB,INDIA
                     </p>
-                </p>
+                </div>
 
                 {/* Certificate No */}
                 <p
@@ -137,7 +175,18 @@ export default function CertifiateVerificationForm() {
                 >
                     15/08/2026
                 </p>
+            </div>
 
+            {/* Download Button */}
+            <div className="flex justify-center my-4">
+                <button
+                    type="button"
+                    onClick={handleDownload}
+                    disabled={downloading}
+                    className="bg-green-600 hover:bg-green-700 disabled:opacity-60 text-white rounded py-2 px-6 cursor-pointer"
+                >
+                    {downloading ? 'Downloading...' : 'Download'}
+                </button>
             </div>
         </>
     )

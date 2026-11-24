@@ -1,6 +1,6 @@
 const mongoose = require("mongoose");
 
-const contactSchema = new mongoose.Schema({
+const certificateInfoSchema = new mongoose.Schema({
     centerId: {
         type: mongoose.Schema.Types.ObjectId,
         ref: "center"
@@ -15,6 +15,6 @@ const contactSchema = new mongoose.Schema({
     certificateNumber: String
 }, { timestamps: true });
 
-const contactModel = mongoose.models['certificate_info'] || mongoose.model("certificate_info", contactSchema);
+const certificateModel = mongoose.models['certificate_info'] || mongoose.model("certificate_info", certificateInfoSchema);
 
-export default contactModel;
+export default certificateModel;
