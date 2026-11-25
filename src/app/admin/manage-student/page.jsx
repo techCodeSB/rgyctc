@@ -42,7 +42,7 @@ export default function ManageStudent() {
                 </div>
             ),
             sortable: true, sortField: "status",
-            width: "90px"
+            width: "95px"
         },
         {
             name: "Actions",
