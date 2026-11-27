@@ -9,8 +9,8 @@ export async function POST(req) {
         await dbConnect();
 
         const {
-            courseName, category, eligiblity, duration, 
-            details, status, courseImg, isFeatured
+            courseName, category, eligiblity, duration,
+            details, status, courseImg, isFeatured, semOneSubject, semTwoSubject
         } = await req.json();
 
 
@@ -26,8 +26,8 @@ export async function POST(req) {
 
         // insert Data
         const insert = await courseModel.create({
-            courseName, category, eligiblity, duration, 
-            details, status, courseImg, isFeatured
+            courseName, category, eligiblity, duration,
+            details, status, courseImg, isFeatured,semOneSubject, semTwoSubject
         });
 
         if (!insert) {
@@ -58,9 +58,9 @@ export async function GET(req) {
 
         // Filter
         const filter = {};
-        if(courseCategoryId) filter.category = courseCategoryId
+        if (courseCategoryId) filter.category = courseCategoryId
 
-        
+
         const [data, total] = await Promise.all([
             courseModel.find(filter).populate("category").skip(skip).limit(limit).sort({ _id: -1 }),
             courseModel.countDocuments()

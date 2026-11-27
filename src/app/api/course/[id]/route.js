@@ -29,7 +29,6 @@ export async function DELETE(req, { params }) {
         await dbConnect();
 
         const { id } = await params;
-        console.log(id)
 
         const data = await courseModel.findByIdAndDelete(id);
 
@@ -51,7 +50,7 @@ export async function PATCH(req, { params }) {
         const { id } = await params;
 
         const { courseName, category, eligiblity, duration, details, status, courseImg,
-            isFeatured
+            isFeatured, semOneSubject, semTwoSubject
         } = await req.json();
 
         if ([courseName, category, eligiblity, duration].some((field) => !field || field === "")) {
@@ -67,7 +66,7 @@ export async function PATCH(req, { params }) {
         const update = await courseModel.updateOne({ _id: id }, {
             $set: {
                 courseName, category, eligiblity, duration, details, status, courseImg,
-                isFeatured
+                isFeatured, semOneSubject, semTwoSubject
             }
         })
 

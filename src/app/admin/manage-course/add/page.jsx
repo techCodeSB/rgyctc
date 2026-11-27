@@ -12,10 +12,9 @@ import { Editor } from '@tinymce/tinymce-react';
 export default function CourseAdd() {
     const [loading, setLoading] = useState(false);
     const toast = useToast();
-    const [mobileOpen, setMobileOpen] = useState(false);
     const [form, setForm] = useState({
         courseName: "", category: "", eligiblity: "", duration: "",
-        details: "", status: true, courseImg: ''
+        details: "", status: true, courseImg: '', semOneSubject:"", semTwoSubject:""
     });
     const [courseCategories, setCourseCategories] = useState([]);
     const [categoryLoading, setCategoryLoading] = useState(false);
@@ -115,7 +114,7 @@ export default function CourseAdd() {
                                     value={form.courseName} onChange={set("courseName")}
                                     className="w-full"
                                 />
-                                <Field label="Course Image URL *"
+                                <Field label="Course Image URL"
                                     value={form.courseImg} onChange={set("courseImg")}
                                     className="w-full"
                                 />
@@ -147,13 +146,13 @@ export default function CourseAdd() {
                                 </div>
                             </div>
                             <div className="w-full flex flex-col mt-2!">
-                                <label className="block text-sm font-medium text-slate-700 mb-1">Course Details *</label>
+                                <label className="block text-sm font-medium text-slate-700 mb-1">Semester 1 Subject *</label>
                                 <div className="w-full block">
                                     <Editor
-                                        value={form.details}
+                                        value={form.semOneSubject}
                                         apiKey="ssernn492x5cfspjgpyrm6xkcp6yna5j2nw207kiii561pz3"
                                         init={{
-                                            height: 300,
+                                            height: 250,
                                             menubar: true,
                                             plugins: ['advlist', 'autolink', 'lists', 'link', 'image', 'charmap',
                                                 'preview', 'searchreplace', 'visualblocks', 'code', 'fullscreen',
@@ -167,7 +166,33 @@ export default function CourseAdd() {
                                                 'link image table | code'
                                         }}
                                         onEditorChange={(content) => {
-                                            setForm({ ...form, details: content })
+                                            setForm({ ...form, semOneSubject: content })
+                                        }}
+                                    />
+                                </div>
+                            </div>
+                            <div className="w-full flex flex-col mt-2!">
+                                <label className="block text-sm font-medium text-slate-700 mb-1">Semester 2 Subject *</label>
+                                <div className="w-full block">
+                                    <Editor
+                                        value={form.semTwoSubject}
+                                        apiKey="ssernn492x5cfspjgpyrm6xkcp6yna5j2nw207kiii561pz3"
+                                        init={{
+                                            height: 250,
+                                            menubar: true,
+                                            plugins: ['advlist', 'autolink', 'lists', 'link', 'image', 'charmap',
+                                                'preview', 'searchreplace', 'visualblocks', 'code', 'fullscreen',
+                                                'insertdatetime', 'media', 'table', 'wordcount'
+                                            ],
+                                            toolbar:
+                                                'undo redo | blocks | ' +
+                                                'bold italic underline | ' +
+                                                'alignleft aligncenter alignright | ' +
+                                                'bullist numlist | ' +
+                                                'link image table | code'
+                                        }}
+                                        onEditorChange={(content) => {
+                                            setForm({ ...form, semTwoSubject: content })
                                         }}
                                     />
                                 </div>

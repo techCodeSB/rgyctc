@@ -9,10 +9,16 @@ const certificateInfoSchema = new mongoose.Schema({
         type: mongoose.Schema.Types.ObjectId,
         ref: "student"
     },
-    theoryMarks: Number,
-    practicalMarks: Number,
+    semOneTheoryMarks: Number,
+    semOnePracticalMraks: Number,
+    semTwoTheoryMarks: Number,
+    semTwoPracticalMarks: Number,
     grade: String,
-    certificateNumber: String
+    certificateNumber: String,
+    status:{
+        type: Boolean,
+        default: false
+    }
 }, { timestamps: true });
 
 const certificateModel = mongoose.models['certificate_info'] || mongoose.model("certificate_info", certificateInfoSchema);

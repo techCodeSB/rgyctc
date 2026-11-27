@@ -2,7 +2,10 @@ import mongoose from 'mongoose'
 
 
 const centerSchema = new mongoose.Schema({
-    centerName: String,
+    centerName: {
+        type: String,
+        index: true
+    },
     directorName: String,
     email: String,
     phone: String,
@@ -10,7 +13,10 @@ const centerSchema = new mongoose.Schema({
     city: String,
     pinCode: String,
     state: String,
-    centerId: String,
+    centerId: {
+        type: String,
+        index: true
+    },
     password: String,
     balance: {
         type: Number,

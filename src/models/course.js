@@ -2,7 +2,10 @@ import mongoose from 'mongoose';
 
 
 const courseSchema = new mongoose.Schema({
-    courseName: String,
+    courseName: {
+        type: String,
+        index: true
+    },
     courseImg: String,
     category:{
         type: mongoose.Schema.Types.ObjectId,
@@ -10,8 +13,12 @@ const courseSchema = new mongoose.Schema({
     },
     duration: String,
     eligiblity: String,
-    details: {
-        type: String,
+    semOneSubject: {
+        type:String,
+        default: null
+    },
+    semTwoSubject:{
+        type:String,
         default: null
     },
     isFeatured: {

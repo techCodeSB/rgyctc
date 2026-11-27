@@ -59,7 +59,10 @@ const Course = async ({ params }) => {
 
                                                         <span className=" text-brand-teal text-xs font-bold uppercase tracking-wider py-1">Eligiblity: {course.eligiblity}</span>
                                                         <div className="text-slate-800 text-sm leading-relaxed mt-4 flex flex-col gap-2"
-                                                            dangerouslySetInnerHTML={{ __html: course.details }}
+                                                            dangerouslySetInnerHTML={{ __html: course.semOneSubject }}
+                                                        ></div>
+                                                        <div className="text-slate-800 text-sm leading-relaxed mt-4 flex flex-col gap-2"
+                                                            dangerouslySetInnerHTML={{ __html: course.semTwoSubject }}
                                                         ></div>
                                                     </div>
                                                 </div>

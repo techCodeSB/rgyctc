@@ -4,11 +4,13 @@ import mongoose from 'mongoose'
 const studentSchema = new mongoose.Schema({
     registrationId: {
         type: String,
-        unique: true
+        unique: true,
+        index: true
     },
     centerId: {
         type: mongoose.Schema.Types.ObjectId,
-        ref: "center"
+        ref: "center",
+        index: true
     },
     courseCategoryId: {
         type: mongoose.Schema.Types.ObjectId,
