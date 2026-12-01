@@ -34,6 +34,7 @@ const menu = [
     { label: "Center Payments", icon: FaRupeeSign, link: '/admin/center-payments' },
     { label: "Course Management", icon: SiBookstack, link: '/admin/manage-course' },
     { label: "Student Management", icon: FaGraduationCap, link: '/admin/manage-student' },
+    { label: "Manage Exam Marks", icon: FaGraduationCap, link: '/admin/manage-marks' },
 ];
 
 const Sidebar = () => {

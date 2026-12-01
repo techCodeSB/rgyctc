@@ -15,15 +15,18 @@ export async function examFormAction(prev, formData) {
         if (!centerId) {
             return {
                 status: false,
-                msg: "Unauthorized"
+                msg: "Unauthorized!"
             };
         }
 
         // Form data
         const studentId = formData.get("studentId")?.toString().trim();
-        const theoryMarks = formData.get("theoryMarks")?.toString().trim();
-        const practicalMarks = formData.get("practicalMarks")?.toString().trim();
-        const grade = formData.get("grade")?.toString().trim();
+        const semOneTheoryMarks = formData.get("semOneTheoryMarks")?.toString().trim();
+        const semOnePracticalMraks = formData.get("semOnePracticalMraks")?.toString().trim();
+        const semTwoTheoryMarks = formData.get("semTwoTheoryMarks")?.toString().trim();
+        const semTwoPracticalMarks = formData.get("semTwoPracticalMarks")?.toString().trim();
+        let grade;
+        let performance;
 
         // Validation
         if (!studentId) {
@@ -33,26 +36,46 @@ export async function examFormAction(prev, formData) {
             };
         }
 
-        if (!theoryMarks) {
+        if (!semOneTheoryMarks || !semOnePracticalMraks) {
             return {
                 status: false,
-                msg: "Theory Marks is required"
+                msg: "First semester theory and practical marks is required"
             };
         }
 
-        if (!practicalMarks) {
+        if (!semTwoTheoryMarks || !semTwoPracticalMarks) {
             return {
                 status: false,
-                msg: "Practical Marks is required"
+                msg: "Second semester theory and practical marks is required"
             };
         }
 
-        if (!grade) {
-            return {
-                status: false,
-                msg: "Grade is required"
-            };
+        // find Grade;
+        const TOTAL_MARKS = Number(semOneTheoryMarks) + Number(semOnePracticalMraks) + Number(semOneTheoryMarks) + Number(semTwoPracticalMarks);
+
+        if (TOTAL_MARKS < 100) {
+            grade = "D";
+            performance = "Disqualified";
+        } else if (TOTAL_MARKS >= 100 && TOTAL_MARKS <= 136) {
+            grade = "C";
+            performance = "Marginal";
+        } else if (TOTAL_MARKS >= 137 && TOTAL_MARKS <= 176) {
+            grade = "B";
+            performance = "Satisfactory";
+        } else if (TOTAL_MARKS >= 77 && TOTAL_MARKS <= 236) {
+            grade = "B+";
+            performance = "Good";
+        } else if (TOTAL_MARKS >= 237 && TOTAL_MARKS <= 316) {
+            grade = "A";
+            performance = "Very Good";
+        } else if (TOTAL_MARKS >= 317 && TOTAL_MARKS <= 356) {
+            grade = "A+";
+            performance = "Exellent";
+        } else if (TOTAL_MARKS >= 357 && TOTAL_MARKS <= 400) {
+            grade = "AA";
+            performance = "Outstanding";
         }
+
 
         await dbConnect();
 
@@ -60,12 +83,12 @@ export async function examFormAction(prev, formData) {
         if (!center) {
             return {
                 status: false,
-                msg: "Center not found"
+                msg: "Center not found!"
             };
         }
 
         // Check student;
-        const isStudent = await studentModel.findOne({_id: studentId, centerId});
+        const isStudent = await studentModel.findOne({ _id: studentId, centerId });
         if (!isStudent) {
             return {
                 status: false,
@@ -74,8 +97,8 @@ export async function examFormAction(prev, formData) {
         }
 
         // Check alredy exist or not;
-        const isExamMarksExist = await certificateInfo.findOne({studentId});
-        if(isExamMarksExist){
+        const isExamMarksExist = await certificateInfo.findOne({ studentId });
+        if (isExamMarksExist) {
             return {
                 status: false,
                 msg: "Already enterd marks"
@@ -84,20 +107,23 @@ export async function examFormAction(prev, formData) {
 
 
         let certificateNumber;
-        const getCertificateNo = await certificateInfo.findOne({centerId}).sort({_id: -1});
+        const getCertificateNo = await certificateInfo.findOne({ centerId }).sort({ _id: -1 });
 
-        if(!getCertificateNo){
+        if (!getCertificateNo) {
             certificateNumber = `RGYCTC/${center.centerId.split("-")[1]}/101`;
-        }else{
+        } else {
             const getLastNumber = Number(getCertificateNo.certificateNumber.split("/")[2]) + 1;
             certificateNumber = `RGYCTC/${center.centerId.split("-")[1]}/${getLastNumber}`;
         }
 
         const insert = await certificateInfo.create({
             centerId, studentId,
-            theoryMarks: Number(theoryMarks),
-            practicalMarks: Number(practicalMarks),
+            semOneTheoryMarks: Number(semOneTheoryMarks),
+            semOnePracticalMraks: Number(semOnePracticalMraks),
+            semTwoTheoryMarks: Number(semTwoTheoryMarks),
+            semTwoPracticalMarks: Number(semTwoPracticalMarks),
             grade,
+            performance,
             certificateNumber
         });
 

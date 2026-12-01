@@ -12,7 +12,7 @@ export async function GET(req, { params }) {
 
         const { id } = await params;
 
-        const data = await studentModel.findById(id);
+        const data = await studentModel.findById(id).populate("courseId");
 
         if (!data) {
             return res.json({ err: "Not found" }, { status: 404 });

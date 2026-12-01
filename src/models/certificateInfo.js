@@ -14,6 +14,7 @@ const certificateInfoSchema = new mongoose.Schema({
     semTwoTheoryMarks: Number,
     semTwoPracticalMarks: Number,
     grade: String,
+    performance: String,
     certificateNumber: String,
     status:{
         type: Boolean,

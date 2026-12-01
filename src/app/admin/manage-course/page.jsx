@@ -13,12 +13,10 @@ export default function ManageCourse() {
     const router = useRouter()
     const [loading, setLoading] = useState(true);
     const toast = useToast();
-    const [mobileOpen, setMobileOpen] = useState(false);
     const [page, setPage] = useState(1);
     const [limit, setLimit] = useState(10);
     const [totalData, setTotalData] = useState(null);
     const [sortField, setSortField] = useState(null);
-    const [sortDirection, setSortDirection] = useState("asc");
     const [data, setData] = useState([]);
     const columns = [
         { name: "Course Name", selector: (row) => row.courseName, sortable: true, sortField: "courseName" },
@@ -102,7 +100,6 @@ export default function ManageCourse() {
                 }
 
                 setData(res.data)
-                console.log(res.data)
                 setTotalData(res.total);
                 setPage(res.page);
                 setLimit(res.limit);
@@ -137,7 +134,6 @@ export default function ManageCourse() {
                             onLimitChange={(newLimit) => { setLimit(newLimit); setPage(1) }}
                             onSort={(column, direction) => {
                                 setSortField(column.sortField ?? column.selector);
-                                setSortDirection(direction);
                             }}
                             add="/admin/manage-course/add"
                             title={"Course"}

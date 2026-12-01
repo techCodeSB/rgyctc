@@ -32,7 +32,7 @@ export default async function ExamMarks() {
             <div className="flex-1 flex flex-col min-w-0">
                 <Header />
                 <main className="flex-1 overflow-y-auto p-4">
-                    <div className="bg-white rounded-lg shadow p-6 sm:p-8 space-y-8">
+                    <div className="bg-white w-full md:w-[60%] mx-auto rounded-lg shadow p-6 sm:p-8 space-y-8">
                         <ExamMarksForm
                             student={JSON.parse(JSON.stringify(students))}
                         />
