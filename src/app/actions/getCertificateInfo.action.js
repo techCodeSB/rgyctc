@@ -31,7 +31,7 @@ export const getCertificateInfo = async (prevState, formData) => {
         }
 
         const certificateInfo = await certificateModel
-            .findOne({ studentId: student._id })
+            .findOne({ studentId: student._id, status: true })
             .populate({
                 path: "studentId",
                 populate: [

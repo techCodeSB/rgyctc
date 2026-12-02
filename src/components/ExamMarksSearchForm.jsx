@@ -64,12 +64,20 @@ const ExmaMarksSearchForm = ({ student }) => {
 								<td className="py-2.5 px-3">{state.data.studentId.studentName}</td>
 							</tr>
 							<tr className="even:bg-gray-50">
-								<td className="py-2.5 px-3 font-medium text-gray-500 w-1/3">Theory Marks</td>
-								<td className="py-2.5 px-3">{state.data.theoryMarks}</td>
+								<td className="py-2.5 px-3 font-medium text-gray-500 w-1/3">First Semester Theory Marks</td>
+								<td className="py-2.5 px-3">{state.data.semOneTheoryMarks}</td>
 							</tr>
 							<tr className="even:bg-gray-50">
-								<td className="py-2.5 px-3 font-medium text-gray-500 w-1/3">Practical Marks</td>
-								<td className="py-2.5 px-3">{state.data.practicalMarks}</td>
+								<td className="py-2.5 px-3 font-medium text-gray-500 w-1/3">First Semester Practical Marks</td>
+								<td className="py-2.5 px-3">{state.data.semOnePracticalMraks}</td>
+							</tr>
+							<tr className="even:bg-gray-50">
+								<td className="py-2.5 px-3 font-medium text-gray-500 w-1/3">Last Semester Theory Marks</td>
+								<td className="py-2.5 px-3">{state.data.semTwoTheoryMarks}</td>
+							</tr>
+							<tr className="even:bg-gray-50">
+								<td className="py-2.5 px-3 font-medium text-gray-500 w-1/3">Last Semester Practical Marks</td>
+								<td className="py-2.5 px-3">{state.data.semTwoPracticalMarks}</td>
 							</tr>
 							<tr className="even:bg-gray-50">
 								<td className="py-2.5 px-3 font-medium text-gray-500 w-1/3">Grade</td>
@@ -78,6 +86,10 @@ const ExmaMarksSearchForm = ({ student }) => {
 							<tr className="even:bg-gray-50">
 								<td className="py-2.5 px-3 font-medium text-gray-500 w-1/3">Certificate No.</td>
 								<td className="py-2.5 px-3">{state.data.certificateNumber}</td>
+							</tr>
+							<tr className="even:bg-gray-50">
+								<td className="py-2.5 px-3 font-medium text-gray-500 w-1/3">Admin Approve</td>
+								<td className="py-2.5 px-3">{state.data.status?"Approve":"Pending"}</td>
 							</tr>
 						</tbody>
 					</table>

@@ -12,8 +12,6 @@ export async function POST(req) {
             img, type, status
         } = await req.json();
 
-        console.log( img, type, status)
-
         if ([img, type].some((field) => !field || field === "")) {
             return res.json({ err: "required fields are empty!" }, { status: 400 })
         }

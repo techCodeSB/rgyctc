@@ -21,7 +21,7 @@ export async function GET(req) {
         const status = searchParams.get("status");
 
         // Filter Set
-        const filters = {};
+        const filters = { status: false };
 
         if (center) filters.centerId = center;
 
@@ -30,7 +30,12 @@ export async function GET(req) {
         const [data, total] = await Promise.all([
             certificateModel.find(filters)
                 .populate("centerId")
-                .populate("studentId")
+                .populate({
+                    path: "studentId",
+                    populate: [
+                        { path: "courseId" },
+                    ],
+                })
                 .skip(skip)
                 .limit(limit)
                 .sort({ _id: -1 }),
@@ -49,5 +54,30 @@ export async function GET(req) {
     } catch (err) {
         console.log(err);
         return res.json({ err: "Something went wrong" }, { status: 500 });
+    }
+}
+
+export async function POST(req) {
+    const { certificateId } = await req.json();
+
+    if (!certificateId) {
+        return res.json({ err: "required fields are empty!" }, { status: 400 })
+    }
+
+    try {
+        const approve = await certificateModel.updateOne({ _id: certificateId }, {
+            $set: {
+                status: true
+            }
+        })
+
+        if (approve.modifiedCount === 0) {
+            return res.json({ err: "Certificate update failed!" }, { status: 500 })
+        }
+
+        return res.json({ msg: "Certificate approve successfully!" }, { status: 200 })
+
+    } catch (err) {
+        return res.json({ err: "Something went wrong" }, { status: 500 })
     }
 }
