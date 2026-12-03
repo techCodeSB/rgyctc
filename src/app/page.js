@@ -5,20 +5,25 @@ import React from 'react';
 import homeModel from '@/models/home';
 import dbConnect from '@/lib/connection';
 import FeatureTeachersGrid from '@/components/FeatureTeachersGrid';
+import galleryModel from '@/models/gallery';
 
 
 const getData = async () => {
 	try {
 		await dbConnect()
-		const data = await homeModel.findOne({})
-		return data;
+		const homeData = await homeModel.findOne({});
+		const bottomCerificates = await galleryModel.find({
+			type: "certificate",
+			status: true
+		})
+		return { homeData, bottomCerificates };
 	} catch (err) {
 		return null
 	}
 }
 
 const Home = async () => {
-	const homeData = await getData();
+	const { homeData, bottomCerificates } = await getData();
 
 
 
@@ -110,105 +115,6 @@ const Home = async () => {
 				</div>
 			</section>
 
-			{/* <!-- 5. Top Categories & Popular Courses --> */}
-			<section id="courses-section" className="py-20 bg-white">
-				<div className="max-w-7xl mx-auto px-6 lg:px-8">
-					{/* <!-- Title & Top Row --> */}
-					<div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-						<div className="space-y-2 max-w-xl">
-							<span className="text-xs font-bold text-brand-orange uppercase tracking-widest block">Top Categories</span>
-							<h2 className="text-3xl md:text-4xl font-bold font-heading text-brand-dark">{homeData.topCategoryTitle}</h2>
-							<p className="text-slate-500 text-sm md:text-base">
-								{homeData.topCategorySubtitle}
-							</p>
-						</div>
-						<div>
-							<a href="all-courses.html" className="bg-brand-orange hover:bg-brand-orangeHover text-white font-semibold font-heading uppercase text-xs tracking-wider px-6 py-3.5 rounded-full transition-all inline-block shadow-md">
-								View All Courses
-							</a>
-						</div>
-					</div>
-
-					{/* <!-- Course Grid (3 Cards) --> */}
-					<div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-						{/* <!-- Card 1: DCTTC --> */}
-						<div className="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-shadow border border-slate-100 flex flex-col justify-between">
-							<a href="computer-courses.html" className="block overflow-hidden relative group">
-								<img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=600" alt="DCTTC Course" className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-500" />
-								<span className="absolute top-4 left-4 bg-brand-orange text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">12 Months Diploma</span>
-							</a>
-							<div className="p-6 grow flex flex-col justify-between space-y-4">
-								<div className="space-y-2">
-									<h3 className="text-xl font-bold font-heading text-brand-dark hover:text-brand-orange transition-colors">
-										<a href="computer-courses.html">Diploma in Computer Teacher Training (DCTTC)</a>
-									</h3>
-									<p className="text-slate-500 text-xs leading-relaxed font-sans">
-										Learn Operating Systems, Photoshop, Corel Draw, HTML, Javascript, C Programming, and hardware setup/printer configuration.
-									</p>
-								</div>
-								<div className="pt-2 border-t border-slate-100 flex items-center justify-between">
-									<span className="text-brand-teal font-bold text-sm">Professional</span>
-									<a href="student-enquiry.html" className="text-brand-orange hover:text-brand-orangeHover font-semibold text-xs flex items-center space-x-1 group">
-										<span>Enquire Now</span>
-										<i className="fas fa-arrow-right text-[10px] transform group-hover:translate-x-1 transition-transform"></i>
-									</a>
-								</div>
-							</div>
-						</div>
-
-						{/* <!-- Card 2: CITA --> */}
-						<div className="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-shadow border border-slate-100 flex flex-col justify-between">
-							<a href="computer-courses.html" className="block overflow-hidden relative group">
-								<img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600" alt="CITA Course" className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-500" />
-								<span className="absolute top-4 left-4 bg-brand-teal text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">6 Months Certificate</span>
-							</a>
-							<div className="p-6 grow flex flex-col justify-between space-y-4">
-								<div className="space-y-2">
-									<h3 className="text-xl font-bold font-heading text-brand-dark hover:text-brand-orange transition-colors">
-										<a href="computer-courses.html">Certificate in Information Technology & Application (CITA)</a>
-									</h3>
-									<p className="text-slate-500 text-xs leading-relaxed font-sans">
-										Fundamental module covering Windows OS, Linux, MS Office, typing speeds (English/Bengali), and internet banking basics.
-									</p>
-								</div>
-								<div className="pt-2 border-t border-slate-100 flex items-center justify-between">
-									<span className="text-brand-teal font-bold text-sm">Foundational</span>
-									<a href="student-enquiry.html" className="text-brand-orange hover:text-brand-orangeHover font-semibold text-xs flex items-center space-x-1 group">
-										<span>Enquire Now</span>
-										<i className="fas fa-arrow-right text-[10px] transform group-hover:translate-x-1 transition-transform"></i>
-									</a>
-								</div>
-							</div>
-						</div>
-
-						{/* <!-- Card 3: DFA --> */}
-						<div className="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-shadow border border-slate-100 flex flex-col justify-between">
-							<a href="computer-courses.html" className="block overflow-hidden relative group">
-								<img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=600" alt="DFA Course" className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-500" />
-								<span className="absolute top-4 left-4 bg-emerald-600 text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">6 Months Diploma</span>
-							</a>
-							<div className="p-6 grow flex flex-col justify-between space-y-4">
-								<div className="space-y-2">
-									<h3 className="text-xl font-bold font-heading text-brand-dark hover:text-brand-orange transition-colors">
-										<a href="computer-courses.html">Diploma in Financial Accounting (DFA)</a>
-									</h3>
-									<p className="text-slate-500 text-xs leading-relaxed font-sans">
-										Professional double-entry accounting processes using Tally Prime, GST filing frameworks, ledger audit cards, and payroll setups.
-									</p>
-								</div>
-								<div className="pt-2 border-t border-slate-100 flex items-center justify-between">
-									<span className="text-brand-teal font-bold text-sm">Accounting</span>
-									<a href="student-enquiry.html" className="text-brand-orange hover:text-brand-orangeHover font-semibold text-xs flex items-center space-x-1 group">
-										<span>Enquire Now</span>
-										<i className="fas fa-arrow-right text-[10px] transform group-hover:translate-x-1 transition-transform"></i>
-									</a>
-								</div>
-							</div>
-						</div>
-					</div>
-				</div>
-			</section>
-
 			{/* <!-- 6. Our Popular Activities Section --> */}
 			<section id="activities-section" className="py-20 bg-brand-lightBg">
 				<div className="max-w-7xl mx-auto px-6 lg:px-8 space-y-12">
@@ -294,7 +200,7 @@ const Home = async () => {
 						</div>
 					</div>
 
-					<FeatureTeachersGrid/>
+					<FeatureTeachersGrid />
 				</div>
 			</section>
 
@@ -365,26 +271,30 @@ const Home = async () => {
 					<div className="relative w-full overflow-x-hidden flex select-none pointer-events-none">
 						{/* <!-- Inline style animation custom to extended config --> */}
 						<div className="flex space-x-12 animate-marquee whitespace-nowrap py-4">
-							<img src="https://rgyctc.org/assets/images/certificates/thumb/1545880555102146.png" alt="Accreditation Logo 1" className="h-14 w-auto object-contain inline-block filter hover:grayscale-0 transition-all" />
-							<img src="https://rgyctc.org/assets/images/certificates/thumb/1545880560547299.png" alt="Accreditation Logo 2" className="h-14 w-auto object-contain inline-block filter hover:grayscale-0 transition-all" />
-							<img src="https://rgyctc.org/assets/images/certificates/thumb/1545880566164527.png" alt="Accreditation Logo 3" className="h-14 w-auto object-contain inline-block filter hover:grayscale-0 transition-all" />
-							<img src="https://rgyctc.org/assets/images/certificates/thumb/1545880700218540.png" alt="Accreditation Logo 4" className="h-14 w-auto object-contain inline-block filter hover:grayscale-0 transition-all" />
-							<img src="https://rgyctc.org/assets/images/certificates/thumb/1545880711944636.png" alt="Accreditation Logo 5" className="h-14 w-auto object-contain inline-block filter hover:grayscale-0 transition-all" />
-							<img src="https://rgyctc.org/assets/images/certificates/thumb/1545882142557814.png" alt="Accreditation Logo 6" className="h-14 w-auto object-contain inline-block filter hover:grayscale-0 transition-all" />
-							<img src="https://rgyctc.org/assets/images/certificates/thumb/1549857142858837.png" alt="Accreditation Logo 7" className="h-14 w-auto object-contain inline-block filter hover:grayscale-0 transition-all" />
-							<img src="https://rgyctc.org/assets/images/certificates/thumb/1551961097212200.jpg" alt="Accreditation Logo 8" className="h-14 w-auto object-contain inline-block filter hover:grayscale-0 transition-all" />
-							<img src="https://rgyctc.org/assets/images/certificates/thumb/1551961115302404.jpg" alt="Accreditation Logo 9" className="h-14 w-auto object-contain inline-block filter hover:grayscale-0 transition-all" />
+							{
+								bottomCerificates.map((b, i) => {
+									return (
+										<img src={b.img}
+											key={i}
+											alt={`Certificate${i + 1}`}
+											className="h-14 w-auto object-contain inline-block filter hover:grayscale-0 transition-all"
+										/>
+									)
+								})
+							}
 						</div>
 						<div className="flex space-x-12 animate-marquee2 absolute top-0 left-0 whitespace-nowrap py-4">
-							<img src="https://rgyctc.org/assets/images/certificates/thumb/1545880555102146.png" alt="Accreditation Logo 1" className="h-14 w-auto object-contain inline-block filter hover:grayscale-0 transition-all" />
-							<img src="https://rgyctc.org/assets/images/certificates/thumb/1545880560547299.png" alt="Accreditation Logo 2" className="h-14 w-auto object-contain inline-block filter hover:grayscale-0 transition-all" />
-							<img src="https://rgyctc.org/assets/images/certificates/thumb/1545880566164527.png" alt="Accreditation Logo 3" className="h-14 w-auto object-contain inline-block filter hover:grayscale-0 transition-all" />
-							<img src="https://rgyctc.org/assets/images/certificates/thumb/1545880700218540.png" alt="Accreditation Logo 4" className="h-14 w-auto object-contain inline-block filter hover:grayscale-0 transition-all" />
-							<img src="https://rgyctc.org/assets/images/certificates/thumb/1545880711944636.png" alt="Accreditation Logo 5" className="h-14 w-auto object-contain inline-block filter hover:grayscale-0 transition-all" />
-							<img src="https://rgyctc.org/assets/images/certificates/thumb/1545882142557814.png" alt="Accreditation Logo 6" className="h-14 w-auto object-contain inline-block filter hover:grayscale-0 transition-all" />
-							<img src="https://rgyctc.org/assets/images/certificates/thumb/1549857142858837.png" alt="Accreditation Logo 7" className="h-14 w-auto object-contain inline-block filter hover:grayscale-0 transition-all" />
-							<img src="https://rgyctc.org/assets/images/certificates/thumb/1551961097212200.jpg" alt="Accreditation Logo 8" className="h-14 w-auto object-contain inline-block filter hover:grayscale-0 transition-all" />
-							<img src="https://rgyctc.org/assets/images/certificates/thumb/1551961115302404.jpg" alt="Accreditation Logo 9" className="h-14 w-auto object-contain inline-block filter hover:grayscale-0 transition-all" />
+							{
+								bottomCerificates.map((b, i) => {
+									return (
+										<img src={b.img}
+											key={i}
+											alt={`Certificate${i + 1}`}
+											className="h-14 w-auto object-contain inline-block filter hover:grayscale-0 transition-all"
+										/>
+									)
+								})
+							}
 						</div>
 					</div>
 				</div>
