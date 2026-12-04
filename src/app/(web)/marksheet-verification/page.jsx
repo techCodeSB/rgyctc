@@ -7,7 +7,7 @@ const MarksheetVerification = () => {
     return (
         <>
             <Header />
-            <HeroBanner bannerTitle={"Certificate Verification"}/>
+            <HeroBanner bannerTitle={"Marksheet Verification"}/>
 
             {/* Form */}
             <section className="my-10 bg-white w-full flex flex-col items-center justify-center">

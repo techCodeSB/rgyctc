@@ -1,19 +1,41 @@
 'use client'
 
-import { useActionState, useRef, useState } from 'react'
+import { useActionState, useEffect, useRef, useState } from 'react'
 import { toJpeg } from 'html-to-image'
-import { getCertificateInfo } from '@/app/actions/getCertificateInfo.action';
+import { getCertificateInfo } from '@/app/actions/getCertificateInfo.action'
+
+// A4 portrait @ 96dpi
+const CERT_W = 794
+const CERT_H = 1123
 
 const initialState = {
     success: false,
     error: null,
-    student: null
+    student: null,
 }
 
 export default function MarksheetVerificationForm() {
     const [state, formAction, pending] = useActionState(getCertificateInfo, initialState)
-    const certificateRef = useRef(null)
+
+    const certificateRef = useRef(null) // asli certificate (794x1123) - download isi ka hota hai
+    const wrapperRef = useRef(null)     // available width measure karne ke liye
+    const [scale, setScale] = useState(1)
     const [downloading, setDownloading] = useState(false)
+
+    // Screen width ke hisaab se certificate scale karo
+    useEffect(() => {
+        const el = wrapperRef.current
+        if (!el) return
+
+        const update = () => {
+            setScale(Math.min(1, el.clientWidth / CERT_W))
+        }
+
+        update()
+        const ro = new ResizeObserver(update)
+        ro.observe(el)
+        return () => ro.disconnect()
+    }, [])
 
     const handleDownload = async () => {
         if (!certificateRef.current) return
@@ -29,11 +51,11 @@ export default function MarksheetVerificationForm() {
                 pixelRatio: 3,
                 cacheBust: true,
                 backgroundColor: '#ffffff',
-                width: 1123,
-                height: 794,
+                width: CERT_W,
+                height: CERT_H,
                 style: {
                     margin: '0',
-                    transform: 'none',
+                    transform: 'none', // scale download mein apply nahi hoga
                 },
             })
 
@@ -49,183 +71,305 @@ export default function MarksheetVerificationForm() {
         }
     }
 
-    function getCourseDuration(admissionDate, duration) {
-        const start = new Date(admissionDate);
-
-        // "2 months" -> 2, "months"
-        const [value, unit] = duration.toLowerCase().split(" ");
-        const num = parseInt(value);
-
-        const end = new Date(start);
-
-        if (unit.startsWith("month")) {
-            end.setUTCMonth(end.getUTCMonth() + num);
-        } else if (unit.startsWith("year")) {
-            end.setUTCFullYear(end.getUTCFullYear() + num);
-        } else if (unit.startsWith("week")) {
-            end.setUTCDate(end.getUTCDate() + num * 7);
-        } else if (unit.startsWith("day")) {
-            end.setUTCDate(end.getUTCDate() + num);
-        }
-
-        // end date = last day of course (ek din pehle)
-        end.setUTCDate(end.getUTCDate() - 1);
-
-        const format = (d) => {
-            const day = String(d.getUTCDate()).padStart(2, "0");
-            const month = d.toLocaleString("en-US", { month: "short", timeZone: "UTC" }).toUpperCase();
-            return `${day}-${month}-${d.getUTCFullYear()}`;
-        };
-
-        return `${format(start)} to ${format(end)}`;
+    // ------------------------------------------------------------------
+    // DATA MAPPING
+    // Apne asli data ke hisaab se sirf yahan properties badlo.
+    // Abhi sab jagah demo (fallback) values hain.
+    // ------------------------------------------------------------------
+    const s = state?.student
+    const data = {
+        photo: s?.studentId?.profileImg || '',
+        name: s?.studentId?.name || 'Rahul Das',
+        fatherName: s?.studentId?.fatherName || 'Dinesh Das',
+        courseName: s?.courseId?.name || 'Advance diploma in office & accounting',
+        courseDuration: s?.courseId?.duration || '12th Month',
+        centerName: s?.centerName || 'BRIGHT CAREER ACADEMY',
+        regNo: s?.regId || 'RGYCTC130-167502',
+        ascCode: s?.ascCode || 'RGYCTC-130',
+        totalFixTheory: s?.totalFixTheory || '200',
+        totalFixPractical: s?.totalFixPractical || '200',
+        totalTheory: s?.totalTheory || '154',
+        totalPractical: s?.totalPractical || '154',
+        percentage: s?.percentage || '88.2%',
+        grade: s?.grade || 'A+',
+        result: s?.result || 'PASS',
+        issueDate: s?.issueDate || '12/02/2026',
     }
+
+    // Common text styles
+    const textBlue = 'absolute font-bold text-blue-950'
 
     return (
         <>
-            {
-                !state?.student && (
-                    <div className="bg-gray-50 border border-gray-200 shadow-lg rounded p-5 text-gray-800 my-20 w-100">
-                        <h1 className="underline text-center text-xl font-bold">
-                            Certificate Verification
-                        </h1>
-                        <form action={formAction} className="mt-10">
-                            <div className="flex flex-col text-sm">
-                                <label htmlFor="regId">
-                                    Registration Id
-                                </label>
-                                <input
-                                    type="text"
-                                    name="regId"
-                                    id="regId"
-                                    required
-                                    className="outline-none border rounded py-2 px-3 border-gray-300 focus:border-gray-600 mt-1"
-                                />
-                            </div>
+            {!state?.student && (
+                <div className="bg-gray-50 border hidden border-gray-200 shadow-lg rounded p-5 text-gray-800 my-20 w-100">
+                    <h1 className="underline text-center text-xl font-bold">
+                        Marksheet Verification
+                    </h1>
+                    <form action={formAction} className="mt-10">
+                        <div className="flex flex-col text-sm">
+                            <label htmlFor="regId">Registration Id</label>
+                            <input
+                                type="text"
+                                name="regId"
+                                id="regId"
+                                required
+                                className="outline-none border rounded py-2 px-3 border-gray-300 focus:border-gray-600 mt-1"
+                            />
+                        </div>
 
-                            <button
-                                type="submit"
-                                disabled={pending}
-                                className="w-full bg-blue-500 hover:bg-blue-600 text-white rounded py-2 mt-6 mb-3 cursor-pointer"
-                            >
-                                {pending ? 'Searching...' : 'View'}
-                            </button>
-                        </form>
-
-                        {/* ERROR */}
-                        {state.error && (
-                            <p className="text-red-500 mt-4 text-center">
-                                {state.error}
-                            </p>
-                        )}
-                    </div>
-                )
-            }
-
-
-            {
-                state?.student && (
-                    <>
-                        {/* Certificate (ref yahan lagaya hai) */}
-                        <div
-                            ref={certificateRef}
-                            className={`relative mx-auto w-full`}
-                            style={{ maxWidth: "1123px", aspectRatio: "297 / 210" }}
+                        <button
+                            type="submit"
+                            disabled={pending}
+                            className="w-full bg-blue-500 hover:bg-blue-600 text-white rounded py-2 mt-6 mb-3 cursor-pointer"
                         >
-                            <img
-                                src="./marksheet.jpeg"
-                                alt="Certificate"
-                                className="w-full h-full object-cover"
-                            />
+                            {pending ? 'Searching...' : 'View'}
+                        </button>
+                    </form>
 
-                            <img
-                                src={state?.student.studentId.profileImg}
-                                alt=""
-                                className="absolute object-cover"
-                                style={{
-                                    top: "9%",
-                                    right: "16%",
-                                    width: "11%",
-                                    height: "16%"
-                                }}
-                            />
+                    {/* ERROR */}
+                    {state.error && (
+                        <p className="text-red-500 mt-4 text-center">{state.error}</p>
+                    )}
+                </div>
+            )}
 
-                            {/* Student reg no. */}
-                            <p
-                                className="absolute text-right font-bold text-blue-950"
-                                style={{
-                                    top: "29.5%",
-                                    right: "8%",
-                                    fontSize: '18px'
-                                }}
-                            >{state?.student.studentId.registrationId}</p>
-
-                            {/* Details */}
+            {/* Preview ke liye `true` hai. Production mein `state?.student &&` karo */}
+            {true && (
+                <>
+                    {/* Outer: available width measure karta hai */}
+                    <div ref={wrapperRef} className="w-full">
+                        {/* Scaled size ka box, taaki page ki height sahi rahe */}
+                        <div
+                            className="mx-auto"
+                            style={{ width: CERT_W * scale, height: CERT_H * scale }}
+                        >
+                            {/* Asli certificate: hamesha 794x1123 */}
                             <div
-                                className="absolute  text-blue-950 text-justify"
+                                ref={certificateRef}
+                                className="relative"
                                 style={{
-                                    top: "39.5%",
-                                    left: "10%",
-                                    fontSize: '17px',
-                                    width: "82%",
-                                    textIndent: "50.7px",
+                                    width: CERT_W,
+                                    height: CERT_H,
+                                    transform: `scale(${scale})`,
+                                    transformOrigin: 'top left',
                                 }}
                             >
-                                This is certify that {state?.student.studentId.studentName}, {state?.student.studentId.gender === "male" ? "S/O" : "D/O"} {state?.student.studentId.fatherOrGurdianName}, has been Successfully Completed {state?.student.studentId.courseId.duration} Course <span className='uppercase font-bold'>{state?.student.studentId.courseId.courseName}</span> during the period of {getCourseDuration(state?.student.studentId.addmissionDate, state?.student.studentId.courseId.duration)} conduct by RAJEEV GANDHI YOUTH COMPUTER TRAINING CENTER and obtained the grade "{state?.student.grade}" in recognigation of his/her success this Certificate.
+                                <img
+                                    src="./marksheet.jpeg"
+                                    alt="Certificate"
+                                    className="w-full h-full object-cover"
+                                />
 
-                                <p
-                                    className="mt-6"
+                                {/* Student photo */}
+                                <img
+                                    src={data.photo}
+                                    alt=""
+                                    className="absolute object-cover"
                                     style={{
-                                        fontSize: "17px",
-                                        textIndent: "50.7px",
+                                        top: '9.7%',
+                                        right: '17.2%',
+                                        width: '14%',
+                                        height: '10%',
                                     }}
+                                />
+
+                                {/* Student Name */}
+                                <p
+                                    className={textBlue}
+                                    style={{ top: '23.5%', left: '28%', fontSize: '14px' }}
                                 >
-                                    Authorized Study Center: <span className='uppercase font-bold'>{state?.student.studentId.centerId.centerName}</span>, Resides at - {state?.student.studentId.centerId.address}
+                                    {data.name}
+                                </p>
+
+                                {/* Father's Name */}
+                                <p
+                                    className={textBlue}
+                                    style={{ top: '25.4%', left: '28%', fontSize: '14px' }}
+                                >
+                                    {data.fatherName}
+                                </p>
+
+                                {/* Course name */}
+                                <p
+                                    className={textBlue}
+                                    style={{ top: '27.2%', left: '28%', fontSize: '14px' }}
+                                >
+                                    {data.courseName}
+                                </p>
+
+                                {/* Course Duration */}
+                                <p
+                                    className={textBlue}
+                                    style={{ top: '29%', left: '28%', fontSize: '14px' }}
+                                >
+                                    {data.courseDuration}
+                                </p>
+
+                                {/* Center / ACS Name */}
+                                <p
+                                    className={textBlue}
+                                    style={{ top: '30.7%', left: '28%', fontSize: '14px' }}
+                                >
+                                    {data.centerName}
+                                </p>
+
+                                {/* Student Registration */}
+                                <p
+                                    className={textBlue}
+                                    style={{ top: '23.8%', right: '5%', fontSize: '12px' }}
+                                >
+                                    {data.regNo}
+                                </p>
+
+                                {/* ASC Code */}
+                                <p
+                                    className={textBlue}
+                                    style={{ top: '25.8%', right: '10%', fontSize: '12px' }}
+                                >
+                                    {data.ascCode}
+                                </p>
+
+                                {/* Subjects */}
+                                <div
+                                    className="absolute text-black"
+                                    style={{ bottom: '41.5%', left: '11.5%', fontSize: '12px' }}
+                                >
+                                    <p className="font-bold">Sem-I:</p>
+                                    <p style={{ width: '50%', marginLeft: 6 }}>
+                                        Lorem ipsum dolor, sit amet consectetur adipisicing elit.
+                                        Quibusdam temporibus nisi enim ipsa, aliquam eum eaque autem,
+                                        corrupti nulla, ex nesciunt eveniet rerum! Eos accusantium
+                                        sunt maiores sit nulla eum.
+                                    </p>
+
+                                    <p className="font-bold" style={{ marginTop: 8 }}>
+                                        Sem-II:
+                                    </p>
+                                    <p style={{ width: '50%', marginLeft: 6 }}>
+                                        Lorem ipsum dolor, sit amet consectetur adipisicing elit.
+                                        Quibusdam temporibus nisi enim ipsa, aliquam eum eaque autem,
+                                        corrupti nulla, ex nesciunt eveniet rerum! Eos accusantium
+                                        sunt maiores sit nulla eum.
+                                    </p>
+                                </div>
+
+                                {/* Theory fix */}
+                                <div
+                                    className="absolute text-black font-bold"
+                                    style={{ bottom: '41.5%', right: '36.5%', fontSize: '12px' }}
+                                >
+                                    <p>100</p>
+                                    <p style={{ marginTop: 100 }}>100</p>
+                                </div>
+
+                                {/* Practical fix */}
+                                <div
+                                    className="absolute text-black font-bold"
+                                    style={{ bottom: '41.5%', right: '27.5%', fontSize: '12px' }}
+                                >
+                                    <p>100</p>
+                                    <p style={{ marginTop: 100 }}>100</p>
+                                </div>
+
+                                {/* Theory student */}
+                                <div
+                                    className="absolute text-black font-bold"
+                                    style={{ bottom: '41.5%', right: '19.5%', fontSize: '12px' }}
+                                >
+                                    <p>75</p>
+                                    <p style={{ marginTop: 100 }}>85</p>
+                                </div>
+
+                                {/* Practical student */}
+                                <div
+                                    className="absolute text-black font-bold"
+                                    style={{ bottom: '41.5%', right: '11.5%', fontSize: '12px' }}
+                                >
+                                    <p>75</p>
+                                    <p style={{ marginTop: 100 }}>85</p>
+                                </div>
+
+                                {/* Total fix theory */}
+                                <p
+                                    className={textBlue}
+                                    style={{ bottom: '34%', right: '36.5%', fontSize: '12px' }}
+                                >
+                                    {data.totalFixTheory}
+                                </p>
+
+                                {/* Total fix practical */}
+                                <p
+                                    className={textBlue}
+                                    style={{ bottom: '34%', right: '27.5%', fontSize: '12px' }}
+                                >
+                                    {data.totalFixPractical}
+                                </p>
+
+                                {/* Total theory */}
+                                <p
+                                    className={textBlue}
+                                    style={{ bottom: '34%', right: '19.5%', fontSize: '12px' }}
+                                >
+                                    {data.totalTheory}
+                                </p>
+
+                                {/* Total practical */}
+                                <p
+                                    className={textBlue}
+                                    style={{ bottom: '34%', right: '11.5%', fontSize: '12px' }}
+                                >
+                                    {data.totalPractical}
+                                </p>
+
+                                {/* Percentage */}
+                                <p
+                                    className={textBlue}
+                                    style={{ bottom: '28%', left: '23.5%', fontSize: '14px' }}
+                                >
+                                    {data.percentage}
+                                </p>
+
+                                {/* Grade */}
+                                <p
+                                    className={textBlue}
+                                    style={{ bottom: '26.2%', left: '23.5%', fontSize: '14px' }}
+                                >
+                                    {data.grade}
+                                </p>
+
+                                {/* Result */}
+                                <p
+                                    className={textBlue}
+                                    style={{ bottom: '24.6%', left: '23.5%', fontSize: '14px' }}
+                                >
+                                    {data.result}
+                                </p>
+
+                                {/* Issue date */}
+                                <p
+                                    className={textBlue}
+                                    style={{ bottom: '22.9%', left: '23.5%', fontSize: '14px' }}
+                                >
+                                    {data.issueDate}
                                 </p>
                             </div>
-
-                            {/* Certificate No */}
-                            <p
-                                className="absolute font-bold text-blue-950 text-justify"
-                                style={{
-                                    bottom: "18%",
-                                    left: "14.5%",
-                                    width: "82%",
-                                    fontSize: "17px",
-                                    textIndent: "50.7px",
-                                }}
-                            >
-                                {state?.student.certificateNumber}
-                            </p>
-
-                            {/* Date of issue */}
-                            <p
-                                className="absolute font-bold text-blue-950 text-justify"
-                                style={{
-                                    bottom: "22%",
-                                    left: "14.5%",
-                                    width: "82%",
-                                    fontSize: "17px",
-                                    textIndent: "50.7px",
-                                }}
-                            >
-                                {new Date(state?.student.createdAt).toLocaleDateString()}
-                            </p>
                         </div>
+                    </div>
 
-                        {/* Download Button */}
-                        <div className="flex justify-center my-4">
-                            <button
-                                type="button"
-                                onClick={handleDownload}
-                                disabled={downloading}
-                                className="bg-green-600 hover:bg-green-700 disabled:opacity-60 text-white rounded py-2 px-6 cursor-pointer"
-                            >
-                                {downloading ? 'Downloading...' : 'Download'}
-                            </button>
-                        </div>
-                    </>
-                )
-            }
+                    {/* Download Button */}
+                    <div className="flex justify-center my-4">
+                        <button
+                            type="button"
+                            onClick={handleDownload}
+                            disabled={downloading}
+                            className="bg-green-600 hover:bg-green-700 disabled:opacity-60 text-white rounded py-2 px-6 cursor-pointer"
+                        >
+                            {downloading ? 'Downloading...' : 'Download'}
+                        </button>
+                    </div>
+                </>
+            )}
         </>
     )
 }
