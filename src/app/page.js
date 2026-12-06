@@ -12,13 +12,13 @@ const getData = async () => {
 	try {
 		await dbConnect()
 		const homeData = await homeModel.findOne({});
-		console.log("homedata", homeData)
 		const bottomCerificates = await galleryModel.find({
 			type: "certificate",
 			status: true
 		})
 		return { homeData, bottomCerificates };
 	} catch (err) {
+		console.log("Error", err)
 		return null
 	}
 }
