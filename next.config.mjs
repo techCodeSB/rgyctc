@@ -7,6 +7,7 @@ const nextConfig = {
       bodySizeLimit: '10mb',
     },
   },
+  allowedDevOrigins: ['13.239.94.254'],
 };
 
 export default nextConfig;
