@@ -1,3 +1,4 @@
+export const dynamic = "force-dynamic";
 import Header from "@/components/MyCenterHeader";
 import Sidebar from "@/components/Sidebar";
 import { headers } from "next/headers";

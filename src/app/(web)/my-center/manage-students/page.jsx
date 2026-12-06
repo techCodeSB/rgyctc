@@ -1,3 +1,4 @@
+export const dynamic = "force-dynamic";
 import CenterStudentTable from "@/components/CenterStudentTable";
 import Header from "@/components/MyCenterHeader";
 import Sidebar from "@/components/Sidebar";
