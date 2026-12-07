@@ -8,6 +8,9 @@ export default function proxy(req) {
 
 
     if (currentPath.startsWith("/admin")) {
+        console.log("PATH:", currentPath);
+    console.log("COOKIE HEADER:", req.headers.get("cookie"));
+    console.log("ADMIN TOKEN:", !!token);
         if (currentPath === "/admin/login") {
             if (!token) {
                 return NextResponse.next();
