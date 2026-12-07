@@ -57,7 +57,7 @@ export async function adminLoginAction(prev, formData) {
     cookieStore.set("admin_token", token, {
         // httpOnly: true,
         // secure: process.env.NODE_ENV === "production",
-        // sameSite: "lax",
+        sameSite: "lax",
         maxAge: 60 * 60 * 24 * 7,
         path: "/",
     });
