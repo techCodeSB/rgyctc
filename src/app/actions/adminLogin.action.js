@@ -55,11 +55,11 @@ export async function adminLoginAction(prev, formData) {
     const cookieStore = await cookies();
 
     cookieStore.set("admin_token", token, {
-        httpOnly: true,
-        secure: process.env.NODE_ENV === "production",
-        sameSite: "lax",
+        // httpOnly: true,
+        // secure: process.env.NODE_ENV === "production",
+        // sameSite: "lax",
         maxAge: 60 * 60 * 24 * 7,
-        path: "/",
+        // path: "/",
     });
 
     redirect("/admin");
