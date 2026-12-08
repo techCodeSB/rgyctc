@@ -19,7 +19,7 @@ export const getCertificateInfo = async (prevState, formData) => {
 
         const student = await studentModel.findOne({
             status: true,
-            registrationId: reg
+            registrationId: reg.toUpperCase()
         })
 
         if (!student) {

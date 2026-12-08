@@ -20,7 +20,7 @@ export const getStudentInfo = async (prevState, formData) => {
 
         const student = await studentModel.findOne({
                 status: true,
-                registrationId: reg
+                registrationId: reg.toUpperCase()
             }).populate("courseId").populate("centerId").lean()
 
         if (!student) {

@@ -77,23 +77,36 @@ export default function MarksheetVerificationForm() {
     // Abhi sab jagah demo (fallback) values hain.
     // ------------------------------------------------------------------
     const s = state?.student
+    const percentage = ((
+        Number(s?.semOneTheoryMarks || 0) +
+        Number(s?.semOnePracticalMraks || 0) +
+        Number(s?.semTwoTheoryMarks || 0) +
+        Number(s?.semTwoPracticalMarks || 0)
+    ) / 400) * 100;
     const data = {
         photo: s?.studentId?.profileImg || '',
-        name: s?.studentId?.name || 'Rahul Das',
-        fatherName: s?.studentId?.fatherName || 'Dinesh Das',
-        courseName: s?.courseId?.name || 'Advance diploma in office & accounting',
-        courseDuration: s?.courseId?.duration || '12th Month',
-        centerName: s?.centerName || 'BRIGHT CAREER ACADEMY',
-        regNo: s?.regId || 'RGYCTC130-167502',
-        ascCode: s?.ascCode || 'RGYCTC-130',
+        name: s?.studentId?.studentName || '',
+        fatherName: s?.studentId?.fatherOrGurdianName || '',
+        courseName: s?.studentId?.courseId?.courseName || '',
+        courseDuration: s?.studentId?.courseId?.duration || '',
+        centerName: s?.studentId?.centerId.centerName || '',
+        regNo: s?.studentId?.registrationId || '',
+        ascCode: s?.studentId?.centerId.centerId || '',
         totalFixTheory: s?.totalFixTheory || '200',
         totalFixPractical: s?.totalFixPractical || '200',
-        totalTheory: s?.totalTheory || '154',
-        totalPractical: s?.totalPractical || '154',
-        percentage: s?.percentage || '88.2%',
-        grade: s?.grade || 'A+',
-        result: s?.result || 'PASS',
-        issueDate: s?.issueDate || '12/02/2026',
+        totalTheory: Number(s?.semOneTheoryMarks || 0) + Number(s?.semTwoTheoryMarks || 0),
+        totalPractical: Number(s?.semOnePracticalMraks || 0) + Number(s?.semTwoPracticalMarks || 0),
+        percentage: `${percentage}%`,
+        grade: s?.grade || '',
+        result: s?.grade.toUpperCase() === "D" ? "FAIL" : 'PASS',
+        issueDate: new Date(s?.createdAt).toLocaleDateString(),
+        firstSemCourse: s?.studentId?.courseId?.semOneSubject || "",
+        lastSemCourse: s?.studentId?.courseId?.semTwoSubject || "",
+        firstSemTheory: s?.semOneTheoryMarks || "",
+        firstSemPractical: s?.semOnePracticalMraks || "",
+        lastSemTheory: s?.semTwoTheoryMarks || "",
+        lastSemPractical: s?.semTwoPracticalMarks || "",
+
     }
 
     // Common text styles
@@ -102,7 +115,7 @@ export default function MarksheetVerificationForm() {
     return (
         <>
             {!state?.student && (
-                <div className="bg-gray-50 border hidden border-gray-200 shadow-lg rounded p-5 text-gray-800 my-20 w-100">
+                <div className="bg-gray-50 border border-gray-200 shadow-lg rounded p-5 text-gray-800 my-20 w-100">
                     <h1 className="underline text-center text-xl font-bold">
                         Marksheet Verification
                     </h1>
@@ -135,7 +148,7 @@ export default function MarksheetVerificationForm() {
             )}
 
             {/* Preview ke liye `true` hai. Production mein `state?.student &&` karo */}
-            {true && (
+            {state?.student && (
                 <>
                     {/* Outer: available width measure karta hai */}
                     <div ref={wrapperRef} className="w-full">
@@ -217,7 +230,7 @@ export default function MarksheetVerificationForm() {
                                 {/* Student Registration */}
                                 <p
                                     className={textBlue}
-                                    style={{ top: '23.8%', right: '5%', fontSize: '12px' }}
+                                    style={{ top: '23.8%', right: '7.5%', fontSize: '12px' }}
                                 >
                                     {data.regNo}
                                 </p>
@@ -236,22 +249,26 @@ export default function MarksheetVerificationForm() {
                                     style={{ bottom: '41.5%', left: '11.5%', fontSize: '12px' }}
                                 >
                                     <p className="font-bold">Sem-I:</p>
-                                    <p style={{ width: '50%', marginLeft: 6 }}>
-                                        Lorem ipsum dolor, sit amet consectetur adipisicing elit.
-                                        Quibusdam temporibus nisi enim ipsa, aliquam eum eaque autem,
-                                        corrupti nulla, ex nesciunt eveniet rerum! Eos accusantium
-                                        sunt maiores sit nulla eum.
-                                    </p>
+                                    {
+                                        data.firstSemCourse && (
+                                            <p style={{ width: '50%', marginLeft: 6 }}
+                                                dangerouslySetInnerHTML={{ __html: data.firstSemCourse }}>
+                                            </p>
+                                        )
+                                    }
 
                                     <p className="font-bold" style={{ marginTop: 8 }}>
                                         Sem-II:
                                     </p>
-                                    <p style={{ width: '50%', marginLeft: 6 }}>
-                                        Lorem ipsum dolor, sit amet consectetur adipisicing elit.
-                                        Quibusdam temporibus nisi enim ipsa, aliquam eum eaque autem,
-                                        corrupti nulla, ex nesciunt eveniet rerum! Eos accusantium
-                                        sunt maiores sit nulla eum.
-                                    </p>
+                                    {
+                                        data.lastSemCourse && (
+                                            <p style={{ width: '50%', marginLeft: 6 }}
+                                                dangerouslySetInnerHTML={{ __html: data.lastSemCourse }}
+                                            >
+                                            </p>
+                                        )
+                                    }
+
                                 </div>
 
                                 {/* Theory fix */}
@@ -277,8 +294,8 @@ export default function MarksheetVerificationForm() {
                                     className="absolute text-black font-bold"
                                     style={{ bottom: '41.5%', right: '19.5%', fontSize: '12px' }}
                                 >
-                                    <p>75</p>
-                                    <p style={{ marginTop: 100 }}>85</p>
+                                    <p>{data.firstSemTheory}</p>
+                                    <p style={{ marginTop: 100 }}>{data.lastSemTheory}</p>
                                 </div>
 
                                 {/* Practical student */}
@@ -286,8 +303,8 @@ export default function MarksheetVerificationForm() {
                                     className="absolute text-black font-bold"
                                     style={{ bottom: '41.5%', right: '11.5%', fontSize: '12px' }}
                                 >
-                                    <p>75</p>
-                                    <p style={{ marginTop: 100 }}>85</p>
+                                    <p>{data.firstSemPractical}</p>
+                                    <p style={{ marginTop: 100 }}>{data.lastSemPractical}</p>
                                 </div>
 
                                 {/* Total fix theory */}

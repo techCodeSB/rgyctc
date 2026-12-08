@@ -22,7 +22,7 @@ export async function centerLoginAction(prev, formData) {
     try {
         await dbConnect();
 
-        const center = await centerModel.findOne({ centerId: centerId, password });
+        const center = await centerModel.findOne({ centerId: centerId.toUpperCase(), password });
         if (!center) {
             return { status: false, msg: "Center Id or Password is incorrect!" }
         }
