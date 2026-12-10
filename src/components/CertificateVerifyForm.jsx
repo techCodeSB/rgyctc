@@ -216,7 +216,7 @@ export default function CertifiateVerificationForm() {
                                         textIndent: '50.7px',
                                     }}
                                 >
-                                    This is certify that {student.studentId.studentName},{' '}
+                                    This is certify that <span className='font-bold'>{student.studentId.studentName}</span>,{' '}
                                     {student.studentId.gender === 'male' ? 'S/O' : 'D/O'}{' '}
                                     {student.studentId.fatherOrGurdianName}, has been
                                     Successfully Completed {student.studentId.courseId.duration}{' '}

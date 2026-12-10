@@ -161,6 +161,8 @@ export async function GET(req) {
             studentModel.countDocuments()
         ]);
 
+        console.log(data)
+
         return res.json({
             data,
             page,

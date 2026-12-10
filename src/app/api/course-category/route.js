@@ -16,6 +16,7 @@ export async function GET() {
         return res.json({ data: about }, { status: 200 })
 
     } catch (err) {
+        console.log(err)
         return res.json({ success: false, error: "Something went wrong" }, { status: 500 });
     }
 }

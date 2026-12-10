@@ -128,6 +128,7 @@ export default function ManageStudent() {
             }
 
             setData(res.data)
+            console.log(res.data)
             setTotalData(res.total);
             setPage(res.page);
             setLimit(res.limit);
