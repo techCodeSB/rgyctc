@@ -20,7 +20,7 @@ const Header = () => {
 
     const handleLogout = async () => {
         await logout();
-        window.location.href = "/admin/login";
+        window.location.href = "/iamadmin/login";
     };
 
 
@@ -44,10 +44,10 @@ const Header = () => {
                 </button>
                 {profileOpen && (
                     <div className="absolute right-0 mt-3.5 w-44 bg-white rounded shadow-lg overflow-hidden z-50">
-                        <a href='/admin/profile' className="flex items-center gap-2 w-full px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-100">
+                        <a href='/iamadmin/profile' className="flex items-center gap-2 w-full px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-100">
                             <FaUser size={14} /> View Profile
                         </a>
-                        <a href='/admin/site-setting' className="flex items-center gap-2 w-full px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-100">
+                        <a href='/iamadmin/site-setting' className="flex items-center gap-2 w-full px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-100">
                             <IoSettingsSharp size={14} /> Site Setting
                         </a>
                         <button

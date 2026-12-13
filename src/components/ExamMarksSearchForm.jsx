@@ -1,7 +1,7 @@
 "use client"
 import React, { useActionState, useEffect, useState } from 'react'
 import { FaSearch } from 'react-icons/fa';
-import Section from './admin/Section';
+import Section from './iamadmin/Section';
 import { examMarskSearchFormAction } from '@/app/actions/examMarksSearchForm.action';
 import { MdErrorOutline } from 'react-icons/md';
 import Select from 'react-select'

@@ -19,22 +19,22 @@ import { IoIosImages } from "react-icons/io";
 import Link from 'next/link';
 
 const menu = [
-    { label: "Dashboard", icon: TbLayoutDashboardFilled, link: '/admin' },
-    { label: "Manage Home", icon: TiHome, link: '/admin/manage-home' },
-    { label: "Manage About", icon: FaInfoCircle, link: '/admin/manage-about' },
-    { label: "Manage Contact", icon: MdContactPhone, link: '/admin/manage-contact' },
-    { label: "Manage Instructor", icon: FaChalkboardTeacher, link: '/admin/manage-instructor' },
-    { label: "Notice Board", icon: FaClipboardList, link: '/admin/notice' },
-    { label: "Banner Management", icon: FaImage, link: '/admin/banner' },
-    { label: "Testimonial", icon: FaCommentAlt, link: '/admin/testimonial' },
-    { label: "Gallery Management", icon: IoIosImages, link: '/admin/gallery' },
-    { label: "Manage Bank Details", icon: CiBank, link: '/admin/manage-bank' },
-    { label: "Center", icon: FaMapMarkerAlt, link: '/admin/center' },
-    { label: "Center Request", icon: IoIosNotifications, link: '/admin/center-request' },
-    { label: "Center Payments", icon: FaRupeeSign, link: '/admin/center-payments' },
-    { label: "Course Management", icon: SiBookstack, link: '/admin/manage-course' },
-    { label: "Student Management", icon: FaGraduationCap, link: '/admin/manage-student' },
-    { label: "Manage Exam Marks", icon: FaGraduationCap, link: '/admin/manage-marks' },
+    { label: "Dashboard", icon: TbLayoutDashboardFilled, link: '/iamadmin' },
+    { label: "Manage Home", icon: TiHome, link: '/iamadmin/manage-home' },
+    { label: "Manage About", icon: FaInfoCircle, link: '/iamadmin/manage-about' },
+    { label: "Manage Contact", icon: MdContactPhone, link: '/iamadmin/manage-contact' },
+    { label: "Manage Instructor", icon: FaChalkboardTeacher, link: '/iamadmin/manage-instructor' },
+    { label: "Notice Board", icon: FaClipboardList, link: '/iamadmin/notice' },
+    { label: "Banner Management", icon: FaImage, link: '/iamadmin/banner' },
+    { label: "Testimonial", icon: FaCommentAlt, link: '/iamadmin/testimonial' },
+    { label: "Gallery Management", icon: IoIosImages, link: '/iamadmin/gallery' },
+    { label: "Manage Bank Details", icon: CiBank, link: '/iamadmin/manage-bank' },
+    { label: "Center", icon: FaMapMarkerAlt, link: '/iamadmin/center' },
+    { label: "Center Request", icon: IoIosNotifications, link: '/iamadmin/center-request' },
+    { label: "Center Payments", icon: FaRupeeSign, link: '/iamadmin/center-payments' },
+    { label: "Course Management", icon: SiBookstack, link: '/iamadmin/manage-course' },
+    { label: "Student Management", icon: FaGraduationCap, link: '/iamadmin/manage-student' },
+    { label: "Manage Exam Marks", icon: FaGraduationCap, link: '/iamadmin/manage-marks' },
 ];
 
 const Sidebar = () => {
@@ -73,7 +73,7 @@ const Sidebar = () => {
                         {menu.map(({ label, icon: Icon, link }) => {
                             const isActive =
                                 link &&
-                                (link === "/admin"
+                                (link === "/iamadmin"
                                     ? pathname === link
                                     : pathname === link || pathname.startsWith(`${link}/`));
                             return (

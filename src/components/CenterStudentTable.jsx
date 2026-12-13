@@ -1,5 +1,5 @@
 "use client";
-import DataTable from "@/components/admin/DataTable";
+import DataTable from "@/components/iamadmin/DataTable";
 import { useToast } from "@/components/toast";
 import { useEffect, useState } from "react";
 import { FiSearch } from "react-icons/fi";

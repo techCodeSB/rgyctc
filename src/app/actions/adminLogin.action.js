@@ -62,5 +62,5 @@ export async function adminLoginAction(prev, formData) {
         path: "/",
     });
 
-    redirect("/admin");
+    redirect("/iamadmin");
 }

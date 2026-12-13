@@ -1,8 +1,8 @@
 "use client"
 import React, { useActionState, useEffect, useState } from 'react'
 import { FaSave } from 'react-icons/fa';
-import Field from './admin/Field';
-import Section from './admin/Section';
+import Field from './iamadmin/Field';
+import Section from './iamadmin/Section';
 import { changeCenterPassword } from '@/app/actions/changeCenterPassword.action';
 import { MdErrorOutline } from 'react-icons/md';
 

@@ -7,8 +7,8 @@ export default function proxy(req) {
     const centerToken = req.cookies.get("center_token")?.value;
 
 
-    if (currentPath.startsWith("/admin")) {
-        if (currentPath === "/admin/login") {
+    if (currentPath.startsWith("/iamadmin")) {
+        if (currentPath === "/iamadmin/login") {
             if (!token) {
                 return NextResponse.next();
             }
@@ -16,7 +16,7 @@ export default function proxy(req) {
             try {
                 jwt.verify(token, process.env.JWT_SECRET);
                 return NextResponse.redirect(
-                    new URL("/admin", req.url)
+                    new URL("/iamadmin", req.url)
                 );
             } catch (error) {
                 return NextResponse.next();
@@ -25,7 +25,7 @@ export default function proxy(req) {
 
         if (!token) {
             return NextResponse.redirect(
-                new URL("/admin/login", req.url)
+                new URL("/iamadmin/login", req.url)
             );
         }
 
@@ -34,7 +34,7 @@ export default function proxy(req) {
             return NextResponse.next();
         } catch (error) {
             return NextResponse.redirect(
-                new URL("/admin/login", req.url)
+                new URL("/iamadmin/login", req.url)
             );
         }
     }
@@ -87,7 +87,7 @@ export default function proxy(req) {
 
 export const config = {
     matcher: [
-        "/admin/:path*",
+        "/iamadmin/:path*",
         "/my-center/:path*"
     ],
 };
