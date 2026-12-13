@@ -51,8 +51,8 @@ export async function POST(req) {
         </div>`;
 
     await transporter.sendMail({
-      from: `"${name}" <${"souravbishai58558@gmail.com"}>`,
-      to: "souravbishai58558@gmail.com",
+      from: `"${name}" <${process.env.EMAIL}>`,
+      to: process.env.EMAIL,
       replyTo: email,
       subject: `New Contact: ${subject}`,
       html,

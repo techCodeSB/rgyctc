@@ -63,8 +63,8 @@ export async function submitFranchiseRequest(prevState, formData) {
 
   try {
     await transporter.sendMail({
-      from: `"Website Enquiry" <${process.env.SMTP_USER}>`,
-      to: "souravbishai58558@gmail.com",
+      from: `"Website Enquiry" <${process.env.EMAIL}>`,
+      to: process.env.EMAIL,
       replyTo: fields.email,
       subject: `New Franchise Enquiry: ${fields.subject}`,
       html: buildEmailHtml(fields),
