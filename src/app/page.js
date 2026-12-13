@@ -6,17 +6,22 @@ import homeModel from '@/models/home';
 import dbConnect from '@/lib/connection';
 import FeatureTeachersGrid from '@/components/FeatureTeachersGrid';
 import galleryModel from '@/models/gallery';
+import bannerModel from '@/models/banner';
 
 
 const getData = async () => {
 	try {
 		await dbConnect()
+
 		const homeData = await homeModel.findOne({});
+
+		const slider = await bannerModel.findOne({page: "Home"})
+
 		const bottomCerificates = await galleryModel.find({
 			type: "certificate",
 			status: true
 		})
-		return { homeData, bottomCerificates };
+		return { homeData, bottomCerificates, slider };
 	} catch (err) {
 		console.log("Error", err)
 		return null
@@ -24,7 +29,7 @@ const getData = async () => {
 }
 
 const Home = async () => {
-	const { homeData, bottomCerificates } = await getData();
+	const { homeData, bottomCerificates, slider } = await getData();
 
 
 
@@ -32,7 +37,7 @@ const Home = async () => {
 		<>
 			<Header />
 
-			<Slider />
+			<Slider slides={slider.bannerImg} />
 
 			{/* <!-- 3. About Us Section --> */}
 			<section id="about-section" className="py-20 bg-white">

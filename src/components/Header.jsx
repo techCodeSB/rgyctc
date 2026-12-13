@@ -64,7 +64,7 @@ const Header = async () => {
 
 
             {/* <!-- 1. Header (Navbar) --> */}
-            <header className="w-full bg-brand-footerBg shadow-md sticky top-0 z-50 relative">
+            <header className="w-full bg-brand-footerBg shadow-md top-0 z-50 relative">
                 <div className="max-w-7xl mx-auto px-6 lg:px-8 py-4 flex items-center justify-between md:justify-center">
                     {/* <!-- Desktop Menu --> */}
                     <nav className="hidden md:flex items-center space-x-6 lg:space-x-8">
