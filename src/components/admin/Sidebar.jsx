@@ -1,5 +1,5 @@
 "use client";
-import React from 'react'
+import React, { useEffect } from 'react'
 import { useState } from "react";
 import { usePathname } from "next/navigation";
 import {
@@ -40,8 +40,20 @@ const menu = [
 const Sidebar = () => {
     const [mobileOpen, setMobileOpen] = useState(false);
     const [collapsed, setCollapsed] = useState(false);
-    const [profileOpen, setProfileOpen] = useState(false);
     const pathname = usePathname();
+
+    useEffect(() => {
+        const handleToggle = (event) => {
+            if (event.detail?.mobile) {
+                setMobileOpen((open) => !open);
+            } else {
+                setCollapsed((value) => !value);
+            }
+        };
+
+        window.addEventListener("admin-sidebar-toggle", handleToggle);
+        return () => window.removeEventListener("admin-sidebar-toggle", handleToggle);
+    }, []);
 
 
 

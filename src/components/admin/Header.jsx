@@ -11,11 +11,11 @@ import { RiArrowDropDownFill } from "react-icons/ri";
 
 const Header = () => {
     const [profileOpen, setProfileOpen] = useState(false);
-    const [mobileOpen, setMobileOpen] = useState(false);  // mobile drawer
 
     const toggleSidebar = () => {
-        if (window.innerWidth >= 1024) setCollapsed((v) => !v);
-        else setMobileOpen((v) => !v);
+        window.dispatchEvent(new CustomEvent("admin-sidebar-toggle", {
+            detail: { mobile: window.innerWidth < 1024 }
+        }));
     };
 
     const handleLogout = async () => {
@@ -27,7 +27,12 @@ const Header = () => {
 
     return (
         <header className="h-16 bg-white border-b border-gray-300! shadow flex items-center justify-between px-4 shrink-0">
-            <button onClick={toggleSidebar} className="text-white p-2 rounded hover:bg-white/10">
+            <button
+                type="button"
+                onClick={toggleSidebar}
+                className="text-slate-700 p-2 rounded hover:bg-slate-100"
+                aria-label="Toggle sidebar"
+            >
                 <FaBars size={20} />
             </button>
 

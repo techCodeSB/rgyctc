@@ -3,6 +3,7 @@ import siteSettingModel from '@/models/siteSetting';
 import courseCategoryModel from '@/models/courseCategory';
 import React from 'react'
 import Link from 'next/link';
+import PublicMobileNav from '@/components/PublicMobileNav';
 
 
 const getData = async () => {
@@ -63,7 +64,7 @@ const Header = async () => {
 
 
             {/* <!-- 1. Header (Navbar) --> */}
-            <header className="w-full bg-brand-footerBg shadow-md sticky top-0 z-50">
+            <header className="w-full bg-brand-footerBg shadow-md sticky top-0 z-50 relative">
                 <div className="max-w-7xl mx-auto px-6 lg:px-8 py-4 flex items-center justify-between md:justify-center">
                     {/* <!-- Desktop Menu --> */}
                     <nav className="hidden md:flex items-center space-x-6 lg:space-x-8">
@@ -127,74 +128,7 @@ const Header = async () => {
                     </nav>
 
                     {/* <!-- Mobile Menu Toggle Button --> */}
-                    <button id="mobile-menu-btn" className="md:hidden text-white ml-auto hover:text-brand-orange focus:outline-none transition-colors" aria-label="Toggle mobile menu">
-                        <i className="fas fa-bars text-2xl"></i>
-                    </button>
-                </div>
-
-
-
-                {/* <!-- Mobile Menu Panel --> */}
-                <div id="mobile-menu" className="hidden md:hidden bg-slate-900 border-t border-slate-800 absolute top-full left-0 w-full shadow-xl animate-fadeIn">
-                    <nav className="px-6 py-4 flex flex-col space-y-4 max-h-[80vh] overflow-y-auto">
-                        <Link href="index.html" className="nav-link text-brand-lightBg font-medium hover:text-brand-orange py-1 border-b border-slate-800 transition-colors">Home</Link>
-                        <Link href="about.html" className="nav-link text-brand-lightBg font-medium hover:text-brand-orange py-1 border-b border-slate-800 transition-colors">About Us</Link>
-
-                        {/* <!-- Courses Mobile Accordion --> */}
-                        <div className="border-b border-slate-800 py-1">
-                            <button className="mobile-dropdown-btn w-full text-left text-brand-lightBg font-medium hover:text-brand-orange flex items-center justify-between transition-colors focus:outline-none">
-                                <span>Courses</span>
-                                <i className="fas fa-chevron-down text-xs transition-transform duration-200"></i>
-                            </button>
-                            <div className="mobile-dropdown-content pl-4 pt-2 pb-1 flex flex-col space-y-2">
-                                {
-                                    courseCategories?.map((c, _) => {
-                                        return (
-                                            <Link key={c._id} href="university-courses.html" className="text-sm text-slate-400 hover:text-brand-orange transition-colors">{c.categoryName}</Link>
-                                        )
-                                    })
-                                }
-                            </div>
-                        </div>
-
-                        {/* <!-- Centers Mobile Accordion --> */}
-                        <div className="border-b border-slate-800 py-1">
-                            <button className="mobile-dropdown-btn w-full text-left text-brand-lightBg font-medium hover:text-brand-orange flex items-center justify-between transition-colors focus:outline-none">
-                                <span>Centers</span>
-                                <i className="fas fa-chevron-down text-xs transition-transform duration-200"></i>
-                            </button>
-                            <div className="mobile-dropdown-content pl-4 pt-2 pb-1 flex flex-col space-y-2">
-                                <Link href="new-center.html" className="text-sm text-slate-400 hover:text-brand-orange transition-colors">New Center</Link>
-                                <Link href="franchise-enquiry.html" className="text-sm text-slate-400 hover:text-brand-orange transition-colors">Franchise Enquiry</Link>
-                                <Link href="student-enquiry.html" className="text-sm text-slate-400 hover:text-brand-orange transition-colors">Student Enquiry</Link>
-                            </div>
-                        </div>
-
-                        {/* <!-- Student Zone Mobile Accordion --> */}
-                        <div className="border-b border-slate-800 py-1">
-                            <button className="mobile-dropdown-btn w-full text-left text-brand-lightBg font-medium hover:text-brand-orange flex items-center justify-between transition-colors focus:outline-none">
-                                <span>Student Zone</span>
-                                <i className="fas fa-chevron-down text-xs transition-transform duration-200"></i>
-                            </button>
-                            <div className="mobile-dropdown-content pl-4 pt-2 pb-1 flex flex-col space-y-2">
-                                <Link href="student-verification.html" className="text-sm text-slate-400 hover:text-brand-orange transition-colors">Student Verification</Link>
-                                <Link href="certificate-verification.html" className="text-sm text-slate-400 hover:text-brand-orange transition-colors">Certificate Verification</Link>
-                                <Link href="marksheet-verification.html" className="text-sm text-slate-400 hover:text-brand-orange transition-colors">Marksheet Verification</Link>
-                                <Link href="library.html" className="text-sm text-slate-400 hover:text-brand-orange transition-colors">Library</Link>
-                                <Link href="online-examinations.html" className="text-sm text-slate-400 hover:text-brand-orange transition-colors">Online Examinations</Link>
-                            </div>
-                        </div>
-
-                        <Link href="licence.html" className="nav-link text-brand-lightBg font-medium hover:text-brand-orange py-1 border-b border-slate-800 transition-colors">Licence</Link>
-                        <Link href="placement.html" className="nav-link text-brand-lightBg font-medium hover:text-brand-orange py-1 border-b border-slate-800 transition-colors">Placement</Link>
-                        <Link href="gallery.html" className="nav-link text-brand-lightBg font-medium hover:text-brand-orange py-1 border-b border-slate-800 transition-colors">Gallery</Link>
-                        <Link href="contact.html" className="nav-link text-brand-lightBg font-medium hover:text-brand-orange py-1 border-b border-slate-800 transition-colors">Contact</Link>
-                        <Link href="bank-account.html" className="nav-link text-brand-lightBg font-medium hover:text-brand-orange py-1 border-b border-slate-800 transition-colors">Bank Account</Link>
-
-                        <Link href="all-courses.html" className="bg-brand-orange hover:bg-brand-orangeHover text-white text-center font-semibold font-heading uppercase text-xs tracking-wider py-3 rounded-full transition-all mt-4">
-                            Start Learning
-                        </Link>
-                    </nav>
+                    <PublicMobileNav courseCategories={courseCategories ?? []} />
                 </div>
             </header>
         </>

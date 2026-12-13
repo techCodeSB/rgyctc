@@ -240,13 +240,12 @@ const Footer = () => {
                 <div className="md:col-span-4 space-y-4">
                     <h3 className="text-white font-bold font-heading text-lg">Quick Links</h3>
                     <ul className="grid grid-cols-1 gap-2 text-sm">
-                        <li><a href="computer-courses.html" className="hover:text-white transition-colors">Computer Courses</a></li>
-                        <li><a href="short-term-courses.html" className="hover:text-white transition-colors">Short Term Courses</a></li>
-                        <li><a href="vocational-courses.html" className="hover:text-white transition-colors">Vocational Courses</a></li>
-                        <li><a href="student-verification.html" className="hover:text-white transition-colors">Student Verification</a></li>
-                        <li><a href="online-examinations.html" className="hover:text-white transition-colors">Online Examinations</a></li>
-                        <li><a href="licence.html" className="hover:text-white transition-colors">Affiliation & Licences</a></li>
-
+                        <li><a href="/course/6ab1594e5c84385d0573905e" className="hover:text-white transition-colors">Computer Courses</a></li>
+                        <li><a href="/course/6ab1594e5c84385d0573905f" className="hover:text-white transition-colors">Short Term Courses</a></li>
+                        <li><a href="/course/6ab1594e5c84385d05739061" className="hover:text-white transition-colors">Vocational Courses</a></li>
+                        <li><a href="/student-verification" className="hover:text-white transition-colors">Student Verification</a></li>
+                        <li><a href="/marksheet-verification" className="hover:text-white transition-colors">Marksheet Verification</a></li>
+                        <li><a href="/certificate-verification" className="hover:text-white transition-colors">Certificate Verification</a></li>
                     </ul>
                 </div>
 
