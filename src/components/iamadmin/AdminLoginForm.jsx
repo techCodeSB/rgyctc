@@ -1,5 +1,5 @@
 "use client"
-import { adminLoginAction } from '@/app/actions/iamadminLogin.action'
+import { adminLoginAction } from '@/app/actions/adminLogin.action'
 import React, { useActionState, useEffect, useState } from 'react';
 import { MdErrorOutline } from "react-icons/md";
 

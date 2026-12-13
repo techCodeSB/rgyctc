@@ -1,4 +1,4 @@
-import AdminLoginForm from '@/components/iamadmin/iamadminLoginForm'
+import AdminLoginForm from '@/components/iamadmin/adminLoginForm'
 import React from 'react'
 
 const Login = () => {
