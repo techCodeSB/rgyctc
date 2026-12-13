@@ -37,7 +37,7 @@ const Home = async () => {
 		<>
 			<Header />
 
-			<Slider slides={slider.bannerImg} />
+			<Slider slides={slider?.bannerImg || []} />
 
 			{/* <!-- 3. About Us Section --> */}
 			<section id="about-section" className="py-20 bg-white">

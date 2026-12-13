@@ -7,7 +7,7 @@ const nextConfig = {
       bodySizeLimit: '10mb',
     },
   },
-  allowedDevOrigins: ['13.239.94.254'],
+  allowedDevOrigins: ['13.239.94.254', 'rgyctc.org.in'],
 };
 
 export default nextConfig;
