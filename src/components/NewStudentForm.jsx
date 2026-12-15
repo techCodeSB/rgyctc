@@ -155,7 +155,12 @@ const EditCenterProfileForm = () => {
 						name={"adharNumber"}
 					/>
 					<Field
-						label="Profile Image *"
+						label="Profile Image * (Max 200 KB)"
+						onChange={({ target }) => {
+							const tooLarge = target.files?.[0]?.size > 200 * 1024;
+							target.setCustomValidity(tooLarge ? "Image must be 200 KB or smaller." : "");
+							if (tooLarge) target.reportValidity();
+						}}
 						type='file'
 						className="w-full"
 						name={"profileImg"}

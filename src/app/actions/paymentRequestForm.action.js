@@ -9,7 +9,7 @@ import paymentModel from "@/models/payments";
 
 const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/webp"];
 const ALLOWED_TRANSFER_TYPES = ["NEFT", "Cash Deposit", "Cheque", "UPI"];
-const MAX_SIZE = 2 * 1024 * 1024; // 2MB
+const MAX_SIZE = 500 * 1024;
 
 export async function addPaymentRequestAction(prev, formData) {
     let filePath = null;
@@ -66,7 +66,7 @@ export async function addPaymentRequestAction(prev, formData) {
             return { status: false, msg: "Only JPG, PNG or WEBP image allowed" };
         }
         if (receiptImg.size > MAX_SIZE) {
-            return { status: false, msg: "Image must be less than 2MB" };
+            return { status: false, msg: "Receipt image must be 500 KB or smaller." };
         }
 
         await dbConnect();

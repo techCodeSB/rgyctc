@@ -70,7 +70,12 @@ const EditCenterProfileForm = () => {
 
 				<div className="w-full flex items-center flex-col md:flex-row gap-4">
 					<Field
-						label="Receipt Image *"
+						label="Receipt Image * (Max 500 KB)"
+						onChange={({ target }) => {
+							const tooLarge = target.files?.[0]?.size > 500 * 1024;
+							target.setCustomValidity(tooLarge ? "Receipt image must be 500 KB or smaller." : "");
+							if (tooLarge) target.reportValidity();
+						}}
 						className="w-full"
 						name={'receiptImg'}
 						type="file"

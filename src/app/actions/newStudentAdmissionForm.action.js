@@ -9,7 +9,7 @@ import studentModel from "@/models/student";
 import profileModel from "@/models/profile";
 
 const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/webp"];
-const MAX_SIZE = 2 * 1024 * 1024; // 2MB
+const MAX_SIZE = 200 * 1024;
 
 export async function addStudentAction(prev, formData) {
     let filePath = null;
@@ -67,7 +67,7 @@ export async function addStudentAction(prev, formData) {
             return { status: false, msg: "Only JPG, PNG or WEBP image allowed" };
         }
         if (profileImg.size > MAX_SIZE) {
-            return { status: false, msg: "Image must be less than 2MB" };
+            return { status: false, msg: "Image must be 200 KB or smaller." };
         }
 
         await dbConnect();

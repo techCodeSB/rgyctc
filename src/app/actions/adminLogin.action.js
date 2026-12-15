@@ -1,5 +1,6 @@
 "use server"
 
+import { reserveLoginAttempt } from "@/lib/loginRateLimit";
 import dbConnect from '@/lib/connection';
 import profileAdmin from '@/models/profile';
 import bcrypt from 'bcryptjs';
@@ -14,26 +15,27 @@ export async function adminLoginAction(prev, formData) {
     let token;
 
 
-    if (!email || email === "") {
+    if (typeof email !== "string" || !email.trim()) {
         return { status: false, msg: "Email is required" }
     }
-    if (!password || password === "") {
+    if (typeof password !== "string" || !password) {
         return { status: false, msg: "Password is required" }
     }
 
 
     try {
+        const attempt = await reserveLoginAttempt("admin");
+        if (!attempt) return { status: false, msg: "Too many attempts. Please try again later." };
+
         await dbConnect();
-
         const checkEmail = await profileAdmin.findOne({ email });
-        if (!checkEmail) {
+        if (!checkEmail || !bcrypt.compareSync(password, checkEmail.password)) {
+            if (attempt.lastAttempt) {
+                return { status: false, msg: "5 failed attempts. Try again in 15 minutes." };
+            }
             return { status: false, msg: "Email or Password not match!" }
         }
-
-        const checkPass = bcrypt.compareSync(password, checkEmail.password);
-        if (!checkPass) {
-            return { status: false, msg: "Email or Password not match!" }
-        }
+        await attempt.reset();
 
         // Create token;
         token = jwt.sign(

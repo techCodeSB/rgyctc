@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
     FaBars, FaUser, FaSignOutAlt,
 } from "react-icons/fa";
@@ -9,8 +9,19 @@ import { RiArrowDropDownFill } from "react-icons/ri";
 
 
 
-const Header = () => {
+const Header = ({ profileImg }) => {
     const [profileOpen, setProfileOpen] = useState(false);
+    const [photo, setPhoto] = useState("");
+
+    useEffect(() => {
+        if (profileImg !== undefined) return;
+        const controller = new AbortController();
+        fetch("/api/profile", { signal: controller.signal })
+            .then(response => response.ok ? response.json() : null)
+            .then(result => setPhoto(result?.data?.profileImg || ""))
+            .catch(() => {});
+        return () => controller.abort();
+    }, [profileImg]);
 
     const toggleSidebar = () => {
         window.dispatchEvent(new CustomEvent("admin-sidebar-toggle", {
@@ -40,7 +51,7 @@ const Header = () => {
                 <button onClick={() => setProfileOpen((v) => !v)}
                     className='flex items-center justify-start gap-2 cursor-pointer'
                 >
-                    <img src="https://i.pravatar.cc/64?img=12" className="w-9 h-9 rounded-full ring-2 ring-white" alt="avatar" />
+                    <img src={profileImg || photo || "https://i.pravatar.cc/64?img=12"} className="w-9 h-9 rounded-full object-cover ring-2 ring-white" alt="avatar" />
                     <div>
                         <p className='text-black font-medium text-sm'>Gorachand Maity</p>
                         <p className='text-[10px] text-gray-400 text-start'>Administrator</p>
