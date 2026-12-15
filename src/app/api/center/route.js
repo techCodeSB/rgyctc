@@ -13,9 +13,6 @@ export async function POST(req) {
             city, pinCode, state, status, password
         } = await req.json();
 
-        console.log(centerName, directorName, email, phone, address,
-            city, pinCode, state, status, password)
-
         if ([centerName, directorName, email, phone, address,
             city, pinCode, state, password].some((field) => !field || field === "")) {
             return res.json({ err: "required fields are empty!" }, { status: 400 })

@@ -133,7 +133,6 @@ export default function Center() {
             setLimit(res.limit);
 
         } catch (err) {
-            console.log(err)
             return toast("Something went wrong", "error")
         } finally {
             setLoading(false)

@@ -38,7 +38,6 @@ export default function AboutPage() {
                 setForm(res.data)
 
             } catch (err) {
-                console.log(err)
                 return toast("Something went wrong", "error")
             } finally {
                 setLoading(false)

@@ -22,7 +22,6 @@ export default function InstructorAdd() {
     const handleSubmit = async () => {
         try {
             setLoading(true);
-            console.log(form)
             const URL = "/api/notice";
             const req = await fetch(URL, {
                 method: 'POST',

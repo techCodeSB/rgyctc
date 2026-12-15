@@ -24,7 +24,6 @@ export default function CenterAdd() {
     const handleSubmit = async () => {
         try {
             setLoading(true);
-            console.log(form)
             const URL = "/api/center";
             const req = await fetch(URL, {
                 method: 'POST',

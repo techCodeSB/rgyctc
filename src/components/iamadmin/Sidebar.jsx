@@ -72,7 +72,7 @@ const Sidebar = () => {
                 ${collapsed ? "lg:w-20" : "w-55"}`}
             >
                 <div className="flex items-center gap-3 px-4 py-2.5 border-white/20 shrink-0 shadow">
-                    <img src="https://i.pravatar.cc/64?img=12" className="w-11 h-11 rounded-full ring-2 ring-white shrink-0" alt="avatar" />
+                    <img src="/logo.webp" className="w-11 h-11 rounded-full ring-2 ring-white shrink-0" alt="avatar" />
                     {!collapsed && (
                         <div className="overflow-hidden">
                             <h1 className='text-3xl text-center font-bold'>RGYCTC</h1>

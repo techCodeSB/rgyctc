@@ -22,7 +22,6 @@ export default function GalleryAdd() {
     const handleSubmit = async () => {
         try {
             setLoading(true);
-            console.log(form)
             const URL = "/api/gallery";
             const req = await fetch(URL, {
                 method: 'POST',

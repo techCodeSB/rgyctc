@@ -189,10 +189,10 @@ export default function CertifiateVerificationForm() {
                                         crossOrigin="anonymous"
                                         className="absolute object-cover"
                                         style={{
-                                            top: '9%',
+                                            top: '11%',
                                             right: '16%',
-                                            width: '11%',
-                                            height: '16%',
+                                            width: '10%',
+                                            height: '15%',
                                         }}
                                     />
                                 )}

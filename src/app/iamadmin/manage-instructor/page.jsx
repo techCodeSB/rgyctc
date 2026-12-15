@@ -101,8 +101,6 @@ export default function Instructor() {
                 setPage(res.page);
                 setLimit(res.limit);
 
-                console.log(res.limit)
-
             } catch (err) {
                 return toast("Something went wrong", "error")
             } finally {

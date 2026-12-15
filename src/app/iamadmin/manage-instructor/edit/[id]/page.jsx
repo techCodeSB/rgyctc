@@ -48,7 +48,6 @@ export default function InstructorEdit() {
     const handleSubmit = async () => {
         try {
             setLoading(true);
-            console.log(form)
             const URL = `/api/instructors/${id}`;
             const req = await fetch(URL, {
                 method: 'PATCH',

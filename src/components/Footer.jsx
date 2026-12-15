@@ -19,7 +19,6 @@ const Footer = () => {
                     return toast(res.err || "error", "error");
                 }
 
-                console.log(res.data)
                 setFooterData(res.data)
 
             } catch (err) {
