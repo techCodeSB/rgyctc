@@ -11,7 +11,13 @@ const getData = async () => {
         await dbConnect()
 
         const data = await siteSettingModel.findOne({});
-        const courseCategories = await courseCategoryModel.find({ status: true });
+        const categories = await courseCategoryModel.find({ status: true })
+            .select('_id categoryName')
+            .lean();
+        const courseCategories = categories.map(({ _id, categoryName }) => ({
+            _id: _id.toString(),
+            categoryName,
+        }));
 
         return { data, courseCategories };
     } catch (err) {

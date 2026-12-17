@@ -216,9 +216,9 @@ export default function CertifiateVerificationForm() {
                                         textIndent: '50.7px',
                                     }}
                                 >
-                                    This is certify that <span className='font-bold'>{student.studentId.studentName}</span>,{' '}
+                                    This is to certify that <span className='font-bold'>{student.studentId.studentName}</span>,{' '}
                                     {student.studentId.gender === 'male' ? 'S/O' : 'D/O'}{' '}
-                                    {student.studentId.fatherOrGurdianName}, has been
+                                    {student.studentId.fatherOrGurdianName}, has
                                     Successfully Completed {student.studentId.courseId.duration}{' '}
                                     Course{' '}
                                     <span className="uppercase font-bold">
@@ -229,9 +229,9 @@ export default function CertifiateVerificationForm() {
                                         student.studentId.addmissionDate,
                                         student.studentId.courseId.duration
                                     )}{' '}
-                                    conduct by RAJEEV GANDHI YOUTH COMPUTER TRAINING CENTER and
-                                    obtained the grade "{student.grade}" in recognigation of
-                                    his/her success this Certificate.
+                                    conducted by RAJEEV GANDHI YOUTH COMPUTER TRAINING CENTRE and
+                                    obtained the grade <span className='font-bold'>"{student.grade}"</span> in recognition of
+                                    his/her success, this certificate is awarded
 
                                     <p
                                         style={{
@@ -252,8 +252,8 @@ export default function CertifiateVerificationForm() {
                                 <p
                                     className="absolute font-bold text-blue-950 text-justify"
                                     style={{
-                                        bottom: '18%',
-                                        left: '14.5%',
+                                        bottom: '18.1%',
+                                        left: '15%',
                                         width: '82%',
                                         fontSize: '17px',
                                         textIndent: '50.7px',
@@ -273,7 +273,7 @@ export default function CertifiateVerificationForm() {
                                         textIndent: '50.7px',
                                     }}
                                 >
-                                    {new Date(student.createdAt).toLocaleDateString()}
+                                    {new Date(student.createdAt).toLocaleDateString("en-GB")}
                                 </p>
                             </div>
                         </div>

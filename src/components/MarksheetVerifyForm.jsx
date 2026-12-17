@@ -1,6 +1,8 @@
 'use client'
 
-import { useActionState, useEffect, useRef, useState } from 'react'
+import { useActionState, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { subjectText } from '@/utils/subjectText'
+import { hasContent } from '@/utils/hasContent'
 import { toJpeg } from 'html-to-image'
 import { getCertificateInfo } from '@/app/actions/getCertificateInfo.action'
 
@@ -12,6 +14,38 @@ const initialState = {
     success: false,
     error: null,
     student: null,
+}
+
+function SemesterSubjects({ label, html }) {
+    const cellRef = useRef(null)
+    const textRef = useRef(null)
+
+    useLayoutEffect(() => {
+        const cell = cellRef.current
+        textRef.current.textContent = subjectText(html)
+        function fit() {
+            let size = 12
+            cell.style.fontSize = '12px'
+            while ((cell.scrollHeight > cell.clientHeight || cell.scrollWidth > cell.clientWidth) && size > 1) {
+                size -= 0.5
+                cell.style.fontSize = size + 'px'
+            }
+        }
+        fit()
+        document.fonts.addEventListener('loadingdone', fit)
+        return () => document.fonts.removeEventListener('loadingdone', fit)
+    }, [html, label])
+
+    return (
+        <div ref={cellRef} className="h-full min-h-0 min-w-0 pr-1.5 overflow-hidden leading-tight">
+            <div className="font-bold">{label}</div>
+            <div
+                ref={textRef}
+                className="ml-1.5"
+                style={{ whiteSpace: 'pre-line', overflowWrap: 'anywhere' }}
+            />
+        </div>
+    )
 }
 
 export default function MarksheetVerificationForm() {
@@ -77,35 +111,38 @@ export default function MarksheetVerificationForm() {
     // Abhi sab jagah demo (fallback) values hain.
     // ------------------------------------------------------------------
     const s = state?.student
-    const percentage = ((
-        Number(s?.semOneTheoryMarks || 0) +
-        Number(s?.semOnePracticalMraks || 0) +
-        Number(s?.semTwoTheoryMarks || 0) +
-        Number(s?.semTwoPracticalMarks || 0)
-    ) / 400) * 100;
+    const grade = typeof s?.grade === 'string' ? s.grade.trim().toUpperCase() : ''
+    const twoSemesters = s?.semesterCount != null
+        ? s.semesterCount === 2
+        : hasContent(s?.studentId?.courseId?.semTwoSubject)
+    const maximum = twoSemesters ? 200 : 100
+    const firstPractical = s?.semOnePracticalMarks ?? s?.semOnePracticalMraks
+    const totalTheory = Number(s?.semOneTheoryMarks ?? 0) + (twoSemesters ? Number(s?.semTwoTheoryMarks ?? 0) : 0)
+    const totalPractical = Number(firstPractical ?? 0) + (twoSemesters ? Number(s?.semTwoPracticalMarks ?? 0) : 0)
+    const percentage = ((totalTheory + totalPractical) * 100 / (2 * maximum)).toFixed(0)
     const data = {
         photo: s?.studentId?.profileImg || '',
         name: s?.studentId?.studentName || '',
         fatherName: s?.studentId?.fatherOrGurdianName || '',
         courseName: s?.studentId?.courseId?.courseName || '',
         courseDuration: s?.studentId?.courseId?.duration || '',
-        centerName: s?.studentId?.centerId.centerName || '',
+        centerName: s?.studentId?.centerId?.centerName || '',
         regNo: s?.studentId?.registrationId || '',
-        ascCode: s?.studentId?.centerId.centerId || '',
-        totalFixTheory: s?.totalFixTheory || '200',
-        totalFixPractical: s?.totalFixPractical || '200',
-        totalTheory: Number(s?.semOneTheoryMarks || 0) + Number(s?.semTwoTheoryMarks || 0),
-        totalPractical: Number(s?.semOnePracticalMraks || 0) + Number(s?.semTwoPracticalMarks || 0),
+        ascCode: s?.studentId?.centerId?.centerId || '',
+        totalFixTheory: maximum,
+        totalFixPractical: maximum,
+        totalTheory,
+        totalPractical,
         percentage: `${percentage}%`,
-        grade: s?.grade || '',
-        result: s?.grade.toUpperCase() === "D" ? "FAIL" : 'PASS',
+        grade: grade || 'N/A',
+        result: !grade ? 'N/A' : grade === 'D' ? 'FAIL' : 'PASS',
         issueDate: new Date(s?.createdAt).toLocaleDateString(),
         firstSemCourse: s?.studentId?.courseId?.semOneSubject || "",
         lastSemCourse: s?.studentId?.courseId?.semTwoSubject || "",
-        firstSemTheory: s?.semOneTheoryMarks || "",
-        firstSemPractical: s?.semOnePracticalMraks || "",
-        lastSemTheory: s?.semTwoTheoryMarks || "",
-        lastSemPractical: s?.semTwoPracticalMarks || "",
+        firstSemTheory: s?.semOneTheoryMarks ?? "",
+        firstSemPractical: firstPractical ?? "",
+        lastSemTheory: s?.semTwoTheoryMarks ?? "",
+        lastSemPractical: s?.semTwoPracticalMarks ?? "",
 
     }
 
@@ -180,8 +217,8 @@ export default function MarksheetVerificationForm() {
                                     alt=""
                                     className="absolute object-cover"
                                     style={{
-                                        top: '9.7%',
-                                        right: '17.2%',
+                                        top: '10.7%',
+                                        right: '16.2%',
                                         width: '14%',
                                         height: '10%',
                                     }}
@@ -243,74 +280,33 @@ export default function MarksheetVerificationForm() {
                                     {data.ascCode}
                                 </p>
 
-                                {/* Subjects */}
+                                {/* Column boundaries measured on the 794 x 1123 marksheet. */}
                                 <div
-                                    className="absolute text-black"
-                                    style={{ bottom: '41.5%', left: '11.5%', fontSize: '12px' }}
+                                    className="absolute grid text-black text-[12px]"
+                                    style={{
+                                        top: 472, bottom: 401, left: 91,
+                                        gridTemplateColumns: '370px 71px 68px 65px 62px',
+                                        gridTemplateRows: twoSemesters ? '1fr 1fr' : '1fr',
+                                        rowGap: 6,
+                                    }}
                                 >
-                                    <p className="font-bold">Sem-I:</p>
-                                    {
-                                        data.firstSemCourse && (
-                                            <p style={{ width: '50%', marginLeft: 6 }}
-                                                dangerouslySetInnerHTML={{ __html: data.firstSemCourse }}>
-                                            </p>
-                                        )
-                                    }
-
-                                    <p className="font-bold" style={{ marginTop: 8 }}>
-                                        Sem-II:
-                                    </p>
-                                    {
-                                        data.lastSemCourse && (
-                                            <p style={{ width: '50%', marginLeft: 6 }}
-                                                dangerouslySetInnerHTML={{ __html: data.lastSemCourse }}
-                                            >
-                                            </p>
-                                        )
-                                    }
-
-                                </div>
-
-                                {/* Theory fix */}
-                                <div
-                                    className="absolute text-black font-bold"
-                                    style={{ bottom: '41.5%', right: '36.5%', fontSize: '12px' }}
-                                >
-                                    <p>100</p>
-                                    <p style={{ marginTop: 100 }}>100</p>
-                                </div>
-
-                                {/* Practical fix */}
-                                <div
-                                    className="absolute text-black font-bold"
-                                    style={{ bottom: '41.5%', right: '27.5%', fontSize: '12px' }}
-                                >
-                                    <p>100</p>
-                                    <p style={{ marginTop: 100 }}>100</p>
-                                </div>
-
-                                {/* Theory student */}
-                                <div
-                                    className="absolute text-black font-bold"
-                                    style={{ bottom: '41.5%', right: '19.5%', fontSize: '12px' }}
-                                >
-                                    <p>{data.firstSemTheory}</p>
-                                    <p style={{ marginTop: 100 }}>{data.lastSemTheory}</p>
-                                </div>
-
-                                {/* Practical student */}
-                                <div
-                                    className="absolute text-black font-bold"
-                                    style={{ bottom: '41.5%', right: '11.5%', fontSize: '12px' }}
-                                >
-                                    <p>{data.firstSemPractical}</p>
-                                    <p style={{ marginTop: 100 }}>{data.lastSemPractical}</p>
+                                    {[
+                                        ['Sem-I:', data.firstSemCourse, data.firstSemTheory, data.firstSemPractical],
+                                        ['Sem-II:', data.lastSemCourse, data.lastSemTheory, data.lastSemPractical],
+                                    ].slice(0, twoSemesters ? 2 : 1).map(([label, html, theory, practical]) => (
+                                        <div key={label} className="contents">
+                                            <SemesterSubjects label={label} html={html} />
+                                            {[100, 100, theory, practical].map((mark, index) => (
+                                                <p key={index} className="self-center text-center font-bold">{mark}</p>
+                                            ))}
+                                        </div>
+                                    ))}
                                 </div>
 
                                 {/* Total fix theory */}
                                 <p
                                     className={textBlue}
-                                    style={{ bottom: '34%', right: '36.5%', fontSize: '12px' }}
+                                    style={{ bottom: '33%', right: '36.5%', fontSize: '12px' }}
                                 >
                                     {data.totalFixTheory}
                                 </p>
@@ -318,7 +314,7 @@ export default function MarksheetVerificationForm() {
                                 {/* Total fix practical */}
                                 <p
                                     className={textBlue}
-                                    style={{ bottom: '34%', right: '27.5%', fontSize: '12px' }}
+                                    style={{ bottom: '33%', right: '27.5%', fontSize: '12px' }}
                                 >
                                     {data.totalFixPractical}
                                 </p>
@@ -326,7 +322,7 @@ export default function MarksheetVerificationForm() {
                                 {/* Total theory */}
                                 <p
                                     className={textBlue}
-                                    style={{ bottom: '34%', right: '19.5%', fontSize: '12px' }}
+                                    style={{ bottom: '33%', right: '19.5%', fontSize: '12px' }}
                                 >
                                     {data.totalTheory}
                                 </p>
@@ -334,7 +330,7 @@ export default function MarksheetVerificationForm() {
                                 {/* Total practical */}
                                 <p
                                     className={textBlue}
-                                    style={{ bottom: '34%', right: '11.5%', fontSize: '12px' }}
+                                    style={{ bottom: '33%', right: '11.5%', fontSize: '12px' }}
                                 >
                                     {data.totalPractical}
                                 </p>
@@ -368,7 +364,7 @@ export default function MarksheetVerificationForm() {
                                     className={textBlue}
                                     style={{ bottom: '22.9%', left: '23.5%', fontSize: '14px' }}
                                 >
-                                    {data.issueDate}
+                                    {new Date(data.issueDate).toLocaleDateString("en-GB")}
                                 </p>
                             </div>
                         </div>

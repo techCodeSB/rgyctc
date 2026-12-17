@@ -1,4 +1,4 @@
-function Field({ label, value, defaultValue, onChange, textarea, type = "text", className = "", key, name }) {
+function Field({ label, value, defaultValue, onChange, textarea, type = "text", className = "", key, name, min, max, step, required }) {
     return (
         <div className={className}>
             <label className="block text-sm font-medium text-slate-700 mb-1">{label}</label>
@@ -17,6 +17,10 @@ function Field({ label, value, defaultValue, onChange, textarea, type = "text", 
                     key={key}
                     name={name}
                     type={type}
+                    min={min}
+                    max={max}
+                    step={step}
+                    required={required}
                     value={value}
                     defaultValue={defaultValue}
                     onChange={onChange}

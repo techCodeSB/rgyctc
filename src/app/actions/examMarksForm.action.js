@@ -1,144 +1,73 @@
 "use server";
 
 import dbConnect from "@/lib/connection";
+import "@/models/course";
 import centerModel from "@/models/center";
 import certificateInfo from "@/models/certificateInfo";
 import studentModel from "@/models/student";
 import { headers } from "next/headers";
+import { hasContent } from '@/utils/hasContent';
+import { evaluateMarks } from '@/utils/examMarks';
+
+const failure = msg => ({ status: false, msg });
+const duplicate = 'Marks have already been entered for this student.';
+
+async function issueCertificate(centerId, code, studentId, marks) {
+    // Wait for the unique indexes before accepting concurrent submissions.
+    await certificateInfo.init();
+    for (let attempt = 0; attempt < 5; attempt++) {
+        const latest = await certificateInfo.findOne({ centerId })
+            .select('certificateNumber')
+            .collation({ locale: 'en', numericOrdering: true })
+            .sort({ certificateNumber: -1 }).lean();
+        const last = latest ? Number(latest.certificateNumber.split('/')[2]) : 100;
+        if (!Number.isSafeInteger(last) || last < 100) {
+            throw new Error('Invalid previous certificate number');
+        }
+
+        try {
+            return await certificateInfo.create({
+                centerId, studentId, ...marks,
+                certificateNumber: 'RGYCTC/' + code + '/' + (last + 1),
+            });
+        } catch (error) {
+            if (error.code !== 11000 || !error.keyPattern?.certificateNumber) throw error;
+            // Another submission claimed this number. Read the new maximum and retry.
+        }
+    }
+    throw new Error('Could not allocate a unique certificate number');
+}
 
 export async function examFormAction(prev, formData) {
     try {
-        // Middleware se verified center ID
-        const headersList = await headers();
-        const centerId = headersList.get("x-center-id");
+        const centerId = (await headers()).get("x-center-id");
+        if (!centerId) return failure("Unauthorized!");
 
-        if (!centerId) {
-            return {
-                status: false,
-                msg: "Unauthorized!"
-            };
-        }
-
-        // Form data
         const studentId = formData.get("studentId")?.toString().trim();
-        const semOneTheoryMarks = formData.get("semOneTheoryMarks")?.toString().trim();
-        const semOnePracticalMraks = formData.get("semOnePracticalMraks")?.toString().trim();
-        const semTwoTheoryMarks = formData.get("semTwoTheoryMarks")?.toString().trim();
-        const semTwoPracticalMarks = formData.get("semTwoPracticalMarks")?.toString().trim();
-        let grade;
-        let performance;
-
-        // Validation
-        if (!studentId) {
-            return {
-                status: false,
-                msg: "Student is required"
-            };
-        }
-
-        if (!semOneTheoryMarks || !semOnePracticalMraks) {
-            return {
-                status: false,
-                msg: "First semester theory and practical marks is required"
-            };
-        }
-
-        if (!semTwoTheoryMarks || !semTwoPracticalMarks) {
-            return {
-                status: false,
-                msg: "Second semester theory and practical marks is required"
-            };
-        }
-
-        // find Grade;
-        const TOTAL_MARKS = Number(semOneTheoryMarks) + Number(semOnePracticalMraks) + Number(semOneTheoryMarks) + Number(semTwoPracticalMarks);
-
-        if (TOTAL_MARKS < 100) {
-            grade = "D";
-            performance = "Disqualified";
-        } else if (TOTAL_MARKS >= 100 && TOTAL_MARKS <= 136) {
-            grade = "C";
-            performance = "Marginal";
-        } else if (TOTAL_MARKS >= 137 && TOTAL_MARKS <= 176) {
-            grade = "B";
-            performance = "Satisfactory";
-        } else if (TOTAL_MARKS >= 77 && TOTAL_MARKS <= 236) {
-            grade = "B+";
-            performance = "Good";
-        } else if (TOTAL_MARKS >= 237 && TOTAL_MARKS <= 316) {
-            grade = "A";
-            performance = "Very Good";
-        } else if (TOTAL_MARKS >= 317 && TOTAL_MARKS <= 356) {
-            grade = "A+";
-            performance = "Exellent";
-        } else if (TOTAL_MARKS >= 357 && TOTAL_MARKS <= 400) {
-            grade = "AA";
-            performance = "Outstanding";
-        }
-
+        if (!studentId || !/^[a-f0-9]{24}$/i.test(studentId)) return failure("Select a valid student.");
 
         await dbConnect();
+        const student = await studentModel.findOne({ _id: studentId, centerId, status: true }).populate("courseId");
+        if (!student) return failure("Student not found");
+        if (!hasContent(student.courseId?.semOneSubject)) return failure("First semester subjects are missing.");
+
+        const marks = evaluateMarks(formData, hasContent(student.courseId.semTwoSubject));
+        if (marks.error) return failure(marks.error);
+        if (await certificateInfo.exists({ studentId })) return failure(duplicate);
 
         const center = await centerModel.findById(centerId);
-        if (!center) {
-            return {
-                status: false,
-                msg: "Center not found!"
-            };
-        }
+        const code = center?.centerId?.split("-")[1];
+        if (!code) return failure("Invalid center code.");
 
-        // Check student;
-        const isStudent = await studentModel.findOne({ _id: studentId, centerId });
-        if (!isStudent) {
-            return {
-                status: false,
-                msg: "Student not found"
-            };
-        }
-
-        // Check alredy exist or not;
-        const isExamMarksExist = await certificateInfo.findOne({ studentId });
-        if (isExamMarksExist) {
-            return {
-                status: false,
-                msg: "Already enterd marks"
-            };
-        }
-
-
-        let certificateNumber;
-        const getCertificateNo = await certificateInfo.findOne({ centerId }).sort({ _id: -1 });
-
-        if (!getCertificateNo) {
-            certificateNumber = `RGYCTC/${center.centerId.split("-")[1]}/101`;
-        } else {
-            const getLastNumber = Number(getCertificateNo.certificateNumber.split("/")[2]) + 1;
-            certificateNumber = `RGYCTC/${center.centerId.split("-")[1]}/${getLastNumber}`;
-        }
-
-        const insert = await certificateInfo.create({
-            centerId, studentId,
-            semOneTheoryMarks: Number(semOneTheoryMarks),
-            semOnePracticalMraks: Number(semOnePracticalMraks),
-            semTwoTheoryMarks: Number(semTwoTheoryMarks),
-            semTwoPracticalMarks: Number(semTwoPracticalMarks),
-            grade,
-            performance,
-            certificateNumber
-        });
-
+        const insert = await issueCertificate(centerId, code, studentId, marks);
         return {
             status: true,
-            msg: "Exam marks enterd successfully",
+            msg: "Exam marks entered successfully",
             data: JSON.parse(JSON.stringify(insert))
         };
-
     } catch (error) {
+        if (error.code === 11000 && error.keyPattern?.studentId) return failure(duplicate);
         console.error("Exam marks Error:", error);
-
-        return {
-            status: false,
-            msg: "Something went wrong!"
-        };
+        return failure("Could not save exam marks. Please try again.");
     }
 }
