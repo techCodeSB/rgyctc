@@ -20,12 +20,12 @@ export default function ManageCourse() {
     const [data, setData] = useState([]);
     const columns = [
         { name: "Course Name", selector: (row) => row.courseName, sortable: true, sortField: "courseName" },
-        {
-            name: "Course Image",
-            cell: (row) => (
-                <img src={row.courseImg} className="h-10 w-10 border border-gray-300 rounded-full my-1" />
-            ),
-        },
+        // {
+        //     name: "Course Image",
+        //     cell: (row) => (
+        //         <img src={row.courseImg} className="h-10 w-10 border border-gray-300 rounded-full my-1" />
+        //     ),
+        // },
         { name: "Category", selector: (row) => row.category.categoryName, sortable: true, sortField: "courseCategory" },
         { name: "Duration", selector: (row) => row.duration, sortable: true, sortField: "duration" },
         { name: "Eligiblity", selector: (row) => row.eligiblity },

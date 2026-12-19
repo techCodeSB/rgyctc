@@ -1,6 +1,7 @@
 import { NextResponse as res } from "next/server";
 import dbConnect from "@/lib/connection";
 import courseModel from "@/models/course";
+import studentModel from "@/models/student";
 
 
 
@@ -29,6 +30,15 @@ export async function DELETE(req, { params }) {
         await dbConnect();
 
         const { id } = await params;
+
+        // Check course belong student or not;
+        const isCourseInStudent = await studentModel.find({
+            courseId: id
+        })
+
+        if (isCourseInStudent) {
+            return res.json({ err: "Course is not deleted, Student belong to this course" }, { status: 400 });
+        }
 
         const data = await courseModel.findByIdAndDelete(id);
 

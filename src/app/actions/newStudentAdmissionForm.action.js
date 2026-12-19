@@ -118,7 +118,7 @@ export async function addStudentAction(prev, formData) {
             const getNum = Number(lastStudent.registrationId.split("-")[1]) + 1;
             registrationId = `${centerRegId}-${getNum}`;
         } else {
-            registrationId = `${centerRegId}-111`;
+            registrationId = `${centerRegId}-2001`;
         }
 
         // Make sure last number is unique

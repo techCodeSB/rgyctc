@@ -62,7 +62,7 @@ export async function POST(req) {
 
             registrationId = `${centerRegId}-${getNum}`;
         } else {
-            registrationId = `${centerRegId}-111`;
+            registrationId = `${centerRegId}-2001`;
         }
 
         // Check Registration Number;
